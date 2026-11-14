@@ -409,32 +409,11 @@
 
 <div class="market-notes">
   <h2>📝 Local Market Analysis</h2>
-  <p>1.  **Analyze the Request:**
-    *   **Topic:** Housing market analysis for Madison County, Georgia.
-    *   **Length:** 280-320 words.
-    *   **Structure:** 2-3 cohesive paragraphs, no bullet points or headers. No "I", "we", "you". Third person only. No predictions/speculation/future forecasts. Every sentence must be data-driven.
-    *   **Content Requirements:**
-        1. Market classification (buyer's, renter's, balanced) with justification.
-        2. Trend interpretation (multi-year price and rent trends).
-        3. Affordability assessment (price-to-income, rent burden vs. national).
-        4. Regional context (county vs state and national).
-        5. Data anomaly/notable pattern (e.g., divergence between price and rent growth).
-        6. Practical implication for buyer/renter.
-        7. Recent momentum (FHFA HPI change significance - *Wait, the prompt says "Interpret the FHFA HPI change (if available)" but there is no FHFA HPI change provided in the data. I need to address this carefully. Maybe note the absence of the specific FHFA HPI change, or interpret the overall momentum score/trend signal provided in the data.* Let me re-read: "Interpret the FHFA HPI change (if available) and its significance." Since it's not in the data, I will focus on the provided trend signal "Home values are rising faster than rents" and the Momentum score of 51.0, or simply state that the lack of a specific FHFA HPI change means relying on the YoY +10.5% trend and momentum score). Actually, looking at the prompt, it says "Interpret the FHFA HPI change (if available)". Since it's not available, I should probably just mention the recent momentum based on the provided data (YoY +10.5%, Momentum 51.0). Let me just integrate the momentum aspect without hallucinating an FHFA number.
-        8. Economic context (employment, housing supply, migration, mortgage rates).
-        9. Score interpretation (explain which axes drive the overall score: affordability, stability, momentum, vitality).
-    *   **Style:** Professional, analytical, data-driven, third person.
+  <p>Madison County’s housing market is best classified as a buyer‑market environment. The price‑to‑income ratio of 3.55 exceeds the national benchmark of 3.20, and rent‑burden at 18.8% is above the 17.2% average, indicating that both home‑ownership and rental costs strain household budgets. Owner‑occupancy remains high at 76.9%, yet the elevated affordability score of 28.1 reflects the pressure on prospective purchasers and renters alike.
 
-2.  **Drafting - Step-by-Step:**
+The multi‑year trend shows accelerating home‑value growth, rising from $121,600 in 2017 to $219,700 in 2024, with peak YoY increases of +16.5% in 2023 and a continued +10.5% in 2024. Rent trends are not explicitly provided, but the price‑to‑rent ratio of 18.8 is essentially flat relative to the national average, suggesting that price appreciation outpaces rental gains. This divergence creates a notable pattern where home values climb faster than rents, a potential anomaly that may limit rental‑income returns for investors.
 
-    *   *Paragraph 1: Classification, Trends, and Affordability*
-        Madison County, Georgia, currently presents as a balanced housing market, evidenced by an owner occupancy rate of 76.9% and a price-to-income ratio of 3.55 compared to the national average of 3.20. The multi-year price trajectory from $121,600 in 2017 to $219,700 in 2024 reflects a sustained appreciation, peaking at a +16.5% year-over-year increase in 2023 before moderating to +10.5% in 2024. Conversely, median gross rent rose from $658 to $972, indicating a parallel but slightly divergent trend where home values outpace rent growth. Affordability is strained relative to national benchmarks; the price-to-income ratio exceeds the national average by 0.35, while the rent burden stands at 18.8%, slightly above the 17.2% national average.
-
-    *   *Paragraph 2: Regional Context, Anomaly, and Practical Implication*
-        Regional positioning reveals that while home values sit 3.5% below the national average and 11.0% above the state average, local median household income trails the national average by 8.9%. A notable pattern emerges from the migration data: net inflow of 11,747 filers is offset by outflow of 11,088 filers, with nearly identical average incomes ($60,555 vs. $60,748), suggesting a highly competitive, income-neutral influx rather than a wealth effect driving demand. For prospective buyers and renters, the practical implication is that purchasing requires a higher income threshold to service the elevated price-to-income ratio, whereas renters face a slightly higher financial burden than the national baseline.
-
-    *   *Paragraph 3: Economic Context, Momentum, and Score Interpretation*
-        The economic context underscores this market's dynamics: with only 2</p>
+Affordability metrics reveal a county that is less affordable compared with national norms. Income lags the national average by 8.9%, yet home values are 11.0% above the state average and 3.5% below the national level, positioning the county as a regional outperformer in price. The FHFA HPI for 2025 records a county‑specific YoY increase of 3.78%, double the state’s 1.83% rise, underscoring recent momentum. Local employment totals 2,874 jobs with an average weekly wage of $923 (≈$48,000 annually), while 130 new single‑family permits in 2025 indicate limited</p>
   <p class="notes-source">
     Compiled from U.S. Census ACS 2024 5-Year Estimates,
     FHFA House Price Index, BLS QCEW, and IRS migration data.
@@ -618,7 +597,7 @@
   <strong>Data Source:</strong> U.S. Census Bureau, American Community Survey (ACS)
   2024 5-Year Estimates (2017–2024).
   Variables: B25077 (Median Home Value), B25064 (Median Gross Rent),
-  B25003 (Tenure). Data collected on 2026-11-14. The price-to-rent
+  B25003 (Tenure). Data collected on 2026-11-15. The price-to-rent
   ratio is calculated as Median Home Value ÷ (Median Monthly Rent × 12).
 </p>
 </article>
