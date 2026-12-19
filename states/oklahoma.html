@@ -65,14 +65,14 @@
 
 <div class="market-score-badge tier-challenging">
   <div class="score-main">
-    <span class="score-number">53.2</span>
+    <span class="score-number">53.1</span>
     <span class="score-denom">/ 100</span>
   </div>
   <div class="score-meta">
     <span class="score-tier-label">Oklahoma Average Market Score · 77 counties</span>
     <div class="score-breakdown">
       <span title="Affordability">💰 58.5</span>
-      <span title="Stability">🏠 46.4</span>
+      <span title="Stability">🏠 46.1</span>
       <span title="Momentum">📈 61.0</span>
       <span title="Vitality">⚡ 43.9</span>
     </div>
@@ -111,20 +111,13 @@
 
 <!-- 5년 추이 차트 -->
 
-<div class="chart-container">
-  <h2>📈 Oklahoma Price Trend (2017 → 2024)</h2>
-  <div class="chart-wrapper">
-    <canvas id="stateTrendChart"></canvas>
-  </div>
-</div>
-
 <!-- 🆕 FHFA Recent Momentum 섹션 -->
 
 <div class="chart-container fhfa-section">
   <h2>📊 Recent Market Momentum (FHFA HPI)</h2>
   <p class="chart-subtitle">
     FHFA House Price Index — Purchase-Only, Quarterly (2000 = 100)
-     · Latest: 2026-Q2
+     · Latest: 2026-Q3
   </p>
 
   
@@ -132,9 +125,9 @@
     <strong>💡 Year-over-Year Trend:</strong>
     Home prices in Oklahoma
     <strong class="up">
-      rose +1.9%
+      rose +1.0%
     </strong>
-    year-over-year as of 2026-Q2.
+    year-over-year as of 2026-Q3.
     <span class="insight-source">(Source: FHFA)</span>
   </div>
   
@@ -952,140 +945,15 @@
   <strong>Data Source:</strong> U.S. Census Bureau, American Community Survey (ACS)
   2024 5-Year Estimates (2017–2024). Variables: B25077
   (Median Home Value), B25064 (Median Gross Rent), B25003 (Tenure).
-  Data collected on 2026-11-15.
+  Data collected on 2026-12-19.
 </p>
 </article>
 <!-- 주 차트 스크립트 -->
 
-<script>
-(function() {
-  const years = ["2017", "2018", "2019", "2020", "2021", "2022", "2023", "2024"];
-  const yearlyData = {
-    
-    "2017": {
-      "home_value": 99209,
-      "rent": 660
-    },
-    
-    "2018": {
-      "home_value": 102518,
-      "rent": 678
-    },
-    
-    "2019": {
-      "home_value": 106403,
-      "rent": 691
-    },
-    
-    "2020": {
-      "home_value": 110927,
-      "rent": 696
-    },
-    
-    "2021": {
-      "home_value": 116064,
-      "rent": 729
-    },
-    
-    "2022": {
-      "home_value": 132219,
-      "rent": 784
-    },
-    
-    "2023": {
-      "home_value": 142267,
-      "rent": 814
-    },
-    
-    "2024": {
-      "home_value": 152012,
-      "rent": 839
-    }
-    
-  };
-
-  const homeValues = years.map(y => yearlyData[y].home_value);
-  const annualRents = years.map(y => yearlyData[y].rent ? yearlyData[y].rent * 12 : null);
-
-  const ctx = document.getElementById('stateTrendChart');
-  if (!ctx) return;
-
-  new Chart(ctx.getContext('2d'), {
-    type: 'line',
-    data: {
-      labels: years,
-      datasets: [
-        {
-          label: 'Median Home Value (State Avg)',
-          data: homeValues,
-          borderColor: '#1a3d5c',
-          backgroundColor: 'rgba(26, 61, 92, 0.15)',
-          borderWidth: 3,
-          pointRadius: 5,
-          pointHoverRadius: 7,
-          tension: 0.3,
-          fill: true,
-          yAxisID: 'y'
-        },
-        {
-          label: 'Annual Rent (×12, State Avg)',
-          data: annualRents,
-          borderColor: '#e67e22',
-          backgroundColor: 'rgba(230, 126, 34, 0.15)',
-          borderWidth: 3,
-          pointRadius: 5,
-          pointHoverRadius: 7,
-          tension: 0.3,
-          fill: true,
-          yAxisID: 'y1'
-        }
-      ]
-    },
-    options: {
-      responsive: true,
-      maintainAspectRatio: false,
-      interaction: { mode: 'index', intersect: false },
-      plugins: {
-        legend: { position: 'top', labels: { font: { size: 13 } } },
-        tooltip: {
-          callbacks: {
-            label: function(context) {
-              return context.dataset.label + ': $' + context.parsed.y.toLocaleString('en-US');
-            }
-          }
-        }
-      },
-      scales: {
-        y: {
-          type: 'linear', display: true, position: 'left',
-          title: { display: true, text: 'Home Value ($)', color: '#1a3d5c', font: { size: 12, weight: 'bold' } },
-          beginAtZero: false,
-          ticks: {
-            color: '#1a3d5c',
-            callback: function(value) { return '$' + (value / 1000).toFixed(0) + 'k'; }
-          }
-        },
-        y1: {
-          type: 'linear', display: true, position: 'right',
-          title: { display: true, text: 'Annual Rent ($)', color: '#e67e22', font: { size: 12, weight: 'bold' } },
-          beginAtZero: true,
-          grid: { drawOnChartArea: false },
-          ticks: {
-            color: '#e67e22',
-            callback: function(value) { return '$' + (value / 1000).toFixed(0) + 'k'; }
-          }
-        },
-        x: { grid: { display: false } }
-      }
-    }
-  });
-})();
-</script>
-
 
 <script>
 (function() {
-  const series = {"2023-Q3": 360.43, "2023-Q4": 358.86, "2024-Q1": 363.17, "2024-Q2": 371.54, "2024-Q3": 371.16, "2024-Q4": 374.09, "2025-Q1": 380.36, "2025-Q2": 380.09, "2025-Q3": 379.65, "2025-Q4": 386.78, "2026-Q1": 380.12, "2026-Q2": 387.4};
+  const series = {"2023-Q4": 358.32, "2024-Q1": 362.32, "2024-Q2": 370.93, "2024-Q3": 370.59, "2024-Q4": 373.71, "2025-Q1": 378.8, "2025-Q2": 378.01, "2025-Q3": 379.35, "2025-Q4": 386.31, "2026-Q1": 379.72, "2026-Q2": 386.5, "2026-Q3": 383.14};
   const quarters = Object.keys(series).sort();
   const values = quarters.map(q => series[q]);
 

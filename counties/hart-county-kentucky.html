@@ -89,8 +89,8 @@
 
 <p class="payment-teaser">
   💰 <strong>Estimated monthly payment:</strong>
-  from <strong>$791/mo</strong>
-  <span class="teaser-detail">(20% down, 30-yr fixed at 7.18%)</span>
+  from <strong>$789/mo</strong>
+  <span class="teaser-detail">(20% down, 30-yr fixed at 7.15%)</span>
   &nbsp;·&nbsp;
   <a href="https://mortgage.dataindp.com/calculator.html?state=KY&county=21099&price=146000">
     Open full mortgage calculator for Hart County →
@@ -100,14 +100,14 @@
 
 <div class="market-score-badge tier-challenging">
   <div class="score-main">
-    <span class="score-number">54.0</span>
+    <span class="score-number">56.6</span>
     <span class="score-denom">/ 100</span>
   </div>
   <div class="score-meta">
     <span class="score-tier-label">Market Score: Challenging · 📈 Growth Phase</span>
     <div class="score-breakdown">
       <span title="Affordability">💰 59.4</span>
-      <span title="Stability">🏠 32.4</span>
+      <span title="Stability">🏠 42.7</span>
       <span title="Momentum">📈 62.4</span>
       <span title="Vitality">⚡ 62.4</span>
     </div>
@@ -133,121 +133,8 @@
 
 <!-- 🆕 Livability Mini Widget -->
 
-<div class="livability-mini-card" data-fips="21099">
-  <div class="lmc-header">
-    <span class="lmc-title">🏘️ Livability Score</span>
-    <a href="/livability.html" class="lmc-cta">Customize weights →</a>
-  </div>
-  <div class="lmc-score-row">
-    <span class="lmc-score" id="lmc-score-value">55.0</span>
-    <span class="lmc-denom">/ 100</span>
-    <span class="lmc-note" id="lmc-weights-label" title="Score reflects your saved priorities (or default weights if you haven't customized)">Default weights</span>
-  </div>
-  <div class="lmc-axes">
-    
-    
-      
-      <div class="lmc-axis-row">
-        <span class="lmc-axis-label">Affordability</span>
-        <div class="lmc-axis-track">
-          <div class="lmc-axis-fill axis-affordability" style="width: 60%"></div>
-        </div>
-        <span class="lmc-axis-val">59.8</span>
-      </div>
-    
-      
-      <div class="lmc-axis-row">
-        <span class="lmc-axis-label">Stability</span>
-        <div class="lmc-axis-track">
-          <div class="lmc-axis-fill axis-stability" style="width: 21%"></div>
-        </div>
-        <span class="lmc-axis-val">20.7</span>
-      </div>
-    
-      
-      <div class="lmc-axis-row">
-        <span class="lmc-axis-label">Momentum</span>
-        <div class="lmc-axis-track">
-          <div class="lmc-axis-fill axis-momentum" style="width: 70%"></div>
-        </div>
-        <span class="lmc-axis-val">69.7</span>
-      </div>
-    
-      
-      <div class="lmc-axis-row">
-        <span class="lmc-axis-label">Safety</span>
-        <div class="lmc-axis-track">
-          <div class="lmc-axis-fill axis-safety" style="width: 87%"></div>
-        </div>
-        <span class="lmc-axis-val">86.7</span>
-      </div>
-    
-      
-      <div class="lmc-axis-row">
-        <span class="lmc-axis-label">Health</span>
-        <div class="lmc-axis-track">
-          <div class="lmc-axis-fill axis-health" style="width: 0%"></div>
-        </div>
-        <span class="lmc-axis-val">–</span>
-      </div>
-    
-      
-      <div class="lmc-axis-row">
-        <span class="lmc-axis-label">Amenities</span>
-        <div class="lmc-axis-track">
-          <div class="lmc-axis-fill axis-amenities" style="width: 40%"></div>
-        </div>
-        <span class="lmc-axis-val">40.1</span>
-      </div>
-    
-  </div>
-  <p class="lmc-footer">
-    Livability Score combines affordability, stability, momentum, safety, health,
-    and amenities — each normalized to a percentile rank across 3,135 U.S. counties.
-    <a href="/livability.html">Compare all counties →</a>
-    <br><span style="font-size:0.75rem; color:#888;">
-    Note: Momentum here uses 5-year CAGR only, differing from the Market Score's blended momentum (CAGR + FHFA YoY).
-    </span>
-  </p>
-</div>
-<script>
-(function() {
-  // 🆕 사용자 weights(localStorage) 반영 → 두 페이지 점수 완전 일치
-  try {
-    const DEFAULT = {affordability:25, stability:15, momentum:15, safety:15, health:10, amenities:20};
-    const saved = JSON.parse(localStorage.getItem('livability_weights_v2') || 'null');
-    if (!saved) return;  // 저장값 없음 → 기본값 유지
-    
-    const isDefault = Object.keys(DEFAULT).every(k => saved[k] === DEFAULT[k]);
-    if (isDefault) return;  // 기본값과 같음 → 재계산 불필요
-    
-    const axes = {"affordability": 59.8, "amenities": 40.1, "health": null, "momentum": 69.7, "safety": 86.7, "stability": 20.7};
-    let num = 0, den = 0;
-    Object.keys(DEFAULT).forEach(k => {
-      const v = axes[k], w = saved[k];
-      if (v != null && w > 0) { num += v * w; den += w; }
-    });
-    if (den > 0) {
-      const score = (num / den).toFixed(1);
-      document.getElementById('lmc-score-value').textContent = score;
-      const label = document.getElementById('lmc-weights-label');
-      label.textContent = 'Your custom weights';
-      label.style.color = '#3498db';
-      label.style.fontWeight = '600';
-    }
-  } catch (e) { /* ignore */ }
-})();
-</script>
-
 
 <!-- 5년 추이 차트 -->
-
-<div class="chart-container">
-  <h2>📈 Price Trend (2017 → 2024)</h2>
-  <div class="chart-wrapper">
-    <canvas id="trendChart"></canvas>
-  </div>
-</div>
 
 
 <!-- 🆕 FHFA HTML 섹션 삽입 위치 ① -->
@@ -513,164 +400,12 @@
   <strong>Data Source:</strong> U.S. Census Bureau, American Community Survey (ACS)
   2024 5-Year Estimates (2017–2024).
   Variables: B25077 (Median Home Value), B25064 (Median Gross Rent),
-  B25003 (Tenure). Data collected on 2026-11-15. The price-to-rent
+  B25003 (Tenure). Data collected on 2026-12-19. The price-to-rent
   ratio is calculated as Median Home Value ÷ (Median Monthly Rent × 12).
 </p>
 </article>
 
 <!-- 👇 여기에 차트 스크립트 삽입 👇 -->
-
-<script>
-(function() {
-  const years = ["2017", "2018", "2019", "2020", "2021", "2022", "2023", "2024"];
-  const yearlyData = {
-    
-    "2017": {
-      "home_value": 90200,
-      "rent": 508
-    },
-    
-    "2018": {
-      "home_value": 92500,
-      "rent": 508
-    },
-    
-    "2019": {
-      "home_value": 94400,
-      "rent": 530
-    },
-    
-    "2020": {
-      "home_value": 93000,
-      "rent": 559
-    },
-    
-    "2021": {
-      "home_value": 98400,
-      "rent": 611
-    },
-    
-    "2022": {
-      "home_value": 115500,
-      "rent": 658
-    },
-    
-    "2023": {
-      "home_value": 124600,
-      "rent": 692
-    },
-    
-    "2024": {
-      "home_value": 146000,
-      "rent": 693
-    }
-    
-  };
-  const homeValues = years.map(y => yearlyData[y].home_value);
-  const annualRents = years.map(y => yearlyData[y].rent ? yearlyData[y].rent * 12 : null);
-  
-  const ctx = document.getElementById('trendChart');
-  if (!ctx) return;
-  
-  new Chart(ctx.getContext('2d'), {
-    type: 'line',
-    data: {
-      labels: years,
-      datasets: [
-        {
-          label: 'Median Home Value',
-          data: homeValues,
-          borderColor: '#1a3d5c',
-          backgroundColor: 'rgba(26, 61, 92, 0.15)',
-          borderWidth: 3,
-          pointRadius: 5,
-          pointHoverRadius: 7,
-          tension: 0.3,
-          fill: true,
-          yAxisID: 'y'                       // ← 추가
-        },
-        {
-          label: 'Annual Rent (×12)',
-          data: annualRents,
-          borderColor: '#e67e22',
-          backgroundColor: 'rgba(230, 126, 34, 0.15)',
-          borderWidth: 3,
-          pointRadius: 5,
-          pointHoverRadius: 7,
-          tension: 0.3,
-          fill: true,
-          yAxisID: 'y1'                      // ← 추가
-        }
-      ]
-    },
-        options: {
-      responsive: true,
-      maintainAspectRatio: false,
-      interaction: {
-        mode: 'index',
-        intersect: false
-      },
-      plugins: {
-        legend: {
-          position: 'top',
-          labels: { font: { size: 13 } }
-        },
-        tooltip: {
-          callbacks: {
-            label: function(context) {
-              return context.dataset.label + ': $' + context.parsed.y.toLocaleString('en-US');
-            }
-          }
-        }
-      },
-      scales: {
-        y: {
-          type: 'linear',
-          display: true,
-          position: 'left',
-          title: {
-            display: true,
-            text: 'Home Value ($)',
-            color: '#1a3d5c',
-            font: { size: 12, weight: 'bold' }
-          },
-          beginAtZero: false,
-          ticks: {
-            color: '#1a3d5c',
-            callback: function(value) {
-              return '$' + (value / 1000).toFixed(0) + 'k';
-            }
-          }
-        },
-        y1: {
-          type: 'linear',
-          display: true,
-          position: 'right',
-          title: {
-            display: true,
-            text: 'Annual Rent ($)',
-            color: '#e67e22',
-            font: { size: 12, weight: 'bold' }
-          },
-          beginAtZero: true,
-          grid: {
-            drawOnChartArea: false
-          },
-          ticks: {
-            color: '#e67e22',
-            callback: function(value) {
-              return '$' + (value / 1000).toFixed(0) + 'k';
-            }
-          }
-        },
-        x: {
-          grid: { display: false }
-        }
-      }
-    }
-  });
-})();
-</script>
 
 <!-- 👆 여기까지 👆 -->
 

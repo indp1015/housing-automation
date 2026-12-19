@@ -89,8 +89,8 @@
 
 <p class="payment-teaser">
   💰 <strong>Estimated monthly payment:</strong>
-  from <strong>$1,840/mo</strong>
-  <span class="teaser-detail">(20% down, 30-yr fixed at 7.18%)</span>
+  from <strong>$1,834/mo</strong>
+  <span class="teaser-detail">(20% down, 30-yr fixed at 7.15%)</span>
   &nbsp;·&nbsp;
   <a href="https://mortgage.dataindp.com/calculator.html?state=GA&county=13297&price=339500">
     Open full mortgage calculator for Walton County →
@@ -100,14 +100,14 @@
 
 <div class="market-score-badge tier-challenging">
   <div class="score-main">
-    <span class="score-number">55.5</span>
+    <span class="score-number">51.4</span>
     <span class="score-denom">/ 100</span>
   </div>
   <div class="score-meta">
     <span class="score-tier-label">Market Score: Challenging · ⚖️ Stable Phase</span>
     <div class="score-breakdown">
       <span title="Affordability">💰 34.5</span>
-      <span title="Stability">🏠 83.4</span>
+      <span title="Stability">🏠 67.1</span>
       <span title="Momentum">📈 34.1</span>
       <span title="Vitality">⚡ 78.7</span>
     </div>
@@ -133,121 +133,8 @@
 
 <!-- 🆕 Livability Mini Widget -->
 
-<div class="livability-mini-card" data-fips="13297">
-  <div class="lmc-header">
-    <span class="lmc-title">🏘️ Livability Score</span>
-    <a href="/livability.html" class="lmc-cta">Customize weights →</a>
-  </div>
-  <div class="lmc-score-row">
-    <span class="lmc-score" id="lmc-score-value">70.0</span>
-    <span class="lmc-denom">/ 100</span>
-    <span class="lmc-note" id="lmc-weights-label" title="Score reflects your saved priorities (or default weights if you haven't customized)">Default weights</span>
-  </div>
-  <div class="lmc-axes">
-    
-    
-      
-      <div class="lmc-axis-row">
-        <span class="lmc-axis-label">Affordability</span>
-        <div class="lmc-axis-track">
-          <div class="lmc-axis-fill axis-affordability" style="width: 36%"></div>
-        </div>
-        <span class="lmc-axis-val">36.5</span>
-      </div>
-    
-      
-      <div class="lmc-axis-row">
-        <span class="lmc-axis-label">Stability</span>
-        <div class="lmc-axis-track">
-          <div class="lmc-axis-fill axis-stability" style="width: 96%"></div>
-        </div>
-        <span class="lmc-axis-val">96.5</span>
-      </div>
-    
-      
-      <div class="lmc-axis-row">
-        <span class="lmc-axis-label">Momentum</span>
-        <div class="lmc-axis-track">
-          <div class="lmc-axis-fill axis-momentum" style="width: 93%"></div>
-        </div>
-        <span class="lmc-axis-val">93.3</span>
-      </div>
-    
-      
-      <div class="lmc-axis-row">
-        <span class="lmc-axis-label">Safety</span>
-        <div class="lmc-axis-track">
-          <div class="lmc-axis-fill axis-safety" style="width: 74%"></div>
-        </div>
-        <span class="lmc-axis-val">74.3</span>
-      </div>
-    
-      
-      <div class="lmc-axis-row">
-        <span class="lmc-axis-label">Health</span>
-        <div class="lmc-axis-track">
-          <div class="lmc-axis-fill axis-health" style="width: 53%"></div>
-        </div>
-        <span class="lmc-axis-val">53.1</span>
-      </div>
-    
-      
-      <div class="lmc-axis-row">
-        <span class="lmc-axis-label">Amenities</span>
-        <div class="lmc-axis-track">
-          <div class="lmc-axis-fill axis-amenities" style="width: 80%"></div>
-        </div>
-        <span class="lmc-axis-val">80.0</span>
-      </div>
-    
-  </div>
-  <p class="lmc-footer">
-    Livability Score combines affordability, stability, momentum, safety, health,
-    and amenities — each normalized to a percentile rank across 3,135 U.S. counties.
-    <a href="/livability.html">Compare all counties →</a>
-    <br><span style="font-size:0.75rem; color:#888;">
-    Note: Momentum here uses 5-year CAGR only, differing from the Market Score's blended momentum (CAGR + FHFA YoY).
-    </span>
-  </p>
-</div>
-<script>
-(function() {
-  // 🆕 사용자 weights(localStorage) 반영 → 두 페이지 점수 완전 일치
-  try {
-    const DEFAULT = {affordability:25, stability:15, momentum:15, safety:15, health:10, amenities:20};
-    const saved = JSON.parse(localStorage.getItem('livability_weights_v2') || 'null');
-    if (!saved) return;  // 저장값 없음 → 기본값 유지
-    
-    const isDefault = Object.keys(DEFAULT).every(k => saved[k] === DEFAULT[k]);
-    if (isDefault) return;  // 기본값과 같음 → 재계산 불필요
-    
-    const axes = {"affordability": 36.5, "amenities": 80.0, "health": 53.1, "momentum": 93.3, "safety": 74.3, "stability": 96.5};
-    let num = 0, den = 0;
-    Object.keys(DEFAULT).forEach(k => {
-      const v = axes[k], w = saved[k];
-      if (v != null && w > 0) { num += v * w; den += w; }
-    });
-    if (den > 0) {
-      const score = (num / den).toFixed(1);
-      document.getElementById('lmc-score-value').textContent = score;
-      const label = document.getElementById('lmc-weights-label');
-      label.textContent = 'Your custom weights';
-      label.style.color = '#3498db';
-      label.style.fontWeight = '600';
-    }
-  } catch (e) { /* ignore */ }
-})();
-</script>
-
 
 <!-- 5년 추이 차트 -->
-
-<div class="chart-container">
-  <h2>📈 Price Trend (2017 → 2024)</h2>
-  <div class="chart-wrapper">
-    <canvas id="trendChart"></canvas>
-  </div>
-</div>
 
 
 <!-- 🆕 FHFA HTML 섹션 삽입 위치 ① -->
@@ -388,11 +275,9 @@
 
 <div class="market-notes">
   <h2>📝 Local Market Analysis</h2>
-  <p>Walton County’s housing environment is presently tilted toward owners rather than renters. An owner‑occupancy rate of 79.3% and a price‑to‑income ratio of 4.0—well above the national average of 3.2—signal that households with sufficient earnings are absorbing the bulk of inventory, while the rent‑burden metric of 16.6% of income sits just below the national 17.2%, indicating that rental demand is modest but not strained. The median home value of $339,500 has risen 13 % year‑over‑year, extending an eight‑year streak of double‑digit appreciation that outpaces the 7 % annual increase in median gross rent ($1,175 / mo). This divergence shows price growth outpacing rent growth, inflating the price‑to‑rent ratio to 24.1 versus the national 18.7, a classic sign of a market where ownership is being priced ahead of rental fundamentals.
+  <p>Walton County presents a market increasingly tilted toward renters despite high owner occupancy of 79.3%. The price-to-rent ratio of 24.1 significantly exceeds the national 18.7, while the price-to-income ratio of 4.00 surpasses the 3.20 benchmark, indicating ownership costs are elevated relative to both renting and local earning capacity. Conversely, rent burden at 16.6% of income sits below the 17.2% national average, suggesting rental affordability remains relatively intact. Median home values have more than doubled from $164,700 in 2017 to $339,500 in 2024, reflecting a 106% cumulative increase driven by double-digit annual gains between 2020 and 2023, though the FHFA HPI shows momentum decelerating sharply to +1.91% year-over-year in 2025, roughly tracking the state’s +1.83%.
 
-Compared with Georgia, Walton’s home values are 71.5 % higher than the state median and 49.1 % above the national median, while household income is 24.9 % higher than the national average, reinforcing the county’s premium positioning. Employment remains modest at 22,364 jobs, but the average weekly wage of $1,063 (≈$55,300 annually) supports the higher income profile. Housing supply is expanding modestly, with 569 new units authorized in 2025—96 % of which are single‑family—yet this addition is small relative to the 3,301 net in‑migration filers, suggesting demand continues to outstrip supply. The 30‑year mortgage rate of 7.24 % adds cost pressure, but the high owner‑occupancy and strong income cushion mitigate immediate affordability stress.
-
-The composite rating reflects strong stability (≈83 / 100) and vitality (≈79 / 100) driven by steady employment, robust income, and low rent burden, while low affordability (≈35 / 100) and modest momentum (≈40 / 100) pull the overall assessment down to a challenging level. For prospective buyers, the data imply that purchasing requires a sizable income buffer to meet the 4 : 1 price‑to‑income ratio, whereas renters benefit from relatively affordable rent‑to‑income ratios but face limited upside as rental growth lags behind home‑price inflation.</p>
+A notable divergence exists between price appreciation and rent growth: home values now sit 4</p>
   <p class="notes-source">
     Compiled from U.S. Census ACS 2024 5-Year Estimates,
     FHFA House Price Index, BLS QCEW, and IRS migration data.
@@ -575,164 +460,12 @@ The composite rating reflects strong stability (≈83 / 100) and vitality (�
   <strong>Data Source:</strong> U.S. Census Bureau, American Community Survey (ACS)
   2024 5-Year Estimates (2017–2024).
   Variables: B25077 (Median Home Value), B25064 (Median Gross Rent),
-  B25003 (Tenure). Data collected on 2026-11-15. The price-to-rent
+  B25003 (Tenure). Data collected on 2026-12-19. The price-to-rent
   ratio is calculated as Median Home Value ÷ (Median Monthly Rent × 12).
 </p>
 </article>
 
 <!-- 👇 여기에 차트 스크립트 삽입 👇 -->
-
-<script>
-(function() {
-  const years = ["2017", "2018", "2019", "2020", "2021", "2022", "2023", "2024"];
-  const yearlyData = {
-    
-    "2017": {
-      "home_value": 164700,
-      "rent": 926
-    },
-    
-    "2018": {
-      "home_value": 175500,
-      "rent": 950
-    },
-    
-    "2019": {
-      "home_value": 190300,
-      "rent": 1000
-    },
-    
-    "2020": {
-      "home_value": 210500,
-      "rent": 1023
-    },
-    
-    "2021": {
-      "home_value": 231900,
-      "rent": 1045
-    },
-    
-    "2022": {
-      "home_value": 267400,
-      "rent": 1192
-    },
-    
-    "2023": {
-      "home_value": 300500,
-      "rent": 1231
-    },
-    
-    "2024": {
-      "home_value": 339500,
-      "rent": 1175
-    }
-    
-  };
-  const homeValues = years.map(y => yearlyData[y].home_value);
-  const annualRents = years.map(y => yearlyData[y].rent ? yearlyData[y].rent * 12 : null);
-  
-  const ctx = document.getElementById('trendChart');
-  if (!ctx) return;
-  
-  new Chart(ctx.getContext('2d'), {
-    type: 'line',
-    data: {
-      labels: years,
-      datasets: [
-        {
-          label: 'Median Home Value',
-          data: homeValues,
-          borderColor: '#1a3d5c',
-          backgroundColor: 'rgba(26, 61, 92, 0.15)',
-          borderWidth: 3,
-          pointRadius: 5,
-          pointHoverRadius: 7,
-          tension: 0.3,
-          fill: true,
-          yAxisID: 'y'                       // ← 추가
-        },
-        {
-          label: 'Annual Rent (×12)',
-          data: annualRents,
-          borderColor: '#e67e22',
-          backgroundColor: 'rgba(230, 126, 34, 0.15)',
-          borderWidth: 3,
-          pointRadius: 5,
-          pointHoverRadius: 7,
-          tension: 0.3,
-          fill: true,
-          yAxisID: 'y1'                      // ← 추가
-        }
-      ]
-    },
-        options: {
-      responsive: true,
-      maintainAspectRatio: false,
-      interaction: {
-        mode: 'index',
-        intersect: false
-      },
-      plugins: {
-        legend: {
-          position: 'top',
-          labels: { font: { size: 13 } }
-        },
-        tooltip: {
-          callbacks: {
-            label: function(context) {
-              return context.dataset.label + ': $' + context.parsed.y.toLocaleString('en-US');
-            }
-          }
-        }
-      },
-      scales: {
-        y: {
-          type: 'linear',
-          display: true,
-          position: 'left',
-          title: {
-            display: true,
-            text: 'Home Value ($)',
-            color: '#1a3d5c',
-            font: { size: 12, weight: 'bold' }
-          },
-          beginAtZero: false,
-          ticks: {
-            color: '#1a3d5c',
-            callback: function(value) {
-              return '$' + (value / 1000).toFixed(0) + 'k';
-            }
-          }
-        },
-        y1: {
-          type: 'linear',
-          display: true,
-          position: 'right',
-          title: {
-            display: true,
-            text: 'Annual Rent ($)',
-            color: '#e67e22',
-            font: { size: 12, weight: 'bold' }
-          },
-          beginAtZero: true,
-          grid: {
-            drawOnChartArea: false
-          },
-          ticks: {
-            color: '#e67e22',
-            callback: function(value) {
-              return '$' + (value / 1000).toFixed(0) + 'k';
-            }
-          }
-        },
-        x: {
-          grid: { display: false }
-        }
-      }
-    }
-  });
-})();
-</script>
 
 <!-- 👆 여기까지 👆 -->
 

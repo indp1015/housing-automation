@@ -89,8 +89,8 @@
 
 <p class="payment-teaser">
   💰 <strong>Estimated monthly payment:</strong>
-  from <strong>$760/mo</strong>
-  <span class="teaser-detail">(20% down, 30-yr fixed at 7.18%)</span>
+  from <strong>$758/mo</strong>
+  <span class="teaser-detail">(20% down, 30-yr fixed at 7.15%)</span>
   &nbsp;·&nbsp;
   <a href="https://mortgage.dataindp.com/calculator.html?state=GA&county=13081&price=140200">
     Open full mortgage calculator for Crisp County →
@@ -100,14 +100,14 @@
 
 <div class="market-score-badge tier-stressed">
   <div class="score-main">
-    <span class="score-number">37.0</span>
+    <span class="score-number">39.9</span>
     <span class="score-denom">/ 100</span>
   </div>
   <div class="score-meta">
     <span class="score-tier-label">Market Score: Stressed · 🔥 Boom Phase</span>
     <div class="score-breakdown">
       <span title="Affordability">💰 30.3</span>
-      <span title="Stability">🏠 8.2</span>
+      <span title="Stability">🏠 20.0</span>
       <span title="Momentum">📈 75.2</span>
       <span title="Vitality">⚡ 35.1</span>
     </div>
@@ -133,121 +133,8 @@
 
 <!-- 🆕 Livability Mini Widget -->
 
-<div class="livability-mini-card" data-fips="13081">
-  <div class="lmc-header">
-    <span class="lmc-title">🏘️ Livability Score</span>
-    <a href="/livability.html" class="lmc-cta">Customize weights →</a>
-  </div>
-  <div class="lmc-score-row">
-    <span class="lmc-score" id="lmc-score-value">37.4</span>
-    <span class="lmc-denom">/ 100</span>
-    <span class="lmc-note" id="lmc-weights-label" title="Score reflects your saved priorities (or default weights if you haven't customized)">Default weights</span>
-  </div>
-  <div class="lmc-axes">
-    
-    
-      
-      <div class="lmc-axis-row">
-        <span class="lmc-axis-label">Affordability</span>
-        <div class="lmc-axis-track">
-          <div class="lmc-axis-fill axis-affordability" style="width: 29%"></div>
-        </div>
-        <span class="lmc-axis-val">28.9</span>
-      </div>
-    
-      
-      <div class="lmc-axis-row">
-        <span class="lmc-axis-label">Stability</span>
-        <div class="lmc-axis-track">
-          <div class="lmc-axis-fill axis-stability" style="width: 16%"></div>
-        </div>
-        <span class="lmc-axis-val">16.5</span>
-      </div>
-    
-      
-      <div class="lmc-axis-row">
-        <span class="lmc-axis-label">Momentum</span>
-        <div class="lmc-axis-track">
-          <div class="lmc-axis-fill axis-momentum" style="width: 87%"></div>
-        </div>
-        <span class="lmc-axis-val">87.2</span>
-      </div>
-    
-      
-      <div class="lmc-axis-row">
-        <span class="lmc-axis-label">Safety</span>
-        <div class="lmc-axis-track">
-          <div class="lmc-axis-fill axis-safety" style="width: 2%"></div>
-        </div>
-        <span class="lmc-axis-val">1.9</span>
-      </div>
-    
-      
-      <div class="lmc-axis-row">
-        <span class="lmc-axis-label">Health</span>
-        <div class="lmc-axis-track">
-          <div class="lmc-axis-fill axis-health" style="width: 5%"></div>
-        </div>
-        <span class="lmc-axis-val">5.4</span>
-      </div>
-    
-      
-      <div class="lmc-axis-row">
-        <span class="lmc-axis-label">Amenities</span>
-        <div class="lmc-axis-track">
-          <div class="lmc-axis-fill axis-amenities" style="width: 69%"></div>
-        </div>
-        <span class="lmc-axis-val">69.0</span>
-      </div>
-    
-  </div>
-  <p class="lmc-footer">
-    Livability Score combines affordability, stability, momentum, safety, health,
-    and amenities — each normalized to a percentile rank across 3,135 U.S. counties.
-    <a href="/livability.html">Compare all counties →</a>
-    <br><span style="font-size:0.75rem; color:#888;">
-    Note: Momentum here uses 5-year CAGR only, differing from the Market Score's blended momentum (CAGR + FHFA YoY).
-    </span>
-  </p>
-</div>
-<script>
-(function() {
-  // 🆕 사용자 weights(localStorage) 반영 → 두 페이지 점수 완전 일치
-  try {
-    const DEFAULT = {affordability:25, stability:15, momentum:15, safety:15, health:10, amenities:20};
-    const saved = JSON.parse(localStorage.getItem('livability_weights_v2') || 'null');
-    if (!saved) return;  // 저장값 없음 → 기본값 유지
-    
-    const isDefault = Object.keys(DEFAULT).every(k => saved[k] === DEFAULT[k]);
-    if (isDefault) return;  // 기본값과 같음 → 재계산 불필요
-    
-    const axes = {"affordability": 28.9, "amenities": 69.0, "health": 5.4, "momentum": 87.2, "safety": 1.9, "stability": 16.5};
-    let num = 0, den = 0;
-    Object.keys(DEFAULT).forEach(k => {
-      const v = axes[k], w = saved[k];
-      if (v != null && w > 0) { num += v * w; den += w; }
-    });
-    if (den > 0) {
-      const score = (num / den).toFixed(1);
-      document.getElementById('lmc-score-value').textContent = score;
-      const label = document.getElementById('lmc-weights-label');
-      label.textContent = 'Your custom weights';
-      label.style.color = '#3498db';
-      label.style.fontWeight = '600';
-    }
-  } catch (e) { /* ignore */ }
-})();
-</script>
-
 
 <!-- 5년 추이 차트 -->
-
-<div class="chart-container">
-  <h2>📈 Price Trend (2017 → 2024)</h2>
-  <div class="chart-wrapper">
-    <canvas id="trendChart"></canvas>
-  </div>
-</div>
 
 
 <!-- 🆕 FHFA HTML 섹션 삽입 위치 ① -->
@@ -388,9 +275,13 @@
 
 <div class="market-notes">
   <h2>📝 Local Market Analysis</h2>
-  <p>Crisp County exhibits a buyer‑dominant environment, as indicated by a price‑to‑income ratio of 3.11—slightly below the national average of 3.20—and a rent burden of 20.7% versus the national benchmark of 17.2%, suggesting housing costs consume a larger share of local earnings. The owner‑occupancy rate of 55.5% and the 2024 median home value of $140,200, up 16.1% from 2023, contrast with modest rent levels at $778 per month, where rent growth has lagged behind the steep 13% to 16% annual home‑value gains observed since 2021. Relative to state and national averages, home values are 29.2% and 38.4% lower respectively, while median household income trails the national figure by 33.7%, reinforcing the affordability pressure despite lower absolute prices. The price‑to‑rent ratio of 15.0, below the national 18.7, signals a divergence where home prices appreciate faster than rental rates, a notable pattern that may reflect speculative activity or limited rental supply.
+  <p>Crisp County’s housing environment is presently a buyer‑favored market. The price‑to‑income ratio of 3.11 sits slightly below the national average of 3.20, indicating that homes are relatively inexpensive for local earners, while the rent‑burden metric of 20.7 % of income exceeds the national 17.2 % threshold, suggesting that renters face tighter budgets. Owner occupancy stands at 55.5 %, leaving a sizable rental pool, yet the higher rent burden and lower price‑to‑rent ratio of 15.0 (versus the national 18.7) reinforce buyer advantage because purchasing yields a more attractive cost‑per‑unit of housing than renting.
 
-A potential buyer should recognize that the rapid appreciation—$83,900 in 2017 to $140,200 in 2024—outpaces income growth and rental market expansion, creating heightened competition for entry‑level properties. The composite rating’s affordability axis at 30.3/100 drives the overall stress classification, while the momentum axis at 57.6/100 reflects the sustained double‑digit annual gains in home values. Stability remains low at 8.2/100, indicating limited price volatility buffers, whereas vitality at 35.1/100 underscores modest economic diversification. Local employment of 7,109 jobs with an average weekly wage of $909 supports demand, yet only 27 new single‑family units authorized in 2025 constrain supply. Net migration of +331 filers, with inflows averaging $56,764 income versus outflows at $57,281, suggests modest population growth that does not fully offset housing cost pressures. The 30‑year fixed mortgage rate of 7.24% further tightens purchasing power, making the current market particularly challenging for first‑time entrants despite the county’s relatively low home‑value baseline.</p>
+Multi‑year price data reveal a pronounced acceleration after 2020. From a flat 2020 median of $83,100, values climbed 17.1 % in 2021, 9.9 % in 2022, 13.0 % in 2023, and 16.1 % in 2024, producing a compound annual growth rate near 12 % over the 2017‑2024 span. In contrast, median gross rent of $778 per month has risen modestly, lagging behind price gains and driving the widening price‑to‑rent gap. This divergence is underscored by the FHFA HPI, which posted a 9.76 % county‑level year‑over‑year increase in 2025—seven points above the state’s 1.83 % rise—demonstrating that transaction prices are appreciating far faster than rental rates.
+
+Economic fundamentals support the price surge. Employment totals 7,109 jobs with an average weekly wage of $909, providing a modest but stable income base. Housing supply is constrained, with only 27 new single‑family units authorized in 2025, limiting new inventory. Net migration added 331 high‑income filers (average $56,764) despite a near‑balanced inflow/outflow, indicating modest population growth without overwhelming demand. The prevailing 30‑year mortgage rate of 7.18 % tempers purchasing power but does not offset the affordability edge created by low home values—home values remain 38.4 % below the national average and 29.2 % below the Georgia average.
+
+The composite rating reflects strong momentum (75.2 / 100) driven by rapid price appreciation, while low scores in stability (8.2) and affordability (30.3) pull the overall assessment down to a stressed level. The dominant influence of price growth, combined with limited new supply and elevated rent burden, signals that buyers benefit from comparatively low entry costs, whereas renters confront increasing pressure on household budgets.</p>
   <p class="notes-source">
     Compiled from U.S. Census ACS 2024 5-Year Estimates,
     FHFA House Price Index, BLS QCEW, and IRS migration data.
@@ -574,164 +465,12 @@ A potential buyer should recognize that the rapid appreciation—$83,900 in 2017
   <strong>Data Source:</strong> U.S. Census Bureau, American Community Survey (ACS)
   2024 5-Year Estimates (2017–2024).
   Variables: B25077 (Median Home Value), B25064 (Median Gross Rent),
-  B25003 (Tenure). Data collected on 2026-11-15. The price-to-rent
+  B25003 (Tenure). Data collected on 2026-12-19. The price-to-rent
   ratio is calculated as Median Home Value ÷ (Median Monthly Rent × 12).
 </p>
 </article>
 
 <!-- 👇 여기에 차트 스크립트 삽입 👇 -->
-
-<script>
-(function() {
-  const years = ["2017", "2018", "2019", "2020", "2021", "2022", "2023", "2024"];
-  const yearlyData = {
-    
-    "2017": {
-      "home_value": 83900,
-      "rent": 624
-    },
-    
-    "2018": {
-      "home_value": 85200,
-      "rent": 656
-    },
-    
-    "2019": {
-      "home_value": 83100,
-      "rent": 649
-    },
-    
-    "2020": {
-      "home_value": 83100,
-      "rent": 641
-    },
-    
-    "2021": {
-      "home_value": 97300,
-      "rent": 695
-    },
-    
-    "2022": {
-      "home_value": 106900,
-      "rent": 735
-    },
-    
-    "2023": {
-      "home_value": 120800,
-      "rent": 743
-    },
-    
-    "2024": {
-      "home_value": 140200,
-      "rent": 778
-    }
-    
-  };
-  const homeValues = years.map(y => yearlyData[y].home_value);
-  const annualRents = years.map(y => yearlyData[y].rent ? yearlyData[y].rent * 12 : null);
-  
-  const ctx = document.getElementById('trendChart');
-  if (!ctx) return;
-  
-  new Chart(ctx.getContext('2d'), {
-    type: 'line',
-    data: {
-      labels: years,
-      datasets: [
-        {
-          label: 'Median Home Value',
-          data: homeValues,
-          borderColor: '#1a3d5c',
-          backgroundColor: 'rgba(26, 61, 92, 0.15)',
-          borderWidth: 3,
-          pointRadius: 5,
-          pointHoverRadius: 7,
-          tension: 0.3,
-          fill: true,
-          yAxisID: 'y'                       // ← 추가
-        },
-        {
-          label: 'Annual Rent (×12)',
-          data: annualRents,
-          borderColor: '#e67e22',
-          backgroundColor: 'rgba(230, 126, 34, 0.15)',
-          borderWidth: 3,
-          pointRadius: 5,
-          pointHoverRadius: 7,
-          tension: 0.3,
-          fill: true,
-          yAxisID: 'y1'                      // ← 추가
-        }
-      ]
-    },
-        options: {
-      responsive: true,
-      maintainAspectRatio: false,
-      interaction: {
-        mode: 'index',
-        intersect: false
-      },
-      plugins: {
-        legend: {
-          position: 'top',
-          labels: { font: { size: 13 } }
-        },
-        tooltip: {
-          callbacks: {
-            label: function(context) {
-              return context.dataset.label + ': $' + context.parsed.y.toLocaleString('en-US');
-            }
-          }
-        }
-      },
-      scales: {
-        y: {
-          type: 'linear',
-          display: true,
-          position: 'left',
-          title: {
-            display: true,
-            text: 'Home Value ($)',
-            color: '#1a3d5c',
-            font: { size: 12, weight: 'bold' }
-          },
-          beginAtZero: false,
-          ticks: {
-            color: '#1a3d5c',
-            callback: function(value) {
-              return '$' + (value / 1000).toFixed(0) + 'k';
-            }
-          }
-        },
-        y1: {
-          type: 'linear',
-          display: true,
-          position: 'right',
-          title: {
-            display: true,
-            text: 'Annual Rent ($)',
-            color: '#e67e22',
-            font: { size: 12, weight: 'bold' }
-          },
-          beginAtZero: true,
-          grid: {
-            drawOnChartArea: false
-          },
-          ticks: {
-            color: '#e67e22',
-            callback: function(value) {
-              return '$' + (value / 1000).toFixed(0) + 'k';
-            }
-          }
-        },
-        x: {
-          grid: { display: false }
-        }
-      }
-    }
-  });
-})();
-</script>
 
 <!-- 👆 여기까지 👆 -->
 

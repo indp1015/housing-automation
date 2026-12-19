@@ -89,8 +89,8 @@
 
 <p class="payment-teaser">
   💰 <strong>Estimated monthly payment:</strong>
-  from <strong>$754/mo</strong>
-  <span class="teaser-detail">(20% down, 30-yr fixed at 7.18%)</span>
+  from <strong>$752/mo</strong>
+  <span class="teaser-detail">(20% down, 30-yr fixed at 7.15%)</span>
   &nbsp;·&nbsp;
   <a href="https://mortgage.dataindp.com/calculator.html?state=GA&county=13027&price=139200">
     Open full mortgage calculator for Brooks County →
@@ -98,16 +98,16 @@
 </p>
 
 
-<div class="market-score-badge tier-stressed">
+<div class="market-score-badge tier-challenging">
   <div class="score-main">
-    <span class="score-number">46.3</span>
+    <span class="score-number">50.4</span>
     <span class="score-denom">/ 100</span>
   </div>
   <div class="score-meta">
-    <span class="score-tier-label">Market Score: Stressed · 🔥 Boom Phase</span>
+    <span class="score-tier-label">Market Score: Challenging · 🔥 Boom Phase</span>
     <div class="score-breakdown">
       <span title="Affordability">💰 33.3</span>
-      <span title="Stability">🏠 24.4</span>
+      <span title="Stability">🏠 40.6</span>
       <span title="Momentum">📈 82.8</span>
       <span title="Vitality">⚡ 47.7</span>
     </div>
@@ -133,121 +133,8 @@
 
 <!-- 🆕 Livability Mini Widget -->
 
-<div class="livability-mini-card" data-fips="13027">
-  <div class="lmc-header">
-    <span class="lmc-title">🏘️ Livability Score</span>
-    <a href="/livability.html" class="lmc-cta">Customize weights →</a>
-  </div>
-  <div class="lmc-score-row">
-    <span class="lmc-score" id="lmc-score-value">26.1</span>
-    <span class="lmc-denom">/ 100</span>
-    <span class="lmc-note" id="lmc-weights-label" title="Score reflects your saved priorities (or default weights if you haven't customized)">Default weights</span>
-  </div>
-  <div class="lmc-axes">
-    
-    
-      
-      <div class="lmc-axis-row">
-        <span class="lmc-axis-label">Affordability</span>
-        <div class="lmc-axis-track">
-          <div class="lmc-axis-fill axis-affordability" style="width: 31%"></div>
-        </div>
-        <span class="lmc-axis-val">31.4</span>
-      </div>
-    
-      
-      <div class="lmc-axis-row">
-        <span class="lmc-axis-label">Stability</span>
-        <div class="lmc-axis-track">
-          <div class="lmc-axis-fill axis-stability" style="width: 4%"></div>
-        </div>
-        <span class="lmc-axis-val">3.9</span>
-      </div>
-    
-      
-      <div class="lmc-axis-row">
-        <span class="lmc-axis-label">Momentum</span>
-        <div class="lmc-axis-track">
-          <div class="lmc-axis-fill axis-momentum" style="width: 16%"></div>
-        </div>
-        <span class="lmc-axis-val">16.1</span>
-      </div>
-    
-      
-      <div class="lmc-axis-row">
-        <span class="lmc-axis-label">Safety</span>
-        <div class="lmc-axis-track">
-          <div class="lmc-axis-fill axis-safety" style="width: 53%"></div>
-        </div>
-        <span class="lmc-axis-val">53.1</span>
-      </div>
-    
-      
-      <div class="lmc-axis-row">
-        <span class="lmc-axis-label">Health</span>
-        <div class="lmc-axis-track">
-          <div class="lmc-axis-fill axis-health" style="width: 4%"></div>
-        </div>
-        <span class="lmc-axis-val">4.1</span>
-      </div>
-    
-      
-      <div class="lmc-axis-row">
-        <span class="lmc-axis-label">Amenities</span>
-        <div class="lmc-axis-track">
-          <div class="lmc-axis-fill axis-amenities" style="width: 34%"></div>
-        </div>
-        <span class="lmc-axis-val">34.2</span>
-      </div>
-    
-  </div>
-  <p class="lmc-footer">
-    Livability Score combines affordability, stability, momentum, safety, health,
-    and amenities — each normalized to a percentile rank across 3,135 U.S. counties.
-    <a href="/livability.html">Compare all counties →</a>
-    <br><span style="font-size:0.75rem; color:#888;">
-    Note: Momentum here uses 5-year CAGR only, differing from the Market Score's blended momentum (CAGR + FHFA YoY).
-    </span>
-  </p>
-</div>
-<script>
-(function() {
-  // 🆕 사용자 weights(localStorage) 반영 → 두 페이지 점수 완전 일치
-  try {
-    const DEFAULT = {affordability:25, stability:15, momentum:15, safety:15, health:10, amenities:20};
-    const saved = JSON.parse(localStorage.getItem('livability_weights_v2') || 'null');
-    if (!saved) return;  // 저장값 없음 → 기본값 유지
-    
-    const isDefault = Object.keys(DEFAULT).every(k => saved[k] === DEFAULT[k]);
-    if (isDefault) return;  // 기본값과 같음 → 재계산 불필요
-    
-    const axes = {"affordability": 31.4, "amenities": 34.2, "health": 4.1, "momentum": 16.1, "safety": 53.1, "stability": 3.9};
-    let num = 0, den = 0;
-    Object.keys(DEFAULT).forEach(k => {
-      const v = axes[k], w = saved[k];
-      if (v != null && w > 0) { num += v * w; den += w; }
-    });
-    if (den > 0) {
-      const score = (num / den).toFixed(1);
-      document.getElementById('lmc-score-value').textContent = score;
-      const label = document.getElementById('lmc-weights-label');
-      label.textContent = 'Your custom weights';
-      label.style.color = '#3498db';
-      label.style.fontWeight = '600';
-    }
-  } catch (e) { /* ignore */ }
-})();
-</script>
-
 
 <!-- 5년 추이 차트 -->
-
-<div class="chart-container">
-  <h2>📈 Price Trend (2017 → 2024)</h2>
-  <div class="chart-wrapper">
-    <canvas id="trendChart"></canvas>
-  </div>
-</div>
 
 
 <!-- 🆕 FHFA HTML 섹션 삽입 위치 ① -->
@@ -430,11 +317,11 @@
 
 <div class="market-notes">
   <h2>📝 Local Market Analysis</h2>
-  <p>Brooks County’s housing market leans toward a buyer‑oriented environment, as the median home value of $139,200 is 38.9 % below the national average and the price‑to‑income ratio of 2.97 falls modestly under the national benchmark of 3.20, while rent burden sits at 20.7 % versus 17.2 % nationally. The 71.7 % owner‑occupancy rate and limited multi‑family construction—only 58 single‑family permits in 2025—further tilt the balance toward purchasers. Trend data reveal a volatile trajectory: home values surged 17.9 % in 2024 after a 12.6 % dip in 2020, yet the 2023 decline of 8.0 % interrupts any linear growth narrative. Rents remain stable at $809 monthly, producing a price‑to‑rent ratio of 14.3, well below the national 18.7, indicating that price appreciation outpaces rental growth—a notable divergence that suggests speculative pressure on ownership rather than rental demand.
+  <p>Brooks County presents a buyer’s market characterized by significant affordability advantages relative to national benchmarks, though volatility undermines stability. The price-to-income ratio of 2.97 sits well below the 3.20 national average, and home values trail the U.S. median by 38.9 percent and the Georgia average by 29.7 percent. However, rent burden consumes 20.7 percent of household income, exceeding the 17.2 percent national norm, while the price-to-rent ratio of 14.3—versus 18.7 nationally—signals ownership is comparatively cheaper than renting. Owner occupancy at 71.7 percent reflects a market dominated by homeowners, yet the multi-year price trajectory reveals extreme instability: a 21.5 percent surge in 2022, an 8.0 percent correction in 2023, and a 17.9 percent rebound in 2024. This volatility, combined with a low stability metric, contrasts sharply with strong momentum indicators.
 
-Affordability metrics are mixed; the county’s median household income of $46,807 is 31.2 % lower than the national median, and the rent‑burden figure exceeds the typical threshold, signaling strain for renters despite relatively low rent levels. Compared with Georgia’s averages, Brooks County’s home values lag by 29.7 % and incomes by a similar margin, positioning it firmly in the lower‑priced segment of the regional market. The modest net migration of +268 filers, with inbound households earning slightly less than outbound ones, hints at a balanced population flow that does not dramatically alter demand pressures.
+A notable divergence exists between accelerating home values and lagging rent growth, with the FHFA House Price Index rising 8.79 percent year-over-year in 2025—outpacing the state’s 1.83 percent gain by nearly seven percentage points. Meanwhile, housing supply remains constrained to 58 single-family permits with zero multi-family authorizations, limiting inventory expansion. Net migration of +268 filers (2021–2022) brings households with average incomes near $55,000, roughly 17 percent above the local median, potentially intensifying demand pressure. The 7.18 percent mortgage rate elevates financing costs, but the low absolute price point keeps monthly payments accessible for incoming buyers.
 
-Local employment totals 2,721 jobs with an average weekly wage of $944, supporting modest purchasing power, while the 30‑year mortgage rate of 7.24 % raises financing costs. The composite rating of 42.2 reflects primary weakness in affordability and stability, offset partially by strong momentum—evidenced by the sharp 2024 price rebound—while vitality remains moderate. The low multi‑family supply and the gap between price and rent growth are the key drivers behind the overall rating, underscoring that buyers benefit from lower absolute prices but must contend with higher financing costs and limited rental alternatives.</p>
+Local economic fundamentals provide modest support: 2,721 jobs at a $944 average weekly wage yield an annualized income near $49,000, roughly aligned with the county median. The composite assessment reflects high momentum driven by recent price appreciation and migration inflows, offset by severely depressed stability and affordability scores rooted in historical volatility and rent-burden metrics. Vitality registers near neutral, reflecting employment scale relative to population. For participants, the market offers low entry costs and strong recent appreciation, but the erratic price history and elevated rent burden warrant caution regarding long-term cost predictability.</p>
   <p class="notes-source">
     Compiled from U.S. Census ACS 2024 5-Year Estimates,
     FHFA House Price Index, BLS QCEW, and IRS migration data.
@@ -618,164 +505,12 @@ Local employment totals 2,721 jobs with an average weekly wage of $944, supporti
   <strong>Data Source:</strong> U.S. Census Bureau, American Community Survey (ACS)
   2024 5-Year Estimates (2017–2024).
   Variables: B25077 (Median Home Value), B25064 (Median Gross Rent),
-  B25003 (Tenure). Data collected on 2026-11-15. The price-to-rent
+  B25003 (Tenure). Data collected on 2026-12-19. The price-to-rent
   ratio is calculated as Median Home Value ÷ (Median Monthly Rent × 12).
 </p>
 </article>
 
 <!-- 👇 여기에 차트 스크립트 삽입 👇 -->
-
-<script>
-(function() {
-  const years = ["2017", "2018", "2019", "2020", "2021", "2022", "2023", "2024"];
-  const yearlyData = {
-    
-    "2017": {
-      "home_value": 92400,
-      "rent": 647
-    },
-    
-    "2018": {
-      "home_value": 96900,
-      "rent": 701
-    },
-    
-    "2019": {
-      "home_value": 107800,
-      "rent": 685
-    },
-    
-    "2020": {
-      "home_value": 94200,
-      "rent": 615
-    },
-    
-    "2021": {
-      "home_value": 105700,
-      "rent": 649
-    },
-    
-    "2022": {
-      "home_value": 128400,
-      "rent": 738
-    },
-    
-    "2023": {
-      "home_value": 118100,
-      "rent": 752
-    },
-    
-    "2024": {
-      "home_value": 139200,
-      "rent": 809
-    }
-    
-  };
-  const homeValues = years.map(y => yearlyData[y].home_value);
-  const annualRents = years.map(y => yearlyData[y].rent ? yearlyData[y].rent * 12 : null);
-  
-  const ctx = document.getElementById('trendChart');
-  if (!ctx) return;
-  
-  new Chart(ctx.getContext('2d'), {
-    type: 'line',
-    data: {
-      labels: years,
-      datasets: [
-        {
-          label: 'Median Home Value',
-          data: homeValues,
-          borderColor: '#1a3d5c',
-          backgroundColor: 'rgba(26, 61, 92, 0.15)',
-          borderWidth: 3,
-          pointRadius: 5,
-          pointHoverRadius: 7,
-          tension: 0.3,
-          fill: true,
-          yAxisID: 'y'                       // ← 추가
-        },
-        {
-          label: 'Annual Rent (×12)',
-          data: annualRents,
-          borderColor: '#e67e22',
-          backgroundColor: 'rgba(230, 126, 34, 0.15)',
-          borderWidth: 3,
-          pointRadius: 5,
-          pointHoverRadius: 7,
-          tension: 0.3,
-          fill: true,
-          yAxisID: 'y1'                      // ← 추가
-        }
-      ]
-    },
-        options: {
-      responsive: true,
-      maintainAspectRatio: false,
-      interaction: {
-        mode: 'index',
-        intersect: false
-      },
-      plugins: {
-        legend: {
-          position: 'top',
-          labels: { font: { size: 13 } }
-        },
-        tooltip: {
-          callbacks: {
-            label: function(context) {
-              return context.dataset.label + ': $' + context.parsed.y.toLocaleString('en-US');
-            }
-          }
-        }
-      },
-      scales: {
-        y: {
-          type: 'linear',
-          display: true,
-          position: 'left',
-          title: {
-            display: true,
-            text: 'Home Value ($)',
-            color: '#1a3d5c',
-            font: { size: 12, weight: 'bold' }
-          },
-          beginAtZero: false,
-          ticks: {
-            color: '#1a3d5c',
-            callback: function(value) {
-              return '$' + (value / 1000).toFixed(0) + 'k';
-            }
-          }
-        },
-        y1: {
-          type: 'linear',
-          display: true,
-          position: 'right',
-          title: {
-            display: true,
-            text: 'Annual Rent ($)',
-            color: '#e67e22',
-            font: { size: 12, weight: 'bold' }
-          },
-          beginAtZero: true,
-          grid: {
-            drawOnChartArea: false
-          },
-          ticks: {
-            color: '#e67e22',
-            callback: function(value) {
-              return '$' + (value / 1000).toFixed(0) + 'k';
-            }
-          }
-        },
-        x: {
-          grid: { display: false }
-        }
-      }
-    }
-  });
-})();
-</script>
 
 <!-- 👆 여기까지 👆 -->
 

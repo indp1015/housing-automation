@@ -89,8 +89,8 @@
 
 <p class="payment-teaser">
   💰 <strong>Estimated monthly payment:</strong>
-  from <strong>$770/mo</strong>
-  <span class="teaser-detail">(20% down, 30-yr fixed at 7.18%)</span>
+  from <strong>$767/mo</strong>
+  <span class="teaser-detail">(20% down, 30-yr fixed at 7.15%)</span>
   &nbsp;·&nbsp;
   <a href="https://mortgage.dataindp.com/calculator.html?state=GA&county=13105&price=142000">
     Open full mortgage calculator for Elbert County →
@@ -100,14 +100,14 @@
 
 <div class="market-score-badge tier-challenging">
   <div class="score-main">
-    <span class="score-number">52.0</span>
+    <span class="score-number">55.0</span>
     <span class="score-denom">/ 100</span>
   </div>
   <div class="score-meta">
     <span class="score-tier-label">Market Score: Challenging · 📈 Growth Phase</span>
     <div class="score-breakdown">
       <span title="Affordability">💰 60.8</span>
-      <span title="Stability">🏠 26.0</span>
+      <span title="Stability">🏠 38.2</span>
       <span title="Momentum">📈 53.8</span>
       <span title="Vitality">⚡ 69.0</span>
     </div>
@@ -133,121 +133,8 @@
 
 <!-- 🆕 Livability Mini Widget -->
 
-<div class="livability-mini-card" data-fips="13105">
-  <div class="lmc-header">
-    <span class="lmc-title">🏘️ Livability Score</span>
-    <a href="/livability.html" class="lmc-cta">Customize weights →</a>
-  </div>
-  <div class="lmc-score-row">
-    <span class="lmc-score" id="lmc-score-value">45.3</span>
-    <span class="lmc-denom">/ 100</span>
-    <span class="lmc-note" id="lmc-weights-label" title="Score reflects your saved priorities (or default weights if you haven't customized)">Default weights</span>
-  </div>
-  <div class="lmc-axes">
-    
-    
-      
-      <div class="lmc-axis-row">
-        <span class="lmc-axis-label">Affordability</span>
-        <div class="lmc-axis-track">
-          <div class="lmc-axis-fill axis-affordability" style="width: 59%"></div>
-        </div>
-        <span class="lmc-axis-val">59.2</span>
-      </div>
-    
-      
-      <div class="lmc-axis-row">
-        <span class="lmc-axis-label">Stability</span>
-        <div class="lmc-axis-track">
-          <div class="lmc-axis-fill axis-stability" style="width: 15%"></div>
-        </div>
-        <span class="lmc-axis-val">15.2</span>
-      </div>
-    
-      
-      <div class="lmc-axis-row">
-        <span class="lmc-axis-label">Momentum</span>
-        <div class="lmc-axis-track">
-          <div class="lmc-axis-fill axis-momentum" style="width: 86%"></div>
-        </div>
-        <span class="lmc-axis-val">86.1</span>
-      </div>
-    
-      
-      <div class="lmc-axis-row">
-        <span class="lmc-axis-label">Safety</span>
-        <div class="lmc-axis-track">
-          <div class="lmc-axis-fill axis-safety" style="width: 28%"></div>
-        </div>
-        <span class="lmc-axis-val">28.0</span>
-      </div>
-    
-      
-      <div class="lmc-axis-row">
-        <span class="lmc-axis-label">Health</span>
-        <div class="lmc-axis-track">
-          <div class="lmc-axis-fill axis-health" style="width: 24%"></div>
-        </div>
-        <span class="lmc-axis-val">23.7</span>
-      </div>
-    
-      
-      <div class="lmc-axis-row">
-        <span class="lmc-axis-label">Amenities</span>
-        <div class="lmc-axis-track">
-          <div class="lmc-axis-fill axis-amenities" style="width: 44%"></div>
-        </div>
-        <span class="lmc-axis-val">43.9</span>
-      </div>
-    
-  </div>
-  <p class="lmc-footer">
-    Livability Score combines affordability, stability, momentum, safety, health,
-    and amenities — each normalized to a percentile rank across 3,135 U.S. counties.
-    <a href="/livability.html">Compare all counties →</a>
-    <br><span style="font-size:0.75rem; color:#888;">
-    Note: Momentum here uses 5-year CAGR only, differing from the Market Score's blended momentum (CAGR + FHFA YoY).
-    </span>
-  </p>
-</div>
-<script>
-(function() {
-  // 🆕 사용자 weights(localStorage) 반영 → 두 페이지 점수 완전 일치
-  try {
-    const DEFAULT = {affordability:25, stability:15, momentum:15, safety:15, health:10, amenities:20};
-    const saved = JSON.parse(localStorage.getItem('livability_weights_v2') || 'null');
-    if (!saved) return;  // 저장값 없음 → 기본값 유지
-    
-    const isDefault = Object.keys(DEFAULT).every(k => saved[k] === DEFAULT[k]);
-    if (isDefault) return;  // 기본값과 같음 → 재계산 불필요
-    
-    const axes = {"affordability": 59.2, "amenities": 43.9, "health": 23.7, "momentum": 86.1, "safety": 28.0, "stability": 15.2};
-    let num = 0, den = 0;
-    Object.keys(DEFAULT).forEach(k => {
-      const v = axes[k], w = saved[k];
-      if (v != null && w > 0) { num += v * w; den += w; }
-    });
-    if (den > 0) {
-      const score = (num / den).toFixed(1);
-      document.getElementById('lmc-score-value').textContent = score;
-      const label = document.getElementById('lmc-weights-label');
-      label.textContent = 'Your custom weights';
-      label.style.color = '#3498db';
-      label.style.fontWeight = '600';
-    }
-  } catch (e) { /* ignore */ }
-})();
-</script>
-
 
 <!-- 5년 추이 차트 -->
-
-<div class="chart-container">
-  <h2>📈 Price Trend (2017 → 2024)</h2>
-  <div class="chart-wrapper">
-    <canvas id="trendChart"></canvas>
-  </div>
-</div>
 
 
 <!-- 🆕 FHFA HTML 섹션 삽입 위치 ① -->
@@ -409,11 +296,13 @@
 
 <div class="market-notes">
   <h2>📝 Local Market Analysis</h2>
-  <p>The Elbert County housing market is best classified as a buyer‑focused environment. The price‑to‑income ratio of 2.43 is markedly below the national benchmark of 3.20, while rent burden sits at 17.3 % of household income, essentially matching the national average of 17.2 %. Owner occupancy of 70.9 % underscores strong home‑ownership demand, and the price‑to‑rent ratio of 14.0 falls well under the national 18.7, indicating that purchasing costs are relatively inexpensive compared with renting. These metrics collectively favor purchasers rather than renters.
+  <p>Elbert County’s housing environment is presently a buyer‑favored market. The median home value of $142,000 translates to a price‑to‑income ratio of 2.43, well below the national average of 3.20, while the rent‑burden metric of 17.3 % of household income sits essentially at the national norm of 17.2 %. The low ratio indicates that purchase costs are modest relative to earnings, and the comparable rent burden suggests that renters are not experiencing disproportionate cost pressure, reinforcing a market tilt toward ownership.  
 
-Home‑value trends reveal a pronounced acceleration. From $92,000 in 2021 to $142,000 in 2024, the county recorded a 23.9 % year‑over‑year jump, following a 13.% increase in 2022 and a 9.7 % rise in 2023. In contrast, rent growth appears muted, as evidenced by the declining price‑to‑rent ratio, suggesting a divergence where prices are outpacing rental income. The rapid appreciation, coupled with a limited supply of 129 new units in 2025—127 single‑family and only 2 multi‑family—creates upward pressure on home values while keeping rental costs relatively stable.
+The multi‑year price trajectory underscores a dramatic acceleration: from $81,800 in 2017 to $142,000 in 2024, the median value rose 73.6 % overall, with a 23.9 % jump in the most recent year—far outpacing the 9.7 % increase in 2023 and the 13.6 % gain in 2022. In contrast, median gross rent has remained stable around $844 per month, yielding a price‑to‑rent ratio of 14.0 versus the national 18.7. This divergence signals that home values are appreciating far faster than rental rates, a pattern confirmed by the FHFA HPI, which posted a 3.21 % county‑wide year‑over‑year rise in 2025—1.38 percentage points above the state’s 1.83 % gain.  
 
-Affordability remains solid relative to national standards. The price‑to‑income ratio of 2.43 signals that median home values consume a smaller share of median household income ($58,450) than the national norm. Renters also experience modest burden, with median gross rent of $844 representing 17.3 % of income. Regionally, Elbert’s home values sit 37</p>
+Affordability is bolstered by the county’s median household income of $58,450, which is 14 % below the national average but still supports the low price‑to‑income ratio. Employment figures show 4,468 jobs with an average weekly wage of $887, providing a stable earnings base. Housing supply is modest but growing, with 129 new units authorized in 2025 (127 single‑family), indicating limited but ongoing construction. Net migration added 560 filers between 2021‑2022, suggesting modest inflow that offsets outflow and contributes to demand without overwhelming supply.  
+
+The composite assessment reflects strong vitality (score ≈ 69) driven by low affordability constraints and robust price momentum, yet stability is weak (≈ 26) because rapid price gains outstrip rent growth and could pressure future resale dynamics. High mortgage rates at 7.18 % temper buying power, but the low price‑to‑income ratio keeps the market accessible. Prospective buyers should recognize the attractive entry price relative to income, while renters can expect rents to remain stable in the near term despite rising home values.</p>
   <p class="notes-source">
     Compiled from U.S. Census ACS 2024 5-Year Estimates,
     FHFA House Price Index, BLS QCEW, and IRS migration data.
@@ -597,164 +486,12 @@ Affordability remains solid relative to national standards. The price‑to‑inc
   <strong>Data Source:</strong> U.S. Census Bureau, American Community Survey (ACS)
   2024 5-Year Estimates (2017–2024).
   Variables: B25077 (Median Home Value), B25064 (Median Gross Rent),
-  B25003 (Tenure). Data collected on 2026-11-15. The price-to-rent
+  B25003 (Tenure). Data collected on 2026-12-19. The price-to-rent
   ratio is calculated as Median Home Value ÷ (Median Monthly Rent × 12).
 </p>
 </article>
 
 <!-- 👇 여기에 차트 스크립트 삽입 👇 -->
-
-<script>
-(function() {
-  const years = ["2017", "2018", "2019", "2020", "2021", "2022", "2023", "2024"];
-  const yearlyData = {
-    
-    "2017": {
-      "home_value": 81800,
-      "rent": 583
-    },
-    
-    "2018": {
-      "home_value": 80600,
-      "rent": 634
-    },
-    
-    "2019": {
-      "home_value": 84700,
-      "rent": 685
-    },
-    
-    "2020": {
-      "home_value": 87400,
-      "rent": 674
-    },
-    
-    "2021": {
-      "home_value": 92000,
-      "rent": 711
-    },
-    
-    "2022": {
-      "home_value": 104500,
-      "rent": 828
-    },
-    
-    "2023": {
-      "home_value": 114600,
-      "rent": 849
-    },
-    
-    "2024": {
-      "home_value": 142000,
-      "rent": 844
-    }
-    
-  };
-  const homeValues = years.map(y => yearlyData[y].home_value);
-  const annualRents = years.map(y => yearlyData[y].rent ? yearlyData[y].rent * 12 : null);
-  
-  const ctx = document.getElementById('trendChart');
-  if (!ctx) return;
-  
-  new Chart(ctx.getContext('2d'), {
-    type: 'line',
-    data: {
-      labels: years,
-      datasets: [
-        {
-          label: 'Median Home Value',
-          data: homeValues,
-          borderColor: '#1a3d5c',
-          backgroundColor: 'rgba(26, 61, 92, 0.15)',
-          borderWidth: 3,
-          pointRadius: 5,
-          pointHoverRadius: 7,
-          tension: 0.3,
-          fill: true,
-          yAxisID: 'y'                       // ← 추가
-        },
-        {
-          label: 'Annual Rent (×12)',
-          data: annualRents,
-          borderColor: '#e67e22',
-          backgroundColor: 'rgba(230, 126, 34, 0.15)',
-          borderWidth: 3,
-          pointRadius: 5,
-          pointHoverRadius: 7,
-          tension: 0.3,
-          fill: true,
-          yAxisID: 'y1'                      // ← 추가
-        }
-      ]
-    },
-        options: {
-      responsive: true,
-      maintainAspectRatio: false,
-      interaction: {
-        mode: 'index',
-        intersect: false
-      },
-      plugins: {
-        legend: {
-          position: 'top',
-          labels: { font: { size: 13 } }
-        },
-        tooltip: {
-          callbacks: {
-            label: function(context) {
-              return context.dataset.label + ': $' + context.parsed.y.toLocaleString('en-US');
-            }
-          }
-        }
-      },
-      scales: {
-        y: {
-          type: 'linear',
-          display: true,
-          position: 'left',
-          title: {
-            display: true,
-            text: 'Home Value ($)',
-            color: '#1a3d5c',
-            font: { size: 12, weight: 'bold' }
-          },
-          beginAtZero: false,
-          ticks: {
-            color: '#1a3d5c',
-            callback: function(value) {
-              return '$' + (value / 1000).toFixed(0) + 'k';
-            }
-          }
-        },
-        y1: {
-          type: 'linear',
-          display: true,
-          position: 'right',
-          title: {
-            display: true,
-            text: 'Annual Rent ($)',
-            color: '#e67e22',
-            font: { size: 12, weight: 'bold' }
-          },
-          beginAtZero: true,
-          grid: {
-            drawOnChartArea: false
-          },
-          ticks: {
-            color: '#e67e22',
-            callback: function(value) {
-              return '$' + (value / 1000).toFixed(0) + 'k';
-            }
-          }
-        },
-        x: {
-          grid: { display: false }
-        }
-      }
-    }
-  });
-})();
-</script>
 
 <!-- 👆 여기까지 👆 -->
 
