@@ -139,7 +139,7 @@
     <a href="/livability.html" class="lmc-cta">Customize weights →</a>
   </div>
   <div class="lmc-score-row">
-    <span class="lmc-score" id="lmc-score-value">43.6</span>
+    <span class="lmc-score" id="lmc-score-value">43.7</span>
     <span class="lmc-denom">/ 100</span>
     <span class="lmc-note" id="lmc-weights-label" title="Score reflects your saved priorities (or default weights if you haven't customized)">Default weights</span>
   </div>
@@ -197,7 +197,7 @@
         <div class="lmc-axis-track">
           <div class="lmc-axis-fill axis-amenities" style="width: 20%"></div>
         </div>
-        <span class="lmc-axis-val">20.0</span>
+        <span class="lmc-axis-val">20.3</span>
       </div>
     
   </div>
@@ -221,7 +221,7 @@
     const isDefault = Object.keys(DEFAULT).every(k => saved[k] === DEFAULT[k]);
     if (isDefault) return;  // 기본값과 같음 → 재계산 불필요
     
-    const axes = {"affordability": 34.4, "amenities": 20.0, "health": 45.3, "momentum": 93.7, "safety": 55.9, "stability": 27.2};
+    const axes = {"affordability": 34.4, "amenities": 20.3, "health": 45.3, "momentum": 93.7, "safety": 55.9, "stability": 27.2};
     let num = 0, den = 0;
     Object.keys(DEFAULT).forEach(k => {
       const v = axes[k], w = saved[k];

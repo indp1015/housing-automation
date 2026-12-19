@@ -197,7 +197,7 @@
         <div class="lmc-axis-track">
           <div class="lmc-axis-fill axis-amenities" style="width: 19%"></div>
         </div>
-        <span class="lmc-axis-val">19.0</span>
+        <span class="lmc-axis-val">19.1</span>
       </div>
     
   </div>
@@ -221,7 +221,7 @@
     const isDefault = Object.keys(DEFAULT).every(k => saved[k] === DEFAULT[k]);
     if (isDefault) return;  // 기본값과 같음 → 재계산 불필요
     
-    const axes = {"affordability": 40.8, "amenities": 19.0, "health": 3.3, "momentum": 5.3, "safety": 64.0, "stability": 34.0};
+    const axes = {"affordability": 40.8, "amenities": 19.1, "health": 3.3, "momentum": 5.3, "safety": 64.0, "stability": 34.0};
     let num = 0, den = 0;
     Object.keys(DEFAULT).forEach(k => {
       const v = axes[k], w = saved[k];
@@ -338,27 +338,13 @@
 
 <div class="market-notes">
   <h2>📝 Local Market Analysis</h2>
-  <p>1.  **Analyze the Request:**
-    *   **Topic:** Housing market analysis for Monroe County, Alabama.
-    *   **Data provided:** Current market data (2024), annual trend detail (2017-2024), FHFA HPI (2025), local economy (BLS), housing supply (Census), migration (IRS), national mortgage rate (FRED), composite score metrics, derived metrics, relative position.
-    *   **Length constraints:** 280-320 words.
-    *   **Structure constraints:** 9 specific points to cover, woven into 2-3 cohesive paragraphs without bullet points or headers. No "Market Score" term explicitly used; weave drivers into narrative.
-    *   **Style constraints:** Professional, analytical tone, specific numbers/percentages, third person only, no predictions/speculation/future forecasts, no generic statements, data-driven.
+  <p>Monroe County’s housing environment functions as a buyer‑favored market. The median home value of $120,600 translates to a price‑to‑income ratio of 2.85, well below the national average of 3.20, while the price‑to‑rent ratio of 15.1 is also under the national 18.7, indicating that purchasing is relatively cheaper than renting. Rent burden sits at 18.9 % of household income, modestly above the 17.2 % benchmark, suggesting that renters face slightly tighter budgets but not severe stress. Owner occupancy remains high at 71.7 %, reinforcing the buyer tilt.
 
-2.  **Deconstruct the 9 Points & Map to Data:**
-    *   *Point 1: Market classification.* Buyer's, renter's, or balanced? Justify with metrics. -> Rent Burden is 18.9% (higher than national 17.2%), but Price-to-Income is 2.85 (lower than national 3.20). Rent burden is slightly higher, suggesting a slight tilt towards renter affordability, but price-to-income is well-controlled, leaning "balanced" or slightly renter-favorable. Let's call it a balanced market with a slight renter tilt due to the rent burden exceeding the national average while the price-to-income ratio remains below the national average.
-    *   *Point 2: Trend interpretation.* Multi-year price and rent trends reveal. -> Prices rose from $88k (2017) to $120.6k (2024), peaking at +17.0% in 2018 and moderating to +5.0% in 2024. Rents rose in tandem, indicating steady appreciation rather than speculative spikes.
-    *   *Point 3: Affordability assessment.* Price-to-income and rent burden vs national. -> Price-to-income ratio of 2.85 vs 3.20 national means buyers are more affordable relative to income. However, rent burden of 18.9% vs 17.2% national means renters face higher housing cost pressure.
-    *   *Point 4: Regional context.* Compare to state and national. -> Home value is -47.0% below national avg, -24.5% below state avg. Income is -37.8% below national avg.
-    *   *Point 5: Data anomaly/notable pattern.* Divergence between price and rent growth. -> Price growth (+5.0% YoY) outpaces rent growth, leading to a rising price-to-rent ratio (15.1 vs 18.7 national), meaning the local rental market is becoming less competitive for tenants as home values appreciate faster than rents.
-    *   *Point 6: Practical implication.* What should buyer/renter know? -> Buyers should note the strong price-to-income ratio makes purchasing feasible, but renters should be aware that rising home values are eroding rental affordability as price-to-rent ratios diverge upward.
-    *   *Point 7: Recent momentum.* FHFA HPI change. -> HPI index is 209.88 with a -2.95% YoY change, indicating recent quarterly price declines despite the multi-year appreciation trend, signaling a potential cooling phase.
-    *   *Point 8: Economic context.* Employment, supply, migration, mortgage rates. -> 4,704 jobs at $1,125/week, 37 new units authorized (mostly multi-family), net migration of +190 filers, and a 7.18% mortgage rate shape the environment. High supply (35 multi-family) and moderate employment suggest a constrained but active local economy.
-    *   *Point 9: Score interpretation.* Which axes drive overall score? -> Affordability (42.1) and Stability (35.0) drive the low composite score, dragging it down despite Momentum (54.4). The underperformance relative to the state (-5.74pp) highlights structural affordability challenges.
+The multi‑year value trajectory shows a steady climb from $88 k in 2017 to $120.6 k in 2024, averaging roughly 5 % annual growth over the last six years after a peak 17 % jump in 2018. Median gross rent of $666 per month has risen in step with home values, keeping the price‑to‑rent ratio stable. However, the FHFA HPI’s –2.95 % YoY decline in 2025 signals a short‑term pullback that diverges from the longer‑term upward trend and from the state’s +3.29 % gain, highlighting a localized slowdown despite broader Alabama momentum.
 
-3.  **Drafting the Content (Iterative refinement for flow and word count):**
+Relative to state and national contexts, Monroe County’s home values are 24.5 % lower than the Alabama average and 47 % below the national median, while median household income trails the nation by 37.8 %. Employment is limited to 4,704 jobs across 437 establishments, and weekly wages average $1,125, reflecting modest economic vigor. Housing supply is constrained, with only 37 new units authorized in 2025 (2 single‑family, 35 multi‑family), and net migration is essentially flat (+190 filers) despite inflows and outflows of similar magnitude and comparable incomes. The prevailing 30‑year mortgage rate of 7.15 % further dampens demand, especially for cash‑strapped buyers.
 
-    *Draft 1:</p>
+The composite assessment reflects stress primarily from stability and vitality dimensions. Stability scores are low because of the recent price dip, limited job growth, and thin supply, while vitality is muted by stagnant migration and modest employment base. Momentum retains a mid‑range rating due to the 5 % long‑term appreciation, but the negative HPI change curtails optimism. Prospective buyers should view the market as affordable yet cautiously timed, whereas renters must budget for a slightly higher income share toward housing costs.</p>
   <p class="notes-source">
     Compiled from U.S. Census ACS 2024 5-Year Estimates,
     FHFA House Price Index, BLS QCEW, and IRS migration data.

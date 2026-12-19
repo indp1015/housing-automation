@@ -197,7 +197,7 @@
         <div class="lmc-axis-track">
           <div class="lmc-axis-fill axis-amenities" style="width: 23%"></div>
         </div>
-        <span class="lmc-axis-val">23.3</span>
+        <span class="lmc-axis-val">23.4</span>
       </div>
     
   </div>
@@ -221,7 +221,7 @@
     const isDefault = Object.keys(DEFAULT).every(k => saved[k] === DEFAULT[k]);
     if (isDefault) return;  // 기본값과 같음 → 재계산 불필요
     
-    const axes = {"affordability": 46.4, "amenities": 23.3, "health": 10.2, "momentum": 72.1, "safety": 5.9, "stability": 64.8};
+    const axes = {"affordability": 46.4, "amenities": 23.4, "health": 10.2, "momentum": 72.1, "safety": 5.9, "stability": 64.8};
     let num = 0, den = 0;
     Object.keys(DEFAULT).forEach(k => {
       const v = axes[k], w = saved[k];

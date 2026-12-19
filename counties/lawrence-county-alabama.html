@@ -139,7 +139,7 @@
     <a href="/livability.html" class="lmc-cta">Customize weights →</a>
   </div>
   <div class="lmc-score-row">
-    <span class="lmc-score" id="lmc-score-value">61.0</span>
+    <span class="lmc-score" id="lmc-score-value">61.2</span>
     <span class="lmc-denom">/ 100</span>
     <span class="lmc-note" id="lmc-weights-label" title="Score reflects your saved priorities (or default weights if you haven't customized)">Default weights</span>
   </div>
@@ -195,9 +195,9 @@
       <div class="lmc-axis-row">
         <span class="lmc-axis-label">Amenities</span>
         <div class="lmc-axis-track">
-          <div class="lmc-axis-fill axis-amenities" style="width: 36%"></div>
+          <div class="lmc-axis-fill axis-amenities" style="width: 37%"></div>
         </div>
-        <span class="lmc-axis-val">36.3</span>
+        <span class="lmc-axis-val">37.1</span>
       </div>
     
   </div>
@@ -221,7 +221,7 @@
     const isDefault = Object.keys(DEFAULT).every(k => saved[k] === DEFAULT[k]);
     if (isDefault) return;  // 기본값과 같음 → 재계산 불필요
     
-    const axes = {"affordability": 76.0, "amenities": 36.3, "health": 17.3, "momentum": 72.1, "safety": 75.2, "stability": 73.0};
+    const axes = {"affordability": 76.0, "amenities": 37.1, "health": 17.3, "momentum": 72.1, "safety": 75.2, "stability": 73.0};
     let num = 0, den = 0;
     Object.keys(DEFAULT).forEach(k => {
       const v = axes[k], w = saved[k];
@@ -430,11 +430,15 @@
 
 <div class="market-notes">
   <h2>📝 Local Market Analysis</h2>
-  <p>Lawrence County’s housing market is best classified as a balanced environment, where strong owner‑occupancy (81.7%) and a low price‑to‑income ratio of 2.61—well under the national benchmark of 3.20—support buyer confidence, while a modest rent‑burden of 13.7% (vs. 17.2% nationally) keeps rental costs affordable. The limited new‑unit pipeline of only six single‑family permits in 2025 constrains supply, yet the modest net migration of +463 filers and a relatively high owner rate suggest demand is not outpacing inventory dramatically, reinforcing a balanced stance.
+  <p>Lawrence County’s housing environment is clearly tilted toward buyers. The median home value of $172,300 translates to a price‑to‑income ratio of 2.61, well below the national average of 3.20, while rent consumes only 13.7 % of household income versus 17.2 % nationally. Owner occupancy stands at 81.7 %, reinforcing a market where purchase is financially more attractive than renting.  
 
-The multi‑year price trajectory shows home values climbing from $98,700 in 2017 to $172,300 in 2024, with annual gains accelerating to 14.3% in 2024 after a 12.3% jump the prior year. This appreciation outpaces rent growth, a divergence highlighted by a price‑to‑rent ratio of 19.1, slightly above the national average of 18.7, indicating that price momentum is outrunning rental market expansion. Affordability metrics reinforce this picture: the county’s price‑to‑income ratio is 0.59 points below the national average, and rent consumes a smaller share of household income, underscoring relative affordability despite rising home values.
+From 2017 to 2024 the median home price climbed 74 % (from $98,700 to $172,300), outpacing the 7 % rise in median gross rent over the same period. Annual price growth accelerated from 8.6 % in 2018 to a peak of 14.3 % in 2024, whereas rent growth has remained modest, indicating a widening price‑to‑rent gap now measured at 19.1 versus the 18.7 national benchmark. This divergence suggests that valuation gains are driven more by buyer demand and limited supply than by rental market pressure.  
 
-Recent FHFA HPI data reveal a county‑wide decline of 2.29% year‑over‑year in 2025, underperforming the state’s 2.79% increase and signaling a short‑term price correction. Local economic conditions include 4,038 jobs with an average weekly wage of $998 (≈$52,000 annually) and 534 establishments, providing a stable employment base. Mortgage rates at 7.18% elevate financing costs, while the modest net migration of households earning roughly $58,900 further adds to demand pressure. The composite rating of 56.5 reflects dominant affordability (74.8) and stability (82.5) scores, offset by weaker momentum (34.7) and vitality (23.9), indicating that while the market remains</p>
+Affordability remains a relative strength: the low price‑to‑income ratio and modest rent burden place the county above national norms, while the median household income of $66,071 is only 2.8 % below the national average. Compared with Alabama, home values are 7.9 % higher than the state median, yet the county’s median value is 24.3 % below the national median, highlighting a competitive price position within the broader market.  
+
+The FHFA HPI shows a 2.29 % year‑over‑year decline, contrasting sharply with the state’s 3.29 % increase and indicating recent price softening after a decade of rapid gains. This pullback aligns with a constrained supply pipeline—only six new single‑family units authorized in 2025—and a modest employment base of 4,038 jobs with an average weekly wage of $998. Net migration is essentially balanced (+463 filers), and the 30‑year mortgage rate of 7.15 % further dampens buyer enthusiasm.  
+
+Overall market quality is driven by high stability (owner occupancy, low rent burden) and strong affordability, while momentum is weak (negative HPI) and vitality low (limited new construction and flat migration). Consequently, prospective buyers should weigh the attractive price‑to‑income dynamics against the recent price dip and tight inventory, whereas renters benefit from comparatively low cost‑of‑living pressures but face limited rental growth prospects.</p>
   <p class="notes-source">
     Compiled from U.S. Census ACS 2024 5-Year Estimates,
     FHFA House Price Index, BLS QCEW, and IRS migration data.
