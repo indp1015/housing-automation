@@ -89286,4 +89286,11 @@
     <priority>0.4</priority>
   </url>
 
+  <url>
+    <loc>https://housing.dataindp.com/methodology.html</loc>
+    <lastmod>2026-12-20</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.5</priority>
+  </url>
+
 </urlset>

@@ -489,6 +489,7 @@ h2 { font-size: 1.4em; margin-top: 1.8em; color: #1a3d5c; border-bottom: 2px sol
 .cross-link-btn {
   display: inline-block;
   padding: 10px 20px;
+  margin: 0 10px 10px 0;
   background: #1a3d5c;
   color: white !important;
   text-decoration: none;

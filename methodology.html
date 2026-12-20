@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' fill='%231a3d5c'/%3E%3Ctext x='50' y='70' font-size='60' text-anchor='middle' fill='white' font-family='Arial,sans-serif' font-weight='bold'%3EH%3C/text%3E%3C/svg%3E">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="google-site-verification" content="mach6lnfa3pBwVHZieOD4_1wwS_s0kobDz9h4xyb7AE" />
+  <title>Methodology &amp; Data Sources — US Housing Data</title>
+  <meta name="description" content="How US Housing Data collects, calculates, and updates U.S. housing market data: sources (Census ACS, FHFA, BLS, IRS), formulas, update cadence, and limitations.">
+  
+  <link rel="canonical" href="https://housing.dataindp.com/methodology.html">
+  <meta property="og:title" content="Methodology &amp; Data Sources — US Housing Data">
+  <meta property="og:description" content="How US Housing Data collects, calculates, and updates U.S. housing market data: sources (Census ACS, FHFA, BLS, IRS), formulas, update cadence, and limitations.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://housing.dataindp.com/methodology.html">
+  <meta property="og:site_name" content="US Housing Data">
+  <meta property="og:image" content="https://housing.dataindp.com/static/og-image.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebSite",
+  "name": "US Housing Data",
+  "url": "https://housing.dataindp.com",
+  "description": "U.S. housing market data by county: median home values, rent, and owner occupancy.",
+  "publisher": {
+    "@type": "Organization",
+    "name": "US Housing Data",
+    "url": "https://housing.dataindp.com"
+  }
+}
+  </script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+  <link rel="stylesheet" href="/static/style.css">
+  <!-- Google AdSense -->
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2850461542641038"
+       crossorigin="anonymous"></script>
+    <!-- Google tag (gtag.js) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-RPS0MR3SX5"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+
+    gtag('config', 'G-RPS0MR3SX5');
+  </script>
+</head>
+<body>
+<header class="site-header">
+  <div class="container">
+    <!-- 🆕 로고와 허브 버튼을 감싸는 영역 추가 -->
+    <div class="header-top">
+      <a href="/" class="logo">US Housing Data</a>
+      <a href="https://dataindp.com" class="hub-btn">Go Data in DP ↗</a>
+    </div>
+    
+    <nav>
+      <a href="/">Home</a>
+      <a href="/compare.html">Compare</a>
+      <a href="/buy-vs-rent.html">Buy vs Rent</a>
+      <a href="/rankings/most-expensive-counties.html">Rankings</a>
+      <a href="/livability.html">Livability</a>
+      <a href="/blog/">Blog</a>
+      <a href="/about.html">About</a>
+    </nav>
+  </div>
+</header>
+
+<!-- 상단 광고 슬롯 -->
+<div class="container ad-slot ad-top">
+  <!-- AdSense 광고 코드 삽입 위치 (승인 후) -->
+</div>
+
+<main class="container">
+
+
+<article>
+<h1>Methodology &amp; Data Sources</h1>
+
+<p class="lead">
+  US Housing Data publishes county-level U.S. housing market indicators built
+  exclusively on public federal data. This page documents every source, formula,
+  and update cycle so you can evaluate the numbers yourself.
+</p>
+
+<h2>Data Sources</h2>
+<table class="data-table">
+  <thead>
+    <tr><th>Indicator</th><th>Source</th><th>Coverage</th></tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>Median home value, median gross rent, owner occupancy</td>
+      <td>U.S. Census Bureau — American Community Survey (ACS) 2024 5-Year Estimates (tables B25077, B25064, B25003)</td>
+      <td>All 3134 counties</td>
+    </tr>
+    <tr>
+      <td>House price index &amp; market momentum</td>
+      <td>Federal Housing Finance Agency (FHFA) — House Price Index (HPI), county &amp; state series</td>
+      <td>Latest quarter: 2026-Q3</td>
+    </tr>
+    <tr>
+      <td>Employment &amp; establishments</td>
+      <td>U.S. Bureau of Labor Statistics — QCEW (2025)</td>
+      <td>County level</td>
+    </tr>
+    <tr>
+      <td>Residential building permits</td>
+      <td>U.S. Census Bureau — Building Permits Survey (2025)</td>
+      <td>County level</td>
+    </tr>
+    <tr>
+      <td>Net migration</td>
+      <td>IRS Statistics of Income — County-to-county migration (2021-2022)</td>
+      <td>County level</td>
+    </tr>
+    <tr>
+      <td>Health, safety &amp; amenity inputs (Livability)</td>
+      <td>CDC PLACES, OpenStreetMap</td>
+      <td>County level</td>
+    </tr>
+    <tr>
+      <td>Mortgage rate reference</td>
+      <td>FRED — 30-Year Fixed Rate Mortgage Average (MORTGAGE30US)</td>
+      <td>Weekly</td>
+    </tr>
+  </tbody>
+</table>
+
+<h2>Calculation Methods</h2>
+<h3>Price-to-Rent Ratio</h3>
+<p>
+  Median Home Value ÷ (Median Monthly Rent × 12). Ratios below 15 generally favor
+  buying; above 25 generally favor renting. Thresholds follow standard industry
+  heuristics and are descriptive, not prescriptive.
+</p>
+<h3>Market Score</h3>
+<p>
+  A composite of four axes — <strong>Affordability</strong> (30%),
+  <strong>Stability</strong> (25%), <strong>Momentum</strong> (25%),
+  <strong>Vitality</strong> (20%) — each normalized as a percentile rank across
+  3134 U.S. counties. It is an editorial rating of relative market
+  conditions, not a forecast or a property valuation.
+</p>
+<h3>Market Phase</h3>
+<p>
+  🔥 Boom · 📈 Growth · ⚖️ Stable · ❄️ Cooling · 🌱 Recovering — a classification
+  of the <em>current</em> state of each market from 5-year price growth (ACS-derived
+  CAGR) and recent FHFA HPI momentum. It is a present-state description, not a
+  prediction.
+</p>
+
+<h2>Update Cadence</h2>
+<p>
+  Data pipeline refreshed 2026-12-20. ACS 5-year estimates update annually
+  (each December, covering 2017–2024); FHFA HPI updates
+  quarterly; BLS QCEW and IRS migration data update annually. Indicator values on
+  every page display their coverage period explicitly
+  (&ldquo;Data through 2024&rdquo;).
+</p>
+
+<h2>Known Limitations</h2>
+<ul>
+  <li>ACS 5-year estimates smooth short-term swings — they lag fast-moving markets by design.</li>
+  <li>Small counties and ZIP-code areas have wider margins of error; interpret single-year ZIP figures cautiously.</li>
+  <li>Market Score and Market Phase are editorial constructs derived from the sources above; they are not investment advice.</li>
+</ul>
+
+<h2>Contact</h2>
+<p>
+  Questions about the data or a correction request:
+  <a href="mailto:indp1015@gmail.com">indp1015@gmail.com</a>
+</p>
+
+<p class="methodology">
+  <strong>Attribution:</strong> This product uses FHFA Data but is neither endorsed
+  nor certified by FHFA. Census data is public domain. CDC PLACES is provided for
+  informational use (not endorsed by CDC or HHS). Amenity data © OpenStreetMap
+  contributors (ODbL 1.0).
+</p>
+</article>
+
+
+</main>
+
+<footer class="site-footer">
+  <div class="container">
+    <p>&copy; 2026 US Housing Data. Data sourced from U.S. Census Bureau (ACS 2023 5-Year Estimates).</p>
+    <nav>
+      <a href="/">Home</a> ·
+      <a href="/compare.html">Compare</a> ·
+      <a href="/buy-vs-rent.html">Buy vs Rent</a> ·
+      <a href="/rankings/most-expensive-counties.html">Rankings</a> ·
+      <a href="/livability.html">Livability</a> ·
+      <a href="/blog/">Blog</a> ·
+      <a href="/methodology.html">Methodology</a> ·
+      <a href="/about.html">About</a>
+    </nav>
+
+    <nav class="data-network">
+      <span>More U.S. Data:</span>
+      <a href="https://mortgage.dataindp.com/">Mortgage</a> ·
+      <a href="https://propertytax.dataindp.com/">Property Tax</a> ·
+      <a href="https://costofliving.dataindp.com/">Cost of Living</a> ·
+      <a href="https://insurance.dataindp.com/">Insurance Risk</a> ·
+      <a href="https://solar.dataindp.com/">Solar ROI</a>
+    </nav>
+
+    <p class="disclaimer">
+      Housing data: U.S. Census Bureau, American Community Survey (ACS) 5-Year Estimates.<br>
+      Health estimates: CDC PLACES (Local Data for Better Health). Public domain / ODC-ODbL 1.0. Not endorsed by CDC or HHS.<br>
+      Amenity data: © OpenStreetMap contributors, licensed under the Open Database License (ODbL 1.0).<br>
+      Price index data: <strong>This product uses FHFA Data but is neither endorsed nor certified by FHFA.</strong>
+    </p>
+
+    <p class="footer-attribution">
+      © OpenStreetMap contributors, ODbL 1.0 —
+      <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">openstreetmap.org/copyright</a>
+      · CDC PLACES —
+      <a href="https://www.cdc.gov/places/" target="_blank" rel="noopener">cdc.gov/places</a>
+    </p>
+  </div>
+</footer>
+</body>
+</html>
