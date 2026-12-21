@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' fill='%231a3d5c'/%3E%3Ctext x='50' y='70' font-size='60' text-anchor='middle' fill='white' font-family='Arial,sans-serif' font-weight='bold'%3EH%3C/text%3E%3C/svg%3E">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="google-site-verification" content="mach6lnfa3pBwVHZieOD4_1wwS_s0kobDz9h4xyb7AE" />
+  <title>Embed the Newcomer Affordability Gap Card — US Housing Data</title>
+  <meta name="description" content="Free embeddable widget: put the Newcomer Affordability Gap card for any of 3,134 U.S. counties on your site with one script tag. No signup, no API key, attribution link required.">
+  
+  <link rel="canonical" href="https://housing.dataindp.com/embed.html">
+  <meta property="og:title" content="Embed the Newcomer Affordability Gap Card — US Housing Data">
+  <meta property="og:description" content="Free embeddable widget: put the Newcomer Affordability Gap card for any of 3,134 U.S. counties on your site with one script tag. No signup, no API key, attribution link required.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://housing.dataindp.com/embed.html">
+  <meta property="og:site_name" content="US Housing Data">
+  <meta property="og:image" content="https://housing.dataindp.com/static/og-image.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebSite",
+  "name": "US Housing Data",
+  "url": "https://housing.dataindp.com",
+  "description": "U.S. housing market data by county: median home values, rent, and owner occupancy.",
+  "publisher": {
+    "@type": "Organization",
+    "name": "US Housing Data",
+    "url": "https://housing.dataindp.com"
+  }
+}
+  </script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+  <link rel="stylesheet" href="/static/style.css">
+  <!-- Google AdSense -->
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2850461542641038"
+       crossorigin="anonymous"></script>
+    <!-- Google tag (gtag.js) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-RPS0MR3SX5"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+
+    gtag('config', 'G-RPS0MR3SX5');
+  </script>
+</head>
+<body>
+<header class="site-header">
+  <div class="container">
+    <!-- 🆕 로고와 허브 버튼을 감싸는 영역 추가 -->
+    <div class="header-top">
+      <a href="/" class="logo">US Housing Data</a>
+      <a href="https://dataindp.com" class="hub-btn">Go Data in DP ↗</a>
+    </div>
+    
+    <nav>
+      <a href="/">Home</a>
+      <a href="/compare.html">Compare</a>
+      <a href="/buy-vs-rent.html">Buy vs Rent</a>
+      <a href="/rankings/most-expensive-counties.html">Rankings</a>
+      <a href="/livability.html">Livability</a>
+      <a href="/blog/">Blog</a>
+      <a href="/about.html">About</a>
+    </nav>
+  </div>
+</header>
+
+<!-- 상단 광고 슬롯 -->
+<div class="container ad-slot ad-top">
+  <!-- AdSense 광고 코드 삽입 위치 (승인 후) -->
+</div>
+
+<main class="container">
+
+
+<article class="static-page">
+<h1>Embed the Newcomer Affordability Gap Card</h1>
+<p class="page-meta">Last updated: 2026-12-21</p>
+
+<p>The <strong>Newcomer Affordability Gap Card</strong> is a free, self-updating
+widget that shows how far a county's median home value sits from what a typical
+newcomer household can afford. It covers <strong>3,134 U.S. counties</strong>,
+recomputes with the latest mortgage rate, and needs <strong>one script tag</strong> —
+no API key, no build step, no maintenance. When our data refreshes, every card
+on your site refreshes with it.</p>
+
+<h2>Live examples</h2>
+<p>These cards are rendered by the same snippet you will paste — right here,
+right now:</p>
+
+<div class="gap-card" data-county="travis-county-texas" data-income="90000"></div>
+
+<div class="gap-card" data-county="stonewall-county-texas"></div>
+
+<div class="gap-card" data-county="bronx-county-new-york" data-theme="dark"></div>
+
+<h2>Copy-paste snippet</h2>
+<p>Add one <code>div</code> where the card should appear, plus one
+<code>script</code> tag (usually just before <code>&lt;/body&gt;</code> so it never
+slows your page down):</p>
+
+<pre style="background:#0f172a;color:#e2e8f0;padding:14px 16px;border-radius:8px;overflow-x:auto;font-size:.88rem;line-height:1.5;">&lt;div class="gap-card" data-county="travis-county-texas"&gt;&lt;/div&gt;
+&lt;script async src="https://housing.dataindp.com/static/gap_card.js"&gt;&lt;/script&gt;</pre>
+
+<p>That's it. You can place <strong>as many cards as you want</strong> on a page —
+each <code>div</code> becomes one card, and the data file is fetched once and
+shared between them.</p>
+
+<h2>Card options</h2>
+<table style="border-collapse:collapse;width:100%;font-size:.92rem;">
+  <thead>
+    <tr style="background:#f0f4f8;text-align:left;">
+      <th style="padding:8px 10px;border:1px solid #e2e8f0;">Attribute</th>
+      <th style="padding:8px 10px;border:1px solid #e2e8f0;">Required</th>
+      <th style="padding:8px 10px;border:1px solid #e2e8f0;">What it does</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td style="padding:8px 10px;border:1px solid #e2e8f0;"><code>data-county</code></td>
+      <td style="padding:8px 10px;border:1px solid #e2e8f0;">Yes</td>
+      <td style="padding:8px 10px;border:1px solid #e2e8f0;">County slug, e.g. <code>travis-county-texas</code>. See below for how to find it.</td>
+    </tr>
+    <tr>
+      <td style="padding:8px 10px;border:1px solid #e2e8f0;"><code>data-income</code></td>
+      <td style="padding:8px 10px;border:1px solid #e2e8f0;">No</td>
+      <td style="padding:8px 10px;border:1px solid #e2e8f0;">Annual household income in dollars. Adds a "your own gap" row to the card, e.g. <code>data-income="90000"</code>.</td>
+    </tr>
+    <tr>
+      <td style="padding:8px 10px;border:1px solid #e2e8f0;"><code>data-theme</code></td>
+      <td style="padding:8px 10px;border:1px solid #e2e8f0;">No</td>
+      <td style="padding:8px 10px;border:1px solid #e2e8f0;">Set to <code>dark</code> for a dark card that suits dark-themed sites.</td>
+    </tr>
+  </tbody>
+</table>
+
+<h2>Finding your county slug</h2>
+<p>The slug is the county name and state name in lowercase, joined with
+hyphens — the same slug used in our county page URLs:</p>
+<ul>
+  <li><strong>Browse and copy:</strong> open any county page on
+  <a href="https://housing.dataindp.com">housing.dataindp.com</a>; the part after
+  <code>/counties/</code> is the slug (e.g.
+  <code>los-angeles-county-california</code>).</li>
+  <li><strong>Deep-link check:</strong> paste the slug into the
+  <a href="https://dataindp.com/calculator.html">Affordability Gap Calculator</a> as
+  <code>https://dataindp.com/calculator.html?county=travis-county-texas</code> —
+  if it opens that county, the slug is valid for the card too.</li>
+</ul>
+
+<h2>Embedding the full calculator instead</h2>
+<p>Want the interactive tool (county autocomplete search, live recalculation as
+visitors type their income) rather than the static card? Embed the full
+calculator with two script tags:</p>
+
+<pre style="background:#0f172a;color:#e2e8f0;padding:14px 16px;border-radius:8px;overflow-x:auto;font-size:.88rem;line-height:1.5;">&lt;div id="gap-calculator-root"&gt;&lt;/div&gt;
+&lt;script src="https://housing.dataindp.com/static/gap_core.js"&gt;&lt;/script&gt;
+&lt;script src="https://housing.dataindp.com/static/gap_calculator.js"&gt;&lt;/script&gt;</pre>
+
+<p>The calculator needs roughly 640px of width, so it fits best on its own page
+or in a wide content column.</p>
+
+<h2>Attribution and data</h2>
+<p>Every card includes a <strong>"Data: Data in DP"</strong> attribution link at the
+bottom — please keep it. That link is what makes the widget free for editorial,
+blog, and research use. Under the hood, the card uses:</p>
+<ul>
+  <li>Median home values from the <strong>U.S. Census Bureau (ACS)</strong></li>
+  <li>Newcomer household incomes from <strong>IRS SOI migration statistics</strong></li>
+  <li>30-year fixed mortgage rates from <strong>FRED (MORTGAGE30US)</strong></li>
+</ul>
+<p>The gap is computed the same way as in our
+<a href="https://dataindp.com/report.html">Newcomer Affordability Gap Report</a> —
+see the <a href="https://dataindp.com/report.html#methodology">methodology</a> for
+formulas and caveats. The card is provided for education and research; it is not
+financial advice.</p>
+
+<p>Questions or a cool use of the card? <a href="/contact.html">Tell us about it</a>.</p>
+
+</article>
+
+<!-- 라이브 데모 구동용 (카드 위젯 — 코어는 위젯이 동적 로드) -->
+<script src="https://housing.dataindp.com/static/gap_card.js"></script>
+
+
+</main>
+
+<footer class="site-footer">
+  <div class="container">
+    <p>&copy; 2026 US Housing Data. Data sourced from U.S. Census Bureau (ACS 2023 5-Year Estimates).</p>
+    <nav>
+      <a href="/">Home</a> ·
+      <a href="/compare.html">Compare</a> ·
+      <a href="/buy-vs-rent.html">Buy vs Rent</a> ·
+      <a href="/rankings/most-expensive-counties.html">Rankings</a> ·
+      <a href="/livability.html">Livability</a> ·
+      <a href="/blog/">Blog</a> ·
+      <a href="/methodology.html">Methodology</a> ·
+      <a href="/embed.html">Embed</a> ·
+      <a href="/about.html">About</a>
+    </nav>
+
+    <nav class="data-network">
+      <span>Part of the</span> <a href="https://dataindp.com">DataINDP</a> data network
+    </nav>
+
+    <p class="disclaimer">
+      Housing data: U.S. Census Bureau, American Community Survey (ACS) 5-Year Estimates.<br>
+      Health estimates: CDC PLACES (Local Data for Better Health). Public domain / ODC-ODbL 1.0. Not endorsed by CDC or HHS.<br>
+      Amenity data: © OpenStreetMap contributors, licensed under the Open Database License (ODbL 1.0).<br>
+      Price index data: <strong>This product uses FHFA Data but is neither endorsed nor certified by FHFA.</strong>
+    </p>
+
+    <p class="footer-attribution">
+      © OpenStreetMap contributors, ODbL 1.0 —
+      <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">openstreetmap.org/copyright</a>
+      · CDC PLACES —
+      <a href="https://www.cdc.gov/places/" target="_blank" rel="noopener">cdc.gov/places</a>
+    </p>
+  </div>
+</footer>
+</body>
+</html>
