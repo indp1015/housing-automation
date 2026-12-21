@@ -1732,3 +1732,10 @@ h2 { font-size: 1.4em; margin-top: 1.8em; color: #1a3d5c; border-bottom: 2px sol
   .search-options { flex-direction: column; gap: 12px; }
   .popular-links { flex-wrap: wrap; justify-content: center; }
 }
+/* M2: FAQ (details/summary) */
+.faq { border: 1px solid #e0e8f0; border-radius: 6px; padding: 12px 18px; margin-bottom: 12px; background: #f9fbfd; }
+.faq summary { cursor: pointer; font-weight: 600; color: #1a3d5c; padding: 5px 0; list-style: none; position: relative; padding-right: 25px; }
+.faq summary::after { content: "▸"; position: absolute; right: 5px; transition: transform 0.2s; }
+.faq[open] summary::after { transform: rotate(90deg); }
+.faq p { margin-top: 12px; margin-bottom: 5px; color: #444; font-size: 0.95em; }
+.affordability-narrative { margin: 14px 0 4px; color: #333; }
