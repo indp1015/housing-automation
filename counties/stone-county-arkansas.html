@@ -48,7 +48,7 @@
 <body>
 <header class="site-header">
   <div class="container">
-    <!-- 🆕 Wrapper area for logo and hub button -->
+    <!-- 🆕 Wrapper area added for logo and hub button -->
     <div class="header-top">
       <a href="/" class="logo">US Housing Data</a>
       <a href="https://dataindp.com" class="hub-btn">Go Data in DP ↗</a>
@@ -110,7 +110,7 @@
 <h1>Stone County, Arkansas Housing Market</h1>
 <p class="notes-source">
   Data through 2024 (ACS 2017–2024) ·
-  Last updated 2026-12-23 ·
+  Last updated 2026-12-24 ·
   <a href="/methodology.html">Methodology &amp; sources →</a>
 </p>
 
@@ -280,14 +280,14 @@
 </div>
 <script>
 (function() {
-  // 🆕 apply user weights (localStorage) → scores match exactly across both pages
+  // 🆕 Apply user weights (localStorage) → scores match exactly across both pages
   try {
     const DEFAULT = {affordability:25, stability:15, momentum:15, safety:15, health:10, amenities:20};
     const saved = JSON.parse(localStorage.getItem('livability_weights_v2') || 'null');
-    if (!saved) return;  // no saved value → keep default
+    if (!saved) return;  // No saved value → keep defaults
     
     const isDefault = Object.keys(DEFAULT).every(k => saved[k] === DEFAULT[k]);
-    if (isDefault) return;  // same as default → no recalc needed
+    if (isDefault) return;  // Same as defaults → no recalc needed
     
     const axes = {"affordability": 24.1, "amenities": 16.5, "health": 18.4, "momentum": 41.9, "safety": 24.1, "stability": 4.8};
     let num = 0, den = 0;
@@ -320,7 +320,7 @@
 </div>
 
 
-<!-- 🆕 FHFA HTML section insertion point (1) -->
+<!-- 🆕 FHFA HTML section insertion point ① -->
 
 <div class="chart-container fhfa-section">
   <h2>📊 Recent Market Momentum (FHFA HPI)</h2>
@@ -451,7 +451,7 @@
 </div>
 
 
-<!-- M4: Newcomer Affordability Gap (network-exclusive metric) -->
+<!-- M4: Newcomer Affordability Gap (network unique metric) -->
 
 <div class="econ-snapshot">
   <h2>🚚 Newcomer Affordability Gap</h2>
@@ -496,11 +496,9 @@
 
 <div class="market-notes">
   <h2>📝 Local Market Analysis</h2>
-  <p>Stone County, Arkansas exhibits a buyer‑dominant market, with median home values of $171,600 and a price‑to‑income ratio of 4.19, well above the national benchmark of 3.20, indicating that housing costs consume a larger share of local earnings. Owner occupancy at 75.9% supports buyer pressure, while median rent of $626/month yields a rent burden of 18.3%—slightly higher than the national 17.2% but still within a manageable range. Compared with state averages, Stone County’s home values are 21.3% above the state median, yet the county’s median household income of $40,943 lags 39.8% behind the national figure, reinforcing affordability constraints.
+  <p>Stone County's housing market is defined by a 75.9% owner-occupancy rate that severely constrains rental inventory in a county of just 12,568 residents, creating a supply dynamic where only 24.1% of units are available to renters despite a median gross rent of $626 consuming 18.3% of the $40,943 median household income—above the 17.2% national benchmark. The price-to-income ratio of 4.19 exceeds the 3.20 national average by 31%, while the price-to-rent ratio of 22.8 surpasses the 18.7 national norm, signaling that ownership costs significantly outpace rental equivalents. Home values at $171,600 sit 24.6% below the national median but 21.3% above the state average, even as local incomes trail the national figure by 39.8%.
 
-The multi‑year price trajectory shows a volatile pattern: values rose 6.2% in 2018 and 6.3% in 2019, accelerated sharply to a 26.4% jump in 2022, then moderated to 14.9% growth in 2024 after a brief dip in 2021. This acceleration outpaces rent growth, creating a divergence where price appreciation runs faster than rental income gains. The FHFA HPI for 2025 records a county‑wide year‑over‑year increase of 15.13%, far exceeding the state’s 1.09% and underscoring strong momentum in transaction‑based valuations.
-
-Local economic conditions include 2,119 jobs with an average weekly wage of $725, and a net migration of +476 filers (inflow averaging $49,536 versus outflow averaging $48,978), suggesting modest population pressure. The 30‑year mortgage rate of 7.18% raises borrowing costs, tempering demand despite high momentum. The composite rating’s low affordability score of 23.5/100 is driven primarily by the elevated price‑to‑income ratio, while the high momentum score of 81.6/100 reflects the recent FHFA surge and strong price appreciation. Stability and vitality scores of 38.1 and 39.3, respectively, indicate moderate resilience but limited economic dynamism. Potential buyers should recognize that while price growth remains robust, income levels constrain purchasing power, making financing considerations critical. Renters benefit from relatively low rent burdens but face rising overall housing costs as property values climb faster than rental rates.</p>
+Multi-year trends reveal extreme volatility: a 10.5% decline in 2021 reversed into a 26.4% surge in 2022, followed by a 2.8% dip in 2023 and a 14.9% rebound in 2024. The FHFA HPI confirms accelerating momentum at +15.13% year-over-year through 2025, outperforming Arkansas's 1.72% gain by 13.4 percentage points. This divergence between rapid price appreciation and modest rent growth—median rent rising only to $626 against a 60% home value increase since 2017—reflects the owner-occupied supply lock. Net migration of +476 filers (2021-2022) with incoming incomes averaging $49,536 versus $48,978 for outflows suggests modest demographic upgrading, yet the employment base of 2,119 jobs at $725 average weekly wages across 273 establishments cannot support current valuations at prevailing 7.15% mortgage rates. The market's stress derives from affordability and vitality constraints—low incomes relative to prices, limited rental stock, and a thin economic base—while momentum metrics surge on transaction velocity that the underlying supply structure cannot sustain.</p>
   <p class="notes-source">
     Compiled from U.S. Census ACS 2024 5-Year Estimates,
     FHFA House Price Index, BLS QCEW, and IRS migration data.
@@ -592,7 +590,7 @@ Local economic conditions include 2,119 jobs with an average weekly wage of $725
   
 </p>
 
-<!-- M2: Buyer's Read — market phase, FHFA momentum, economic indicators -->
+<!-- M2: Buyer's Read — Market phase · FHFA momentum · Economic indicator interpretation -->
 
 <div class="market-notes">
   <h2>🔎 What This Means for Stone County Buyers</h2>
@@ -730,7 +728,7 @@ Local economic conditions include 2,119 jobs with an average weekly wage of $725
   </tbody>
 </table>
 
-<!-- M2: FAQ — 4 data-driven items + FAQPage JSON-LD -->
+<!-- M2: FAQ — 4 data-driven + FAQPage JSON-LD -->
 
 <h2>Frequently Asked Questions</h2>
 
@@ -767,7 +765,7 @@ Local economic conditions include 2,119 jobs with an average weekly wage of $725
   <strong>Data Source:</strong> U.S. Census Bureau, American Community Survey (ACS)
   2024 5-Year Estimates (2017–2024).
   Variables: B25077 (Median Home Value), B25064 (Median Gross Rent),
-  B25003 (Tenure). Data collected on 2026-12-23. The price-to-rent
+  B25003 (Tenure). Data collected on 2026-12-24. The price-to-rent
   ratio is calculated as Median Home Value ÷ (Median Monthly Rent × 12).
 </p>
 </article>

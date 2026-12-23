@@ -48,7 +48,7 @@
 <body>
 <header class="site-header">
   <div class="container">
-    <!-- 🆕 Wrapper area for logo and hub button -->
+    <!-- 🆕 Wrapper area added for logo and hub button -->
     <div class="header-top">
       <a href="/" class="logo">US Housing Data</a>
       <a href="https://dataindp.com" class="hub-btn">Go Data in DP ↗</a>
@@ -110,7 +110,7 @@
 <h1>Pope County, Arkansas Housing Market</h1>
 <p class="notes-source">
   Data through 2024 (ACS 2017–2024) ·
-  Last updated 2026-12-23 ·
+  Last updated 2026-12-24 ·
   <a href="/methodology.html">Methodology &amp; sources →</a>
 </p>
 
@@ -280,14 +280,14 @@
 </div>
 <script>
 (function() {
-  // 🆕 apply user weights (localStorage) → scores match exactly across both pages
+  // 🆕 Apply user weights (localStorage) → scores match exactly across both pages
   try {
     const DEFAULT = {affordability:25, stability:15, momentum:15, safety:15, health:10, amenities:20};
     const saved = JSON.parse(localStorage.getItem('livability_weights_v2') || 'null');
-    if (!saved) return;  // no saved value → keep default
+    if (!saved) return;  // No saved value → keep defaults
     
     const isDefault = Object.keys(DEFAULT).every(k => saved[k] === DEFAULT[k]);
-    if (isDefault) return;  // same as default → no recalc needed
+    if (isDefault) return;  // Same as defaults → no recalc needed
     
     const axes = {"affordability": 42.5, "amenities": 71.1, "health": 20.1, "momentum": 26.1, "safety": 29.3, "stability": 49.9};
     let num = 0, den = 0;
@@ -320,7 +320,7 @@
 </div>
 
 
-<!-- 🆕 FHFA HTML section insertion point (1) -->
+<!-- 🆕 FHFA HTML section insertion point ① -->
 
 <div class="chart-container fhfa-section">
   <h2>📊 Recent Market Momentum (FHFA HPI)</h2>
@@ -479,7 +479,7 @@
 </div>
 
 
-<!-- M4: Newcomer Affordability Gap (network-exclusive metric) -->
+<!-- M4: Newcomer Affordability Gap (network unique metric) -->
 
 <div class="econ-snapshot">
   <h2>🚚 Newcomer Affordability Gap</h2>
@@ -635,9 +635,11 @@
 
 <div class="market-notes">
   <h2>📝 Local Market Analysis</h2>
-  <p>Pope County’s housing market is best classified as balanced, reflecting a mix of buyer-friendly metrics and renter pressures. Owner occupancy stands at 70.4%, indicating a strong homeowner base, while the price‑to‑income ratio of 2.97 is below the national benchmark of 3.20, suggesting relative affordability for purchasers. Rent burden, however, sits at 18.0% of income—slightly above the national average of 17.2%—which modestly constrains renters. The composite rating of 49.1/100, with affordability at 42.9 and stability at 36.8, underscores that while purchasing power exists, overall market conditions are not uniformly favorable.
+  <p>Pope County's most decisive affordability signal is a rent burden of 18.0% of median household income ($57,344), exceeding the national 17.2% benchmark despite a favorable price-to-income ratio of 2.97 versus the 3.20 national average. This divergence—where ownership appears relatively accessible but rental costs consume a disproportionate share of income—reflects a median gross rent of $859 against home values 25.3% below the national median at $170,100. The price-to-rent ratio of 16.5, well under the 18.7 national norm, mathematically favors buying, yet the 70.4% owner-occupancy rate suggests barriers to entry persist, likely tied to the 7.15% mortgage rate environment.
 
-The multi‑year trend from 2017 ($126,100) to 2024 ($170,100) shows consistent appreciation, punctuated by a sharp 14.8% jump in 2022 and a moderated 5.2% rise in 2024. Rents have risen in parallel, with the price‑to‑rent ratio of 16.5 below the national 18.7</p>
+Price appreciation has decelerated from a 14.8% peak in 2022 to 5.2% in 2024, though the FHFA HPI shows continued outperformance at 3.18% year-over-year versus 1.72% statewide. Since 2017, values have risen 34.9% from $126,100, outpacing income growth implied by the current ratios. New supply remains constrained at 55 permitted units (30 single-family, 25 multi-family) against 23,040 jobs and net in-migration of 1,313 filers earning average incomes of $66,652—incoming households earn 16.2% more than the county median, adding upward pressure on both rental and ownership tiers.
+
+The county trades at a 20.2% premium to state home values while incomes lag the national average by 15.7%, creating a localized affordability squeeze masked by favorable national comparisons. Stability metrics reflect this tension: moderate momentum coexists with elevated rent burden and limited supply expansion. For renters, the 18% burden threshold signals limited discretionary capacity; for buyers, the price-to-rent advantage is partially offset by financing costs. The market sits in a transitional zone where ownership economics remain superior on paper, but access depends on down-payment capacity in a rising-rate environment.</p>
   <p class="notes-source">
     Compiled from U.S. Census ACS 2024 5-Year Estimates,
     FHFA House Price Index, BLS QCEW, and IRS migration data.
@@ -730,7 +732,7 @@ The multi‑year trend from 2017 ($126,100) to 2024 ($170,100) shows consistent 
   
 </p>
 
-<!-- M2: Buyer's Read — market phase, FHFA momentum, economic indicators -->
+<!-- M2: Buyer's Read — Market phase · FHFA momentum · Economic indicator interpretation -->
 
 <div class="market-notes">
   <h2>🔎 What This Means for Pope County Buyers</h2>
@@ -868,7 +870,7 @@ The multi‑year trend from 2017 ($126,100) to 2024 ($170,100) shows consistent 
   </tbody>
 </table>
 
-<!-- M2: FAQ — 4 data-driven items + FAQPage JSON-LD -->
+<!-- M2: FAQ — 4 data-driven + FAQPage JSON-LD -->
 
 <h2>Frequently Asked Questions</h2>
 
@@ -905,7 +907,7 @@ The multi‑year trend from 2017 ($126,100) to 2024 ($170,100) shows consistent 
   <strong>Data Source:</strong> U.S. Census Bureau, American Community Survey (ACS)
   2024 5-Year Estimates (2017–2024).
   Variables: B25077 (Median Home Value), B25064 (Median Gross Rent),
-  B25003 (Tenure). Data collected on 2026-12-23. The price-to-rent
+  B25003 (Tenure). Data collected on 2026-12-24. The price-to-rent
   ratio is calculated as Median Home Value ÷ (Median Monthly Rent × 12).
 </p>
 </article>

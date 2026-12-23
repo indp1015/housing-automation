@@ -48,7 +48,7 @@
 <body>
 <header class="site-header">
   <div class="container">
-    <!-- 🆕 Wrapper area for logo and hub button -->
+    <!-- 🆕 Wrapper area added for logo and hub button -->
     <div class="header-top">
       <a href="/" class="logo">US Housing Data</a>
       <a href="https://dataindp.com" class="hub-btn">Go Data in DP ↗</a>
@@ -110,7 +110,7 @@
 <h1>Lawrence County, Arkansas Housing Market</h1>
 <p class="notes-source">
   Data through 2024 (ACS 2017–2024) ·
-  Last updated 2026-12-23 ·
+  Last updated 2026-12-24 ·
   <a href="/methodology.html">Methodology &amp; sources →</a>
 </p>
 
@@ -280,14 +280,14 @@
 </div>
 <script>
 (function() {
-  // 🆕 apply user weights (localStorage) → scores match exactly across both pages
+  // 🆕 Apply user weights (localStorage) → scores match exactly across both pages
   try {
     const DEFAULT = {affordability:25, stability:15, momentum:15, safety:15, health:10, amenities:20};
     const saved = JSON.parse(localStorage.getItem('livability_weights_v2') || 'null');
-    if (!saved) return;  // no saved value → keep default
+    if (!saved) return;  // No saved value → keep defaults
     
     const isDefault = Object.keys(DEFAULT).every(k => saved[k] === DEFAULT[k]);
-    if (isDefault) return;  // same as default → no recalc needed
+    if (isDefault) return;  // Same as defaults → no recalc needed
     
     const axes = {"affordability": 56.8, "amenities": 48.6, "health": 7.4, "momentum": 15.4, "safety": 42.2, "stability": 46.2};
     let num = 0, den = 0;
@@ -320,7 +320,7 @@
 </div>
 
 
-<!-- 🆕 FHFA HTML section insertion point (1) -->
+<!-- 🆕 FHFA HTML section insertion point ① -->
 
 <div class="chart-container fhfa-section">
   <h2>📊 Recent Market Momentum (FHFA HPI)</h2>
@@ -478,7 +478,7 @@
 </div>
 
 
-<!-- M4: Newcomer Affordability Gap (network-exclusive metric) -->
+<!-- M4: Newcomer Affordability Gap (network unique metric) -->
 
 <div class="econ-snapshot">
   <h2>🚚 Newcomer Affordability Gap</h2>
@@ -523,9 +523,13 @@
 
 <div class="market-notes">
   <h2>📝 Local Market Analysis</h2>
-  <p>The county’s housing market leans toward buyer‑favoring conditions, supported by a median home value of $98,971 and a price‑to‑income ratio of 2.20, well below the national average of 3.20. Owner occupancy at 66.6% reflects strong home‑ownership demand, while median gross rent of $697 and a rent burden of 18.6% of household income are only marginally higher than the national benchmark of 17.2%, indicating modest rental pressure. Multi‑year price trends reveal a clear acceleration after a flat period through 2021: values fell to $75,400 in 2020 before climbing 11.1% in 2022, 8.1% in 2023, and 8.6% in 2024, reaching $98,900. Rents have risen in tandem, suggesting synchronized market dynamics. Regionally, the county’s home values sit 56.6% below the national average and 30.1% below the state average, while median household income is 34% lower than the national figure, reinforcing a cost‑advantage for purchasers despite lower earnings. The price‑to‑rent ratio of 11.8, far under the national 18.7, underscores a relative cheapness of ownership versus renting.
+  <p>Lawrence County’s housing market is fundamentally a buyer’s market, as evidenced by a price‑to‑income ratio of 2.20—well below the national average of 3.20—meaning homes cost roughly 2.2 times median household income of $44,882 versus the typical 3.2 times ratio elsewhere. The rent‑burden figure of 18.6 % of income is only marginally above the national benchmark of 17.2 %, reinforcing that both purchase and rental costs remain relatively affordable despite a median home value of $98,900, which is 56.6 % lower than the national median.
 
-Recent momentum,</p>
+Multi‑year data show a pronounced acceleration after 2021: median home values rose from $75,900 in 2021 to $98,900 in 2024, an 8.6 % annual increase, following an 11.1 % jump in 2022 and an 8.1 % rise in 2023. Median gross rent, at $697 per month, has risen in step with home values, keeping the price‑to‑rent ratio at 11.8—substantially under the national 18.7, indicating that rental yields remain attractive relative to purchase prices. The FHFA HPI’s -4.70 % YoY decline in 2025 contrasts sharply with the state’s +1.72 % gain, highlighting a short‑term slowdown that tempers the recent price momentum.
+
+Economic fundamentals support the affordability narrative. Total employment stands at 2,996 jobs with an average weekly wage of $857, and the county recorded a net migration gain of 371 filers in 2021‑2022, suggesting modest inflows of higher‑earning households (average income $52,296). Housing supply is limited, with only 16 new units authorized in 2025 (11 single‑family, 5 multi‑family), constraining inventory growth. The prevailing 30‑year mortgage rate of 7.15 % raises financing costs but does not outweigh the low price‑to‑income metric.
+
+The composite rating reflects strong affordability (59.7/100) but weak stability (28.4/100) and vitality (40.7/100), driven by the recent HPI decline, limited new construction, and modest employment base. For prospective buyers, the low price‑to‑income ratio offers purchasing power, while renters benefit from rents that remain a manageable share of income. Both groups should monitor the short‑term price dip and the high mortgage rate, which could influence cash‑flow calculations despite the overall affordability advantage.</p>
   <p class="notes-source">
     Compiled from U.S. Census ACS 2024 5-Year Estimates,
     FHFA House Price Index, BLS QCEW, and IRS migration data.
@@ -618,7 +622,7 @@ Recent momentum,</p>
   
 </p>
 
-<!-- M2: Buyer's Read — market phase, FHFA momentum, economic indicators -->
+<!-- M2: Buyer's Read — Market phase · FHFA momentum · Economic indicator interpretation -->
 
 <div class="market-notes">
   <h2>🔎 What This Means for Lawrence County Buyers</h2>
@@ -756,7 +760,7 @@ Recent momentum,</p>
   </tbody>
 </table>
 
-<!-- M2: FAQ — 4 data-driven items + FAQPage JSON-LD -->
+<!-- M2: FAQ — 4 data-driven + FAQPage JSON-LD -->
 
 <h2>Frequently Asked Questions</h2>
 
@@ -793,7 +797,7 @@ Recent momentum,</p>
   <strong>Data Source:</strong> U.S. Census Bureau, American Community Survey (ACS)
   2024 5-Year Estimates (2017–2024).
   Variables: B25077 (Median Home Value), B25064 (Median Gross Rent),
-  B25003 (Tenure). Data collected on 2026-12-23. The price-to-rent
+  B25003 (Tenure). Data collected on 2026-12-24. The price-to-rent
   ratio is calculated as Median Home Value ÷ (Median Monthly Rent × 12).
 </p>
 </article>

@@ -48,7 +48,7 @@
 <body>
 <header class="site-header">
   <div class="container">
-    <!-- 🆕 Wrapper area for logo and hub button -->
+    <!-- 🆕 Wrapper area added for logo and hub button -->
     <div class="header-top">
       <a href="/" class="logo">US Housing Data</a>
       <a href="https://dataindp.com" class="hub-btn">Go Data in DP ↗</a>
@@ -110,7 +110,7 @@
 <h1>Logan County, Arkansas Housing Market</h1>
 <p class="notes-source">
   Data through 2024 (ACS 2017–2024) ·
-  Last updated 2026-12-23 ·
+  Last updated 2026-12-24 ·
   <a href="/methodology.html">Methodology &amp; sources →</a>
 </p>
 
@@ -280,14 +280,14 @@
 </div>
 <script>
 (function() {
-  // 🆕 apply user weights (localStorage) → scores match exactly across both pages
+  // 🆕 Apply user weights (localStorage) → scores match exactly across both pages
   try {
     const DEFAULT = {affordability:25, stability:15, momentum:15, safety:15, health:10, amenities:20};
     const saved = JSON.parse(localStorage.getItem('livability_weights_v2') || 'null');
-    if (!saved) return;  // no saved value → keep default
+    if (!saved) return;  // No saved value → keep defaults
     
     const isDefault = Object.keys(DEFAULT).every(k => saved[k] === DEFAULT[k]);
-    if (isDefault) return;  // same as default → no recalc needed
+    if (isDefault) return;  // Same as defaults → no recalc needed
     
     const axes = {"affordability": 73.0, "amenities": 42.6, "health": 34.3, "momentum": 40.9, "safety": 19.5, "stability": 49.8};
     let num = 0, den = 0;
@@ -320,7 +320,7 @@
 </div>
 
 
-<!-- 🆕 FHFA HTML section insertion point (1) -->
+<!-- 🆕 FHFA HTML section insertion point ① -->
 
 <div class="chart-container fhfa-section">
   <h2>📊 Recent Market Momentum (FHFA HPI)</h2>
@@ -463,7 +463,7 @@
 </div>
 
 
-<!-- M4: Newcomer Affordability Gap (network-exclusive metric) -->
+<!-- M4: Newcomer Affordability Gap (network unique metric) -->
 
 <div class="econ-snapshot">
   <h2>🚚 Newcomer Affordability Gap</h2>
@@ -508,11 +508,11 @@
 
 <div class="market-notes">
   <h2>📝 Local Market Analysis</h2>
-  <p>Logan County’s housing environment is best described as a buyer‑favored market. The price‑to‑income ratio of 2.39 sits well below the national average of 3.20, indicating that homes cost roughly 2.4 times median household income versus 3.2 times nationally. Rent burden is 15.3 % of income, also lower than the 17.2 % national level, suggesting that renters retain a larger share of earnings. Owner occupancy remains high at 78.4 %, reinforcing the dominance of purchase activity over renting.
+  <p>Logan County's net in-migration of 461 tax filers during 2021–2022, against a population of 21,277, signals demand growth that outpaces the county's modest employment base of 3,707 jobs. Inflow filers reported average income of $50,300—14% below the local median household income of $58,555—suggesting arriving households are moderately priced into the market. With only six single-family permits authorized in 2025 and zero multi-family units, supply remains critically constrained relative to this migratory pressure, reinforcing the 78.4% owner-occupancy rate and limiting rental inventory.
 
-From 2017 to 2024 the median home value climbed from $90,400 to $139,900, a compound annual growth of about 7 % and a 10.2 % jump in the most recent year. In contrast, median gross rent has risen only modestly, staying near $745 per month, which translates to a rent‑to‑price ratio of 15.6—below the national 18.7. The divergence between rapid home‑price appreciation and relatively stagnant rent growth signals that price gains are being driven more by buyer demand and limited supply than by rental market pressure. The FHFA HPI confirms this pattern, posting a 2.47 % year‑over‑year increase in 2025, outpacing the state’s 1.09 % gain by 1.38 percentage points, underscoring the county’s stronger price momentum.
+Affordability metrics remain the county's strongest competitive attribute. The price-to-income ratio of 2.39 sits 25% below the national 3.20, while rent burden at 15.3% of income undercuts the 17.2% national average. Yet the price-to-rent ratio of 15.6—below the 18.7 national benchmark—reveals ownership is relatively cheaper than renting, a dynamic amplified by the 7.15% mortgage rate. Median home values surged 54.7% from $90,400 in 2017 to $139,900 in 2024, with the 2024 annual jump of 10.2% far exceeding the 4.4% gain in 2023. Rents have not kept pace, creating a widening divergence between ownership costs and rental economics.
 
-Economic fundamentals reinforce the buyer advantage. Total employment stands at 3,707 jobs across 424 establishments, with an average weekly wage of $835, providing a stable income base. Housing supply is constrained: only six single‑family units were authorized in 2025, limiting new inventory. Net migration is marginally positive (+461 filers), but inflows and outflows are nearly balanced, indicating limited demographic pressure. The prevailing 30‑year mortgage rate of 7.18 % raises financing costs, yet the low price‑to‑income ratio keeps overall affordability high. The composite assessment reflects strong affordability (73 /100) and stability (64 /100), while momentum (≈61 /100) and vitality (32 /100) pull the overall rating lower. The modest vitality score stems from thin supply growth and modest employment expansion, whereas the high affordability score is driven by the county’s below‑average price‑to‑income and rent‑burden metrics. Potential buyers should view the market as financially accessible with price appreciation outpacing rent growth, while renters benefit from lower cost burdens but face limited rental inventory expansion.</p>
+The FHFA House Price Index confirms persistent momentum at +2.47% year-over-year through 2025, outperforming the state's 1.72% by 75 basis points. Home values now sit just 1.1% below the Arkansas average but 38.6% below the national level, reflecting deep structural undervaluation. Local wages averaging $835 weekly constrain upside, while the vitality indicator—driven by low job density, minimal construction, and an aging housing stock—lags at 32.0. Stability</p>
   <p class="notes-source">
     Compiled from U.S. Census ACS 2024 5-Year Estimates,
     FHFA House Price Index, BLS QCEW, and IRS migration data.
@@ -605,7 +605,7 @@ Economic fundamentals reinforce the buyer advantage. Total employment stands at 
   
 </p>
 
-<!-- M2: Buyer's Read — market phase, FHFA momentum, economic indicators -->
+<!-- M2: Buyer's Read — Market phase · FHFA momentum · Economic indicator interpretation -->
 
 <div class="market-notes">
   <h2>🔎 What This Means for Logan County Buyers</h2>
@@ -743,7 +743,7 @@ Economic fundamentals reinforce the buyer advantage. Total employment stands at 
   </tbody>
 </table>
 
-<!-- M2: FAQ — 4 data-driven items + FAQPage JSON-LD -->
+<!-- M2: FAQ — 4 data-driven + FAQPage JSON-LD -->
 
 <h2>Frequently Asked Questions</h2>
 
@@ -780,7 +780,7 @@ Economic fundamentals reinforce the buyer advantage. Total employment stands at 
   <strong>Data Source:</strong> U.S. Census Bureau, American Community Survey (ACS)
   2024 5-Year Estimates (2017–2024).
   Variables: B25077 (Median Home Value), B25064 (Median Gross Rent),
-  B25003 (Tenure). Data collected on 2026-12-23. The price-to-rent
+  B25003 (Tenure). Data collected on 2026-12-24. The price-to-rent
   ratio is calculated as Median Home Value ÷ (Median Monthly Rent × 12).
 </p>
 </article>

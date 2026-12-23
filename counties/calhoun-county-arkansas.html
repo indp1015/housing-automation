@@ -48,7 +48,7 @@
 <body>
 <header class="site-header">
   <div class="container">
-    <!-- 🆕 Wrapper area for logo and hub button -->
+    <!-- 🆕 Wrapper area added for logo and hub button -->
     <div class="header-top">
       <a href="/" class="logo">US Housing Data</a>
       <a href="https://dataindp.com" class="hub-btn">Go Data in DP ↗</a>
@@ -110,7 +110,7 @@
 <h1>Calhoun County, Arkansas Housing Market</h1>
 <p class="notes-source">
   Data through 2024 (ACS 2017–2024) ·
-  Last updated 2026-12-23 ·
+  Last updated 2026-12-24 ·
   <a href="/methodology.html">Methodology &amp; sources →</a>
 </p>
 
@@ -280,14 +280,14 @@
 </div>
 <script>
 (function() {
-  // 🆕 apply user weights (localStorage) → scores match exactly across both pages
+  // 🆕 Apply user weights (localStorage) → scores match exactly across both pages
   try {
     const DEFAULT = {affordability:25, stability:15, momentum:15, safety:15, health:10, amenities:20};
     const saved = JSON.parse(localStorage.getItem('livability_weights_v2') || 'null');
-    if (!saved) return;  // no saved value → keep default
+    if (!saved) return;  // No saved value → keep defaults
     
     const isDefault = Object.keys(DEFAULT).every(k => saved[k] === DEFAULT[k]);
-    if (isDefault) return;  // same as default → no recalc needed
+    if (isDefault) return;  // Same as defaults → no recalc needed
     
     const axes = {"affordability": 90.7, "amenities": 14.7, "health": 16.9, "momentum": 75.5, "safety": 33.5, "stability": 23.1};
     let num = 0, den = 0;
@@ -320,7 +320,7 @@
 </div>
 
 
-<!-- 🆕 FHFA HTML section insertion point (1) -->
+<!-- 🆕 FHFA HTML section insertion point ① -->
 
 <div class="chart-container fhfa-section">
   <h2>📊 Market Momentum (State Level)</h2>
@@ -445,7 +445,7 @@
 </div>
 
 
-<!-- M4: Newcomer Affordability Gap (network-exclusive metric) -->
+<!-- M4: Newcomer Affordability Gap (network unique metric) -->
 
 <div class="econ-snapshot">
   <h2>🚚 Newcomer Affordability Gap</h2>
@@ -540,9 +540,11 @@
 
 <div class="market-notes">
   <h2>📝 Local Market Analysis</h2>
-  <p>Calhoun County, Arkansas operates as a balanced housing market with moderate buyer and renter activity, as evidenced by the median home value of $110,700 and median gross rent of $769 per month. The price-to-income ratio stands at 1.66, significantly below the national average of 3.20, while the rent burden of 13.8% of household income remains below the national benchmark of 17.2%. The county's home value is 51.4% below the national average and 21.7% below the state average, indicating relative affordability compared to broader market conditions. The composite assessment of 65.5 reflects a balanced profile where affordability (91.3) and stability (72.3) offset lower momentum (49.4) and vitality (38.2). The price-to-rent ratio of 12.0 compares favorably to the national average of 18.7, suggesting that housing costs are becoming more accessible relative to rental markets. The county's economic foundation supports this positioning, with 3,193 total employment jobs and an average weekly wage of $1,545, though housing supply remains constrained at only two new single-family units authorized in 2025. The net migration of 69 filers with incomes averaging $58,906 indicates modest population growth that supports demand without triggering rapid appreciation.
+  <p>Calhoun County's defining dynamic is a modest but meaningful population inflow—net +69 tax filers in 2021-2022—where incoming households earn $58,906 on average versus $59,288 for those departing, a near-parity that sustains demand without triggering wage-driven price spirals. This migration profile, set against a population of just 4,704 and an 87.8% owner-occupancy rate, classifies the market as balanced with a pronounced buyer advantage: the price-to-income ratio sits at 1.66, less than half the national 3.20, while rent burden claims only 13.8% of income against a 17.2% national benchmark. The price-to-rent ratio of 12.0, well below the 18.7 national average, confirms ownership economics heavily favor buying over renting.
 
-The most notable pattern is the divergence between price and rent growth, where home values increased by 13.8% year-over-year in 2024 while rent burdens remain relatively stable at 13.8% of income. This suggests that while property values have risen substantially, rental affordability has not kept pace, creating a potential imbalance in housing demand. For potential buyers, the low price-to-income ratio and modest affordability metrics indicate that purchasing power is sufficient to enter the market, though competition may increase as inventory remains limited. Renters benefit from a price-to-rent ratio below the national average, providing relative purchasing power compared to other regions. The FHFA Home Price Index shows continued upward pressure, with the 9% jump from 2022 to 2023 and a 17.7% increase in 2023 alone. Local employment data and modest migration inflows support the county's economic resilience, though the constrained housing supply of only two new units creates a structural bottleneck that could limit inventory growth. The</p>
+Home values have surged from $71,000 in 2017 to $110,700 in 2024—a 56% cumulative gain—with acceleration evident in the last two years (+17.7% in 2023, +13.8% in 2024). Yet median gross rent lags at $769, revealing a divergence where appreciation has outpaced rental growth, compressing yields. Regionally, values remain 51.4% below the national median and 21.7% below the state average, while household income trails the nation by only 1.7%, underscoring a structural affordability gap that migration has begun to narrow but not close.
+
+Local employment of 3,193 jobs at a $1,545 average weekly wage supports purchasing power, yet housing supply is effectively frozen—only two single-family permits issued in 2025 against zero multifamily authorizations. With mortgage rates at 7.15%, the extreme affordability metrics (driving the market's high affordability and stability scores) are counterbalanced by low vitality and momentum indicators, reflecting minimal new construction, limited inventory turnover, and an economy reliant on a small</p>
   <p class="notes-source">
     Compiled from U.S. Census ACS 2024 5-Year Estimates,
     FHFA House Price Index, BLS QCEW, and IRS migration data.
@@ -635,7 +637,7 @@ The most notable pattern is the divergence between price and rent growth, where 
   
 </p>
 
-<!-- M2: Buyer's Read — market phase, FHFA momentum, economic indicators -->
+<!-- M2: Buyer's Read — Market phase · FHFA momentum · Economic indicator interpretation -->
 
 <div class="market-notes">
   <h2>🔎 What This Means for Calhoun County Buyers</h2>
@@ -773,7 +775,7 @@ The most notable pattern is the divergence between price and rent growth, where 
   </tbody>
 </table>
 
-<!-- M2: FAQ — 4 data-driven items + FAQPage JSON-LD -->
+<!-- M2: FAQ — 4 data-driven + FAQPage JSON-LD -->
 
 <h2>Frequently Asked Questions</h2>
 
@@ -810,7 +812,7 @@ The most notable pattern is the divergence between price and rent growth, where 
   <strong>Data Source:</strong> U.S. Census Bureau, American Community Survey (ACS)
   2024 5-Year Estimates (2017–2024).
   Variables: B25077 (Median Home Value), B25064 (Median Gross Rent),
-  B25003 (Tenure). Data collected on 2026-12-23. The price-to-rent
+  B25003 (Tenure). Data collected on 2026-12-24. The price-to-rent
   ratio is calculated as Median Home Value ÷ (Median Monthly Rent × 12).
 </p>
 </article>

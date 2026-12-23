@@ -48,7 +48,7 @@
 <body>
 <header class="site-header">
   <div class="container">
-    <!-- 🆕 Wrapper area for logo and hub button -->
+    <!-- 🆕 Wrapper area added for logo and hub button -->
     <div class="header-top">
       <a href="/" class="logo">US Housing Data</a>
       <a href="https://dataindp.com" class="hub-btn">Go Data in DP ↗</a>
@@ -110,7 +110,7 @@
 <h1>Washington County, Arkansas Housing Market</h1>
 <p class="notes-source">
   Data through 2024 (ACS 2017–2024) ·
-  Last updated 2026-12-23 ·
+  Last updated 2026-12-24 ·
   <a href="/methodology.html">Methodology &amp; sources →</a>
 </p>
 
@@ -280,14 +280,14 @@
 </div>
 <script>
 (function() {
-  // 🆕 apply user weights (localStorage) → scores match exactly across both pages
+  // 🆕 Apply user weights (localStorage) → scores match exactly across both pages
   try {
     const DEFAULT = {affordability:25, stability:15, momentum:15, safety:15, health:10, amenities:20};
     const saved = JSON.parse(localStorage.getItem('livability_weights_v2') || 'null');
-    if (!saved) return;  // no saved value → keep default
+    if (!saved) return;  // No saved value → keep defaults
     
     const isDefault = Object.keys(DEFAULT).every(k => saved[k] === DEFAULT[k]);
-    if (isDefault) return;  // same as default → no recalc needed
+    if (isDefault) return;  // Same as defaults → no recalc needed
     
     const axes = {"affordability": 24.8, "amenities": 86.3, "health": 55.4, "momentum": 89.7, "safety": 26.8, "stability": 49.7};
     let num = 0, den = 0;
@@ -329,7 +329,7 @@
 </div>
 
 
-<!-- 🆕 FHFA HTML section insertion point (1) -->
+<!-- 🆕 FHFA HTML section insertion point ① -->
 
 <div class="chart-container fhfa-section">
   <h2>📊 Recent Market Momentum (FHFA HPI)</h2>
@@ -499,7 +499,7 @@
 </div>
 
 
-<!-- M4: Newcomer Affordability Gap (network-exclusive metric) -->
+<!-- M4: Newcomer Affordability Gap (network unique metric) -->
 
 <div class="econ-snapshot">
   <h2>🚚 Newcomer Affordability Gap</h2>
@@ -657,9 +657,11 @@
 
 <div class="market-notes">
   <h2>📝 Local Market Analysis</h2>
-  <p>Washington County’s housing market is best classified as a renter‑oriented environment. The price‑to‑income ratio of 4.22 exceeds the national benchmark of 3.20 by 31 percent, while rent‑burden stands at 18.2 percent versus the national average of 17.2 percent, indicating that housing costs strain both buyers and renters but more sharply for purchasers. Home‑owner occupancy of 55.6 percent and a price‑to‑rent ratio of 23.2—above the national 18.7—suggest renting remains comparatively affordable, reinforcing a renter‑focused market dynamics.
+  <p>Washington County's housing market is defined by sustained in-migration of higher-income households fueling demand that has outpaced supply for eight consecutive years. Net migration added 5,579 tax filers in 2021-2022, with inbound households earning an average $87,161—exceeding the county's $70,639 median income by 23 percent. This inflow coincides with median home values surging from $162,900 in 2017 to $298,400 in 2024, an 83 percent cumulative increase driven by double-digit annual gains from 2020 through 2024, including a 16.7 percent jump in 2022 alone. The county's home values now sit 110.9 percent above the Arkansas average and 31 percent above the national median, while the price-to-income ratio of 4.22 substantially exceeds the 3.20 national benchmark.
 
-The multi‑year price trajectory reveals accelerating appreciation. Median home values climbed from $162,900 in 2017 to $298,400 in 2024, with year‑over‑year gains accelerating from 2.9 percent in 2018 to 12.2 percent in 2024. This rapid escalation outpaces income growth, which rose modestly to $70,639, and far exceeds rent growth, creating a pronounced divergence between</p>
+Affordability metrics confirm a market tilted heavily toward sellers and landlords. The price-to-rent ratio of 23.2 surpasses the 18.7 national average, signaling that buying is expensive relative to renting, yet rent burden at 18.2 percent of income also exceeds the 17.2 percent national figure. Owner occupancy at 55.6 percent reflects a renter-heavy market, consistent with a university-influenced demographic. Recent FHFA data shows the House Price Index rising 3.17 percent year-over-year through 2025, outpacing the state's 1.72 percent by 1.45 percentage points, indicating momentum persists despite 7.15 percent mortgage rates. Supply response remains modest: 2,632 new units authorized in 2025 (1,621 single-family, 1,011 multi-family) against a population of 256,765 and employment base of 102,593 jobs averaging $1,158 weekly wages.
+
+The market's stress profile stems from severely constrained affordability and stability metrics, offset by strong vitality driven by employment growth and migration inflows. Price appreciation has consistently outpaced rent growth, widening the ownership premium. For potential buyers, the combination of elevated price-to-income ratios, above-average mortgage rates, and persistent price momentum suggests high entry costs with limited near-term relief. Renters face above-national burden levels but avoid the steeper ownership premium</p>
   <p class="notes-source">
     Compiled from U.S. Census ACS 2024 5-Year Estimates,
     FHFA House Price Index, BLS QCEW, and IRS migration data.
@@ -751,7 +753,7 @@ The multi‑year price trajectory reveals accelerating appreciation. Median home
   
 </p>
 
-<!-- M2: Buyer's Read — market phase, FHFA momentum, economic indicators -->
+<!-- M2: Buyer's Read — Market phase · FHFA momentum · Economic indicator interpretation -->
 
 <div class="market-notes">
   <h2>🔎 What This Means for Washington County Buyers</h2>
@@ -889,7 +891,7 @@ The multi‑year price trajectory reveals accelerating appreciation. Median home
   </tbody>
 </table>
 
-<!-- M2: FAQ — 4 data-driven items + FAQPage JSON-LD -->
+<!-- M2: FAQ — 4 data-driven + FAQPage JSON-LD -->
 
 <h2>Frequently Asked Questions</h2>
 
@@ -926,7 +928,7 @@ The multi‑year price trajectory reveals accelerating appreciation. Median home
   <strong>Data Source:</strong> U.S. Census Bureau, American Community Survey (ACS)
   2024 5-Year Estimates (2017–2024).
   Variables: B25077 (Median Home Value), B25064 (Median Gross Rent),
-  B25003 (Tenure). Data collected on 2026-12-23. The price-to-rent
+  B25003 (Tenure). Data collected on 2026-12-24. The price-to-rent
   ratio is calculated as Median Home Value ÷ (Median Monthly Rent × 12).
 </p>
 </article>

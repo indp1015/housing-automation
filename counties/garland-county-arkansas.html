@@ -48,7 +48,7 @@
 <body>
 <header class="site-header">
   <div class="container">
-    <!-- 🆕 Wrapper area for logo and hub button -->
+    <!-- 🆕 Wrapper area added for logo and hub button -->
     <div class="header-top">
       <a href="/" class="logo">US Housing Data</a>
       <a href="https://dataindp.com" class="hub-btn">Go Data in DP ↗</a>
@@ -110,7 +110,7 @@
 <h1>Garland County, Arkansas Housing Market</h1>
 <p class="notes-source">
   Data through 2024 (ACS 2017–2024) ·
-  Last updated 2026-12-23 ·
+  Last updated 2026-12-24 ·
   <a href="/methodology.html">Methodology &amp; sources →</a>
 </p>
 
@@ -280,14 +280,14 @@
 </div>
 <script>
 (function() {
-  // 🆕 apply user weights (localStorage) → scores match exactly across both pages
+  // 🆕 Apply user weights (localStorage) → scores match exactly across both pages
   try {
     const DEFAULT = {affordability:25, stability:15, momentum:15, safety:15, health:10, amenities:20};
     const saved = JSON.parse(localStorage.getItem('livability_weights_v2') || 'null');
-    if (!saved) return;  // no saved value → keep default
+    if (!saved) return;  // No saved value → keep defaults
     
     const isDefault = Object.keys(DEFAULT).every(k => saved[k] === DEFAULT[k]);
-    if (isDefault) return;  // same as default → no recalc needed
+    if (isDefault) return;  // Same as defaults → no recalc needed
     
     const axes = {"affordability": 24.9, "amenities": 69.9, "health": 26.0, "momentum": 35.0, "safety": 3.9, "stability": 58.1};
     let num = 0, den = 0;
@@ -329,7 +329,7 @@
 </div>
 
 
-<!-- 🆕 FHFA HTML section insertion point (1) -->
+<!-- 🆕 FHFA HTML section insertion point ① -->
 
 <div class="chart-container fhfa-section">
   <h2>📊 Recent Market Momentum (FHFA HPI)</h2>
@@ -499,7 +499,7 @@
 </div>
 
 
-<!-- M4: Newcomer Affordability Gap (network-exclusive metric) -->
+<!-- M4: Newcomer Affordability Gap (network unique metric) -->
 
 <div class="econ-snapshot">
   <h2>🚚 Newcomer Affordability Gap</h2>
@@ -699,9 +699,11 @@
 
 <div class="market-notes">
   <h2>📝 Local Market Analysis</h2>
-  <p>Garland County’s housing market is classified as a buyer‑oriented environment, evidenced by a price‑to‑income ratio of 3.40—above the national benchmark of 3.20—and an affordability score of 25.6, indicating heightened cost pressure for purchasers. Renters experience a moderate burden, with rent consuming 20.3 % of median household income versus the national average of 17.2 %, suggesting that while ownership is strained, rental demand remains relatively balanced. The multi‑year price trajectory shows accelerating appreciation, rising from $131,500 in 2017 to $194,300 in 2024, a compound annual growth rate exceeding 10 % in the most recent year, while rent growth remains stable at a median of $966 per month. This divergence—home values outpacing rents—signals a potential anomaly where price inflation is not yet reflected in rental income streams. Regionally, Garland’s median home value is 37.3 % above the state average yet 14.7 % below the national level, positioning it as an attractive relative value for in‑state investors. A practical implication for prospective buyers is that financing costs are elevated, with a 30‑year fixed rate of 7.18 %, compounding affordability challenges, whereas renters may benefit from a slightly higher income inflow among migrants ($70,160) compared to outflow earners ($69,953), supporting modest rental market stability.
+  <p>Garland County's housing market is defined by accelerating appreciation momentum, with median home values surging 10.1% year-over-year to $194,300 in 2024 following a 14.2% jump in 2022 and 5.9% in 2023. The FHFA House Price Index confirms this trajectory extends into 2025, registering a 3.90% annual gain that outperforms the Arkansas state average by 2.18 percentage points. This three-year acceleration—from 1.1% growth in 2019 to double-digit gains—signals sustained demand pressure rather than a transitory spike, though the moderation from 14.2% to 10.1% suggests the steepest phase may have passed.
 
-Recent FHFA HPI data for 2025 shows a county‑wide year‑over‑year increase of 3.90 %, outpacing the state’s 1.09 % rise and underscoring robust momentum in price appreciation. The local economy supports this trend with 34,384 jobs and an average weekly wage of $883, while housing supply remains constrained—only 98 single‑family permits authorized versus 228 multi‑family units in 2025—limiting inventory expansion. Net migration of +2,649 filers, predominantly higher‑income inflows, adds demand pressure, especially as mortgage rates climb above 7 %, further tightening purchasing power. The composite rating’s low affordability and stability components dominate the overall assessment, while momentum and vitality scores remain higher, reflecting strong price growth and economic activity despite affordability constraints. Consequently, potential entrants should anticipate competitive conditions for home purchases, while renters may find relatively stable options amid modest rent growth.</p>
+Affordability metrics reveal mounting strain despite home values sitting 14.7% below the national median. The price-to-income ratio of 3.40 exceeds the 3.20 national benchmark, while rent burden consumes 20.3% of median household income ($57,181) versus 17.2% nationally. Notably, the county's values run 37.3% above the state average, reflecting Hot Springs' resort-driven premium. The price-to-rent ratio of 16.8—below the 18.7 national figure—indicates buying remains relatively favorable versus renting, though the 7.15% mortgage rate substantially erodes that advantage. Net migration of +2,649 filers (2021-2022) with incoming incomes averaging $70,160—23% above local median—fuels demand, while 326 new permits (70% multi-family) lag absorption.
+
+Employment stability at 34,384 jobs and $883 average weekly wages provides foundational support, yet the 69.4% owner-occupancy rate and limited single-family construction (98 units) constrain inventory. The market exhibits classic momentum-driven stress: strong appreciation and in-migration collide with deteriorating affordability and supply inflexibility. For buyers, the deceleration from peak growth offers modest negotiation leverage; for renters, multi-family delivery may ease pressure but incoming higher-income households sustain upward rent trajectory.</p>
   <p class="notes-source">
     Compiled from U.S. Census ACS 2024 5-Year Estimates,
     FHFA House Price Index, BLS QCEW, and IRS migration data.
@@ -794,7 +796,7 @@ Recent FHFA HPI data for 2025 shows a county‑wide year‑over‑year increase 
   
 </p>
 
-<!-- M2: Buyer's Read — market phase, FHFA momentum, economic indicators -->
+<!-- M2: Buyer's Read — Market phase · FHFA momentum · Economic indicator interpretation -->
 
 <div class="market-notes">
   <h2>🔎 What This Means for Garland County Buyers</h2>
@@ -932,7 +934,7 @@ Recent FHFA HPI data for 2025 shows a county‑wide year‑over‑year increase 
   </tbody>
 </table>
 
-<!-- M2: FAQ — 4 data-driven items + FAQPage JSON-LD -->
+<!-- M2: FAQ — 4 data-driven + FAQPage JSON-LD -->
 
 <h2>Frequently Asked Questions</h2>
 
@@ -969,7 +971,7 @@ Recent FHFA HPI data for 2025 shows a county‑wide year‑over‑year increase 
   <strong>Data Source:</strong> U.S. Census Bureau, American Community Survey (ACS)
   2024 5-Year Estimates (2017–2024).
   Variables: B25077 (Median Home Value), B25064 (Median Gross Rent),
-  B25003 (Tenure). Data collected on 2026-12-23. The price-to-rent
+  B25003 (Tenure). Data collected on 2026-12-24. The price-to-rent
   ratio is calculated as Median Home Value ÷ (Median Monthly Rent × 12).
 </p>
 </article>

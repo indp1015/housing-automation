@@ -48,7 +48,7 @@
 <body>
 <header class="site-header">
   <div class="container">
-    <!-- 🆕 Wrapper area for logo and hub button -->
+    <!-- 🆕 Wrapper area added for logo and hub button -->
     <div class="header-top">
       <a href="/" class="logo">US Housing Data</a>
       <a href="https://dataindp.com" class="hub-btn">Go Data in DP ↗</a>
@@ -110,7 +110,7 @@
 <h1>Scott County, Arkansas Housing Market</h1>
 <p class="notes-source">
   Data through 2024 (ACS 2017–2024) ·
-  Last updated 2026-12-23 ·
+  Last updated 2026-12-24 ·
   <a href="/methodology.html">Methodology &amp; sources →</a>
 </p>
 
@@ -280,14 +280,14 @@
 </div>
 <script>
 (function() {
-  // 🆕 apply user weights (localStorage) → scores match exactly across both pages
+  // 🆕 Apply user weights (localStorage) → scores match exactly across both pages
   try {
     const DEFAULT = {affordability:25, stability:15, momentum:15, safety:15, health:10, amenities:20};
     const saved = JSON.parse(localStorage.getItem('livability_weights_v2') || 'null');
-    if (!saved) return;  // no saved value → keep default
+    if (!saved) return;  // No saved value → keep defaults
     
     const isDefault = Object.keys(DEFAULT).every(k => saved[k] === DEFAULT[k]);
-    if (isDefault) return;  // same as default → no recalc needed
+    if (isDefault) return;  // Same as defaults → no recalc needed
     
     const axes = {"affordability": 41.4, "amenities": 27.9, "health": 17.0, "momentum": 62.4, "safety": 36.9, "stability": 29.9};
     let num = 0, den = 0;
@@ -320,7 +320,7 @@
 </div>
 
 
-<!-- 🆕 FHFA HTML section insertion point (1) -->
+<!-- 🆕 FHFA HTML section insertion point ① -->
 
 <div class="chart-container fhfa-section">
   <h2>📊 Recent Market Momentum (FHFA HPI)</h2>
@@ -451,7 +451,7 @@
 </div>
 
 
-<!-- M4: Newcomer Affordability Gap (network-exclusive metric) -->
+<!-- M4: Newcomer Affordability Gap (network unique metric) -->
 
 <div class="econ-snapshot">
   <h2>🚚 Newcomer Affordability Gap</h2>
@@ -496,11 +496,9 @@
 
 <div class="market-notes">
   <h2>📝 Local Market Analysis</h2>
-  <p>Scott County's housing market exhibits seller-favorable dynamics despite affordability metrics that appear reasonable on paper. The median home value of $115,000 represents a price-to-income ratio of 2.66, significantly below the 3.20 national average, yet rent consumes 20% of household income versus 17.2% nationally, while the price-to-rent ratio of 13.3 trails the 18.7 benchmark—indicating renting is disproportionately expensive relative to buying.
+  <p>Scott County’s housing market is defined by a severely constrained supply side, evidenced by a 78.1% owner-occupancy rate that locks the vast majority of the 9,816-resident county’s stock off the market, creating a seller’s market despite modest absolute price levels. The median home value of $115,000 sits 49.5% below the national average and 18.7% below the state average, yet the price-to-income ratio of 2.66—while favorable against the 3.20 national benchmark—is pressured by a median household income of $43,270 that trails the U.S. by 36.4%. This supply scarcity fuels a divergent momentum signal: the FHFA House Price Index surged 16.05% year-over-year in 2025, outperforming the state’s 1.72% gain by 14.33 percentage points, even as the ACS 5-year estimate shows appreciation moderating to 3.7% in 2024 from a peak of 18.7% in 2022.
 
-The defining anomaly is the divergence between home price appreciation and rent growth. Values surged 18.7% year-over-year in 2022 and maintained double-digit gains through 2024, while rents failed to keep pace, widening the ownership-rental cost gap. This pattern suggests investment-driven buying pressure rather than fundamental demand from local residents. The FHFA HPI confirms momentum, showing a 16% county-level annual increase through 2025, outperforming Arkansas by nearly 15 percentage points.
-
-Local economic fundamentals cannot sustain this appreciation. With only 2,363 jobs averaging $754 weekly across 162 establishments, wage growth lags far behind housing costs. Net migration brings households earning roughly $46,00</p>
+Affordability metrics reveal a nuanced squeeze; the price-to-rent ratio of 13.3 signals buying is mathematically favorable versus renting relative to the 18.7 national average, yet renters bear a 20.0% gross rent burden—exceeding the 17.2% national norm—on a median gross rent of $722. Multi-year trends show values climbing from $69,800 in 2017 to $115,000 in 2024, a 64.7% cumulative increase that has outpaced income growth, widening the valuation gap. Net migration of +267 filers (2021–2022) with inflow incomes averaging $46,610 suggests</p>
   <p class="notes-source">
     Compiled from U.S. Census ACS 2024 5-Year Estimates,
     FHFA House Price Index, BLS QCEW, and IRS migration data.
@@ -593,7 +591,7 @@ Local economic fundamentals cannot sustain this appreciation. With only 2,363 jo
   
 </p>
 
-<!-- M2: Buyer's Read — market phase, FHFA momentum, economic indicators -->
+<!-- M2: Buyer's Read — Market phase · FHFA momentum · Economic indicator interpretation -->
 
 <div class="market-notes">
   <h2>🔎 What This Means for Scott County Buyers</h2>
@@ -731,7 +729,7 @@ Local economic fundamentals cannot sustain this appreciation. With only 2,363 jo
   </tbody>
 </table>
 
-<!-- M2: FAQ — 4 data-driven items + FAQPage JSON-LD -->
+<!-- M2: FAQ — 4 data-driven + FAQPage JSON-LD -->
 
 <h2>Frequently Asked Questions</h2>
 
@@ -768,7 +766,7 @@ Local economic fundamentals cannot sustain this appreciation. With only 2,363 jo
   <strong>Data Source:</strong> U.S. Census Bureau, American Community Survey (ACS)
   2024 5-Year Estimates (2017–2024).
   Variables: B25077 (Median Home Value), B25064 (Median Gross Rent),
-  B25003 (Tenure). Data collected on 2026-12-23. The price-to-rent
+  B25003 (Tenure). Data collected on 2026-12-24. The price-to-rent
   ratio is calculated as Median Home Value ÷ (Median Monthly Rent × 12).
 </p>
 </article>

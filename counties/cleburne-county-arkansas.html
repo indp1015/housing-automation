@@ -48,7 +48,7 @@
 <body>
 <header class="site-header">
   <div class="container">
-    <!-- 🆕 Wrapper area for logo and hub button -->
+    <!-- 🆕 Wrapper area added for logo and hub button -->
     <div class="header-top">
       <a href="/" class="logo">US Housing Data</a>
       <a href="https://dataindp.com" class="hub-btn">Go Data in DP ↗</a>
@@ -110,7 +110,7 @@
 <h1>Cleburne County, Arkansas Housing Market</h1>
 <p class="notes-source">
   Data through 2024 (ACS 2017–2024) ·
-  Last updated 2026-12-23 ·
+  Last updated 2026-12-24 ·
   <a href="/methodology.html">Methodology &amp; sources →</a>
 </p>
 
@@ -280,14 +280,14 @@
 </div>
 <script>
 (function() {
-  // 🆕 apply user weights (localStorage) → scores match exactly across both pages
+  // 🆕 Apply user weights (localStorage) → scores match exactly across both pages
   try {
     const DEFAULT = {affordability:25, stability:15, momentum:15, safety:15, health:10, amenities:20};
     const saved = JSON.parse(localStorage.getItem('livability_weights_v2') || 'null');
-    if (!saved) return;  // no saved value → keep default
+    if (!saved) return;  // No saved value → keep defaults
     
     const isDefault = Object.keys(DEFAULT).every(k => saved[k] === DEFAULT[k]);
-    if (isDefault) return;  // same as default → no recalc needed
+    if (isDefault) return;  // Same as defaults → no recalc needed
     
     const axes = {"affordability": 35.1, "amenities": 44.6, "health": 34.1, "momentum": 34.1, "safety": 8.1, "stability": 25.9};
     let num = 0, den = 0;
@@ -320,7 +320,7 @@
 </div>
 
 
-<!-- 🆕 FHFA HTML section insertion point (1) -->
+<!-- 🆕 FHFA HTML section insertion point ① -->
 
 <div class="chart-container fhfa-section">
   <h2>📊 Recent Market Momentum (FHFA HPI)</h2>
@@ -478,7 +478,7 @@
 </div>
 
 
-<!-- M4: Newcomer Affordability Gap (network-exclusive metric) -->
+<!-- M4: Newcomer Affordability Gap (network unique metric) -->
 
 <div class="econ-snapshot">
   <h2>🚚 Newcomer Affordability Gap</h2>
@@ -594,11 +594,11 @@
 
 <div class="market-notes">
   <h2>📝 Local Market Analysis</h2>
-  <p>Cleburne County’s housing environment aligns more closely with a buyer’s market, as indicated by a price‑to‑income ratio of 3.22—essentially on par with the national average of 3.20—while the rent‑burden metric sits at 18.5 % of household income, modestly above the 17.2 % national benchmark. The 80.6 % owner‑occupancy rate further underscores a predominance of ownership over renting. Multi‑year home‑value data reveal a pronounced acceleration from 2021‑2022 (+16.5 % YoY) to a still‑robust but decelerating +3.0 % gain in 2024, whereas median gross rent of $859 per month has risen far more slowly, contributing to a price‑to‑rent ratio of 17.4 that is below the national 18.7. This divergence signals that property values are appreciating faster than rental demand, a pattern reinforced by the FHFA HPI’s 6.58 % county‑wide YoY increase in 2025—well above the state’s 1.09 % rise and indicating strong price momentum relative to broader markets.
+  <p>Cleburne County's housing market is defined by sustained in-migration of higher-earning households into a severely supply-constrained environment. IRS data show a net inflow of 841 tax filers in 2021–2022, with arriving households earning an average $64,931—$1,498 above those departing—fueling demand that has pushed the median home value to $179,800, a 41.6% increase since 2017. This migration dynamic coincides with an owner-occupancy rate of 80.6% and just five single-family permits authorized in 2025, leaving virtually no new inventory to absorb population growth in a county of 25,226 residents.
 
-Economic fundamentals provide context for the housing dynamics. Total employment stands at 5,654 jobs with an average weekly wage of $817, supporting modest purchasing power that remains 17.9 % below the national income average. Net migration added 841 tax filers between 2021‑2022, with inflows and outflows earning comparable incomes (≈$64 k), suggesting a stable demographic base rather than a surge of high‑income newcomers. Housing supply is constrained, with only five single‑family units authorized in 2025, limiting new inventory and reinforcing price pressure. The prevailing 30‑year mortgage rate of 7.18 % elevates financing costs, yet the high owner‑occupancy and limited supply keep demand anchored.
+Affordability metrics reveal mounting pressure despite values sitting 21.0% below the national median. The price-to-income ratio of 3.22 marginally exceeds the 3.20 national benchmark, while rent burden at 18.5% of income surpasses the 17.2% national average. The price-to-rent ratio of 17.4 trails the 18.7 national figure, indicating ownership remains relatively favorable versus renting, though the 7.15% mortgage rate compresses purchasing power. Median household income of $55,798 lags the national average by 17.9%, yet home values exceed the Arkansas state median by 27.1%, reflecting the county's appeal as a recreational and retirement destination centered on Greers Ferry Lake.
 
-The composite assessment reflects strong momentum (84.1 % on the momentum axis) and moderate stability (62.9 %), but affordability (35.4 %) and vitality (42.5 %) pull the overall rating toward the mid‑range. For prospective buyers, the data suggest competitive pricing with limited new supply and a market that rewards ownership despite higher borrowing costs. Renters face slightly elevated rent burdens but benefit from relatively affordable rent relative to home values, making leasing a viable short‑term option while supply constraints keep rent growth modest.</p>
+Recent momentum confirms accelerating appreciation: the FHFA HPI rose 6.58% year-over-year through 2025, outpacing the state's 1.72% gain by 4.86 percentage points. This divergence from state trends aligns with the migration-driven demand surge. Local employment of 5,654 jobs at an $817 average weekly wage provides limited organic buying capacity, underscoring that external buyers—not local earners—are the primary price setters. The market's stability derives from high ownership concentration and low leverage among long-term holders, while vitality remains constrained by minimal construction and an aging housing stock.</p>
   <p class="notes-source">
     Compiled from U.S. Census ACS 2024 5-Year Estimates,
     FHFA House Price Index, BLS QCEW, and IRS migration data.
@@ -691,7 +691,7 @@ The composite assessment reflects strong momentum (84.1 % on the momentum axis
   
 </p>
 
-<!-- M2: Buyer's Read — market phase, FHFA momentum, economic indicators -->
+<!-- M2: Buyer's Read — Market phase · FHFA momentum · Economic indicator interpretation -->
 
 <div class="market-notes">
   <h2>🔎 What This Means for Cleburne County Buyers</h2>
@@ -829,7 +829,7 @@ The composite assessment reflects strong momentum (84.1 % on the momentum axis
   </tbody>
 </table>
 
-<!-- M2: FAQ — 4 data-driven items + FAQPage JSON-LD -->
+<!-- M2: FAQ — 4 data-driven + FAQPage JSON-LD -->
 
 <h2>Frequently Asked Questions</h2>
 
@@ -866,7 +866,7 @@ The composite assessment reflects strong momentum (84.1 % on the momentum axis
   <strong>Data Source:</strong> U.S. Census Bureau, American Community Survey (ACS)
   2024 5-Year Estimates (2017–2024).
   Variables: B25077 (Median Home Value), B25064 (Median Gross Rent),
-  B25003 (Tenure). Data collected on 2026-12-23. The price-to-rent
+  B25003 (Tenure). Data collected on 2026-12-24. The price-to-rent
   ratio is calculated as Median Home Value ÷ (Median Monthly Rent × 12).
 </p>
 </article>

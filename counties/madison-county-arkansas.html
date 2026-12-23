@@ -48,7 +48,7 @@
 <body>
 <header class="site-header">
   <div class="container">
-    <!-- 🆕 Wrapper area for logo and hub button -->
+    <!-- 🆕 Wrapper area added for logo and hub button -->
     <div class="header-top">
       <a href="/" class="logo">US Housing Data</a>
       <a href="https://dataindp.com" class="hub-btn">Go Data in DP ↗</a>
@@ -110,7 +110,7 @@
 <h1>Madison County, Arkansas Housing Market</h1>
 <p class="notes-source">
   Data through 2024 (ACS 2017–2024) ·
-  Last updated 2026-12-23 ·
+  Last updated 2026-12-24 ·
   <a href="/methodology.html">Methodology &amp; sources →</a>
 </p>
 
@@ -280,14 +280,14 @@
 </div>
 <script>
 (function() {
-  // 🆕 apply user weights (localStorage) → scores match exactly across both pages
+  // 🆕 Apply user weights (localStorage) → scores match exactly across both pages
   try {
     const DEFAULT = {affordability:25, stability:15, momentum:15, safety:15, health:10, amenities:20};
     const saved = JSON.parse(localStorage.getItem('livability_weights_v2') || 'null');
-    if (!saved) return;  // no saved value → keep default
+    if (!saved) return;  // No saved value → keep defaults
     
     const isDefault = Object.keys(DEFAULT).every(k => saved[k] === DEFAULT[k]);
-    if (isDefault) return;  // same as default → no recalc needed
+    if (isDefault) return;  // Same as defaults → no recalc needed
     
     const axes = {"affordability": 55.2, "amenities": 20.7, "health": 11.4, "momentum": 56.7, "safety": 38.9, "stability": 12.3};
     let num = 0, den = 0;
@@ -320,7 +320,7 @@
 </div>
 
 
-<!-- 🆕 FHFA HTML section insertion point (1) -->
+<!-- 🆕 FHFA HTML section insertion point ① -->
 
 <div class="chart-container fhfa-section">
   <h2>📊 Recent Market Momentum (FHFA HPI)</h2>
@@ -489,7 +489,7 @@
 </div>
 
 
-<!-- M4: Newcomer Affordability Gap (network-exclusive metric) -->
+<!-- M4: Newcomer Affordability Gap (network unique metric) -->
 
 <div class="econ-snapshot">
   <h2>🚚 Newcomer Affordability Gap</h2>
@@ -584,9 +584,11 @@
 
 <div class="market-notes">
   <h2>📝 Local Market Analysis</h2>
-  <p>Madison County presents a moderately competitive ownership market tilted toward sellers, evidenced by a price-to-rent ratio of 20.4—exceeding the national 18.7—and an owner-occupancy rate of 79.5% that limits rental inventory. The median home value of $178,100 reflects a 64% cumulative increase since 2017, driven by a pandemic-era surge peaking at 22.1% year-over-year in 2022 before moderating to 12.9% in 2024. Despite this appreciation, affordability remains relatively favorable: the price-to-income ratio of 3.14 sits below the 3.20 national average, and rent burden at 15.4% of income compares favorably to the 17.2% national benchmark. Regionally, the county outperforms Arkansas by 25.9% in home values while lagging national values by 21.8%, a divergence explained by local incomes trailing the U.S. median by 16.5%.
+  <p>Madison County's housing market is defined by an exceptionally high owner-occupancy rate of 79.5% — among the highest in the region — which severely limits inventory turnover in a county of 17,329 residents. With only 22 new single-family permits issued in 2025 and zero multi-family authorizations, the existing stock of roughly 5,500 owner-occupied units sees minimal churn, creating a structural supply constraint that underpins price appreciation despite modest local wages. The median home value reached $178,100 in 2024, reflecting a 12.9% year-over-year increase and a cumulative 64% gain since 2017, while median gross rent lagged at $729, yielding a price-to-rent ratio of 20.4 — well above the 18.7 national average and signaling that ownership costs have decoupled from rental fundamentals.
 
-A notable anomaly emerges in the divergence between price and rent trajectories; home values have accelerated while gross rent of $</p>
+Affordability metrics present a mixed picture: the price-to-income ratio of 3.14 sits slightly below the 3.20 national benchmark, and rent burden at 15.4% of income compares favorably to the 17.2% national rate. However, these ratios mask the supply-side pressure; median household income of $56,798 trails the national average by 16.5%, while home values exceed the state average by 25.9%. Net migration of +517 filers (2021–2022) with inbound earners averaging $57,257 suggests demand from relocating households is absorbing what little inventory exists. The FHFA House Price Index confirms persistent momentum at +3.27% year-over-year through 2025, outpacing the state's +1.72% by 155 basis points, even as the 30-year mortgage rate rests at 7.15%.
+
+Local employment — 2,957 jobs at a $906 average weekly wage across 270 establishments — provides limited organic buying power, leaving the market reliant on in-migration and equity-rich buyers. The divergence between accelerating home values (+22.1% peak YoY in 2022, moderating to +12.9%) and stagnant rent growth confirms a market where ownership demand, constrained by near-absent new supply and high owner retention, dominates pricing dynamics. Renters benefit from relatively low burden, but buyers face a thin, competitive market where supply inelasticity, not income growth, drives valuation.</p>
   <p class="notes-source">
     Compiled from U.S. Census ACS 2024 5-Year Estimates,
     FHFA House Price Index, BLS QCEW, and IRS migration data.
@@ -678,7 +680,7 @@ A notable anomaly emerges in the divergence between price and rent trajectories;
   
 </p>
 
-<!-- M2: Buyer's Read — market phase, FHFA momentum, economic indicators -->
+<!-- M2: Buyer's Read — Market phase · FHFA momentum · Economic indicator interpretation -->
 
 <div class="market-notes">
   <h2>🔎 What This Means for Madison County Buyers</h2>
@@ -816,7 +818,7 @@ A notable anomaly emerges in the divergence between price and rent trajectories;
   </tbody>
 </table>
 
-<!-- M2: FAQ — 4 data-driven items + FAQPage JSON-LD -->
+<!-- M2: FAQ — 4 data-driven + FAQPage JSON-LD -->
 
 <h2>Frequently Asked Questions</h2>
 
@@ -853,7 +855,7 @@ A notable anomaly emerges in the divergence between price and rent trajectories;
   <strong>Data Source:</strong> U.S. Census Bureau, American Community Survey (ACS)
   2024 5-Year Estimates (2017–2024).
   Variables: B25077 (Median Home Value), B25064 (Median Gross Rent),
-  B25003 (Tenure). Data collected on 2026-12-23. The price-to-rent
+  B25003 (Tenure). Data collected on 2026-12-24. The price-to-rent
   ratio is calculated as Median Home Value ÷ (Median Monthly Rent × 12).
 </p>
 </article>

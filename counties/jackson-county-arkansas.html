@@ -48,7 +48,7 @@
 <body>
 <header class="site-header">
   <div class="container">
-    <!-- 🆕 Wrapper area for logo and hub button -->
+    <!-- 🆕 Wrapper area added for logo and hub button -->
     <div class="header-top">
       <a href="/" class="logo">US Housing Data</a>
       <a href="https://dataindp.com" class="hub-btn">Go Data in DP ↗</a>
@@ -110,7 +110,7 @@
 <h1>Jackson County, Arkansas Housing Market</h1>
 <p class="notes-source">
   Data through 2024 (ACS 2017–2024) ·
-  Last updated 2026-12-23 ·
+  Last updated 2026-12-24 ·
   <a href="/methodology.html">Methodology &amp; sources →</a>
 </p>
 
@@ -280,14 +280,14 @@
 </div>
 <script>
 (function() {
-  // 🆕 apply user weights (localStorage) → scores match exactly across both pages
+  // 🆕 Apply user weights (localStorage) → scores match exactly across both pages
   try {
     const DEFAULT = {affordability:25, stability:15, momentum:15, safety:15, health:10, amenities:20};
     const saved = JSON.parse(localStorage.getItem('livability_weights_v2') || 'null');
-    if (!saved) return;  // no saved value → keep default
+    if (!saved) return;  // No saved value → keep defaults
     
     const isDefault = Object.keys(DEFAULT).every(k => saved[k] === DEFAULT[k]);
-    if (isDefault) return;  // same as default → no recalc needed
+    if (isDefault) return;  // Same as defaults → no recalc needed
     
     const axes = {"affordability": 58.7, "amenities": 32.8, "health": 6.2, "momentum": 56.2, "safety": 16.7, "stability": 47.8};
     let num = 0, den = 0;
@@ -320,7 +320,7 @@
 </div>
 
 
-<!-- 🆕 FHFA HTML section insertion point (1) -->
+<!-- 🆕 FHFA HTML section insertion point ① -->
 
 <div class="chart-container fhfa-section">
   <h2>📊 Recent Market Momentum (FHFA HPI)</h2>
@@ -478,7 +478,7 @@
 </div>
 
 
-<!-- M4: Newcomer Affordability Gap (network-exclusive metric) -->
+<!-- M4: Newcomer Affordability Gap (network unique metric) -->
 
 <div class="econ-snapshot">
   <h2>🚚 Newcomer Affordability Gap</h2>
@@ -523,7 +523,11 @@
 
 <div class="market-notes">
   <h2>📝 Local Market Analysis</h2>
-  <p>Jackson County’s housing market is classified as a buyer‑oriented environment, supported by a price‑to‑income ratio of 2.22—well below the national benchmark of 3.20—and a rent burden of 18.1% that remains close to the 17.2% average. Owner occupancy at 65.5% and a price‑to‑rent ratio of 12.3, significantly lower than the 18.7 national figure, reinforce the relative advantage of purchasing over renting. The multi‑year price trajectory shows steady appreciation from $61,300 in 2017 to $98,300 in 2024, with acceleration in 2022‑</p>
+  <p>Jackson County’s housing market is defined by a near-total absence of new supply, with only seven single-family permits authorized in 2025 against a housing stock where 65.5 percent of units are owner-occupied, severely limiting inventory turnover. This supply constraint coincides with a median home value of $98,300 that surged 12.6 percent year-over-year in 2024 and a Federal Housing Finance Agency index showing a 16.03 percent annual gain in 2025, vastly outpacing the state’s 1.72 percent appreciation. The price-to-rent ratio sits at 12.3, well below the national 18.7, signaling that ownership costs remain favorable relative to renting, yet the median gross rent of $668 consumes 18.1 percent of the $44,218 median household income, slightly above the 17.2 percent national burden.
+
+Affordability metrics present a mixed picture: the price-to-income ratio of 2.22 is substantially lower than the 3.20 national average, and home values sit 56.8 percent below the U.S. median, but local incomes also trail the national figure by 35.0 percent. Net migration turned positive at +236 filers in 2021–2022, with inflows earning an average $50,404, yet total employment remains modest at 3,686 jobs across 360 establishments paying an average weekly wage of $1,039. The divergence between accelerating home values and stagnant rent growth—rents rising far slower than the 16 percent price momentum—creates a widening gap that favors existing owners but pressures prospective buyers facing a 7.15 percent mortgage rate.
+
+Market dynamics reflect high momentum driven by scarce inventory and in-migration, offset by low vitality scores rooted in limited economic scale and minimal construction activity. Stability metrics are pressured by the rapid appreciation rate, which far exceeds income growth, while affordability remains the county’s strongest relative attribute. The supply-side bottleneck—virtually zero multi-family development and negligible single-family starts—ensures that existing stock dictates pricing, leaving little</p>
   <p class="notes-source">
     Compiled from U.S. Census ACS 2024 5-Year Estimates,
     FHFA House Price Index, BLS QCEW, and IRS migration data.
@@ -616,7 +620,7 @@
   
 </p>
 
-<!-- M2: Buyer's Read — market phase, FHFA momentum, economic indicators -->
+<!-- M2: Buyer's Read — Market phase · FHFA momentum · Economic indicator interpretation -->
 
 <div class="market-notes">
   <h2>🔎 What This Means for Jackson County Buyers</h2>
@@ -754,7 +758,7 @@
   </tbody>
 </table>
 
-<!-- M2: FAQ — 4 data-driven items + FAQPage JSON-LD -->
+<!-- M2: FAQ — 4 data-driven + FAQPage JSON-LD -->
 
 <h2>Frequently Asked Questions</h2>
 
@@ -791,7 +795,7 @@
   <strong>Data Source:</strong> U.S. Census Bureau, American Community Survey (ACS)
   2024 5-Year Estimates (2017–2024).
   Variables: B25077 (Median Home Value), B25064 (Median Gross Rent),
-  B25003 (Tenure). Data collected on 2026-12-23. The price-to-rent
+  B25003 (Tenure). Data collected on 2026-12-24. The price-to-rent
   ratio is calculated as Median Home Value ÷ (Median Monthly Rent × 12).
 </p>
 </article>

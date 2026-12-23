@@ -48,7 +48,7 @@
 <body>
 <header class="site-header">
   <div class="container">
-    <!-- 🆕 Wrapper area for logo and hub button -->
+    <!-- 🆕 Wrapper area added for logo and hub button -->
     <div class="header-top">
       <a href="/" class="logo">US Housing Data</a>
       <a href="https://dataindp.com" class="hub-btn">Go Data in DP ↗</a>
@@ -110,7 +110,7 @@
 <h1>Crawford County, Arkansas Housing Market</h1>
 <p class="notes-source">
   Data through 2024 (ACS 2017–2024) ·
-  Last updated 2026-12-23 ·
+  Last updated 2026-12-24 ·
   <a href="/methodology.html">Methodology &amp; sources →</a>
 </p>
 
@@ -280,14 +280,14 @@
 </div>
 <script>
 (function() {
-  // 🆕 apply user weights (localStorage) → scores match exactly across both pages
+  // 🆕 Apply user weights (localStorage) → scores match exactly across both pages
   try {
     const DEFAULT = {affordability:25, stability:15, momentum:15, safety:15, health:10, amenities:20};
     const saved = JSON.parse(localStorage.getItem('livability_weights_v2') || 'null');
-    if (!saved) return;  // no saved value → keep default
+    if (!saved) return;  // No saved value → keep defaults
     
     const isDefault = Object.keys(DEFAULT).every(k => saved[k] === DEFAULT[k]);
-    if (isDefault) return;  // same as default → no recalc needed
+    if (isDefault) return;  // Same as defaults → no recalc needed
     
     const axes = {"affordability": 58.2, "amenities": 64.0, "health": 31.0, "momentum": 76.1, "safety": 20.6, "stability": 38.4};
     let num = 0, den = 0;
@@ -320,7 +320,7 @@
 </div>
 
 
-<!-- 🆕 FHFA HTML section insertion point (1) -->
+<!-- 🆕 FHFA HTML section insertion point ① -->
 
 <div class="chart-container fhfa-section">
   <h2>📊 Recent Market Momentum (FHFA HPI)</h2>
@@ -489,7 +489,7 @@
 </div>
 
 
-<!-- M4: Newcomer Affordability Gap (network-exclusive metric) -->
+<!-- M4: Newcomer Affordability Gap (network unique metric) -->
 
 <div class="econ-snapshot">
   <h2>🚚 Newcomer Affordability Gap</h2>
@@ -624,11 +624,11 @@
 
 <div class="market-notes">
   <h2>📝 Local Market Analysis</h2>
-  <p>Crawford County presents a moderately competitive market tilted toward sellers, evidenced by a 75.5% owner-occupancy rate and a price-to-rent ratio of 17.9—below the 18.7 national average—indicating ownership remains financially favorable relative to renting despite mortgage rates at 7.18%. Multi-year trends reveal significant appreciation, with median values climbing 62.5% from $112,500 in 2017 to $182,800 in 2024, though annual growth has decelerated from a 17.7% peak in 2022 to 7.5% in 2024. Affordability metrics remain constructive: the price-to-income ratio of 2.85 sits well below the 3.20 national benchmark, and rent burden at 15.9% of income compares favorably against the 17.2% U.S. average, though the trend signal shows home values outpacing rent growth.
+  <p>Crawford County's housing market is fundamentally shaped by sustained in-migration, with IRS data recording a net inflow of 1,418 tax filers between 2021 and 2022, carrying an average income of $60,168 that closely matches the county's $64,132 median. This demographic pressure has propelled median home values from $112,500 in 2017 to $182,800 in 2024, a cumulative 62.5% increase punctuated by a 17.7% spike in 2022. Despite moderating to 7.5% year-over-year growth in 2024, the FHFA House Price Index shows the county still outperforming Arkansas by 2.84 percentage points with a 4.56% annual gain through 2025, signaling persistent demand exceeding the 46 new units authorized in 2025.
 
-Regionally, the county trades at a 19.7% discount to national home values yet commands a 29.2% premium over the Arkansas state average, while median household income trails the U.S. by 5.7%. A notable divergence appears in the FHFA HPI data, where the county’s 4.56% year-over-year appreciation through 2025 significantly outperforms the state’s 1.09% gain by 3.47 percentage points, suggesting localized demand pressures absent statewide. Migration data supports this, with net inflows of 1,418 tax filers in 2021–2022 carrying average incomes near the county median. However, housing supply remains constrained; only 46 new units were authorized in 2025 against a population of 61,139 and 15,537 local jobs averaging $974 weekly, limiting inventory expansion.
+Affordability remains a relative strength despite rapid appreciation. The price-to-income ratio sits at 2.85, well below the 3.20 national average, while rent burden consumes just 15.9% of household income compared to 17.2% nationally. However, the county's median value now exceeds the state average by 29.2%, creating a localized affordability ceiling. The price-to-rent ratio of 17.9, slightly under the 18.7 national benchmark, suggests ownership retains a marginal economic edge over renting, though the 7.15% mortgage rate significantly raises carrying costs. Owner occupancy holds at 75.5%, reflecting limited investor displacement.
 
-Current momentum drives the strongest component of the market assessment, while vitality lags due to modest employment density and limited construction activity. Stability metrics reflect moderating but persistent appreciation, and affordability, though above water nationally, faces headwinds from elevated financing costs. For participants, the data suggests a market where entry costs remain accessible relative to income, but competition for</p>
+Supply constraints amplify migration-driven demand. With only 30 single-family and 16 multi-family permits issued in 2025 against a population of 61,139, new construction replaces less than 0.1% of the housing stock annually. Employment growth—15,537 jobs at a $974 average weekly wage—provides income support but lacks the velocity to offset price momentum. The market exhibits strong momentum and affordability metrics relative to national benchmarks, yet stability signals soften given the divergence between home value appreciation (62.5% since 2017) and limited inventory expansion, while vitality lags due to modest job growth relative to population influx.</p>
   <p class="notes-source">
     Compiled from U.S. Census ACS 2024 5-Year Estimates,
     FHFA House Price Index, BLS QCEW, and IRS migration data.
@@ -721,7 +721,7 @@ Current momentum drives the strongest component of the market assessment, while 
   
 </p>
 
-<!-- M2: Buyer's Read — market phase, FHFA momentum, economic indicators -->
+<!-- M2: Buyer's Read — Market phase · FHFA momentum · Economic indicator interpretation -->
 
 <div class="market-notes">
   <h2>🔎 What This Means for Crawford County Buyers</h2>
@@ -859,7 +859,7 @@ Current momentum drives the strongest component of the market assessment, while 
   </tbody>
 </table>
 
-<!-- M2: FAQ — 4 data-driven items + FAQPage JSON-LD -->
+<!-- M2: FAQ — 4 data-driven + FAQPage JSON-LD -->
 
 <h2>Frequently Asked Questions</h2>
 
@@ -896,7 +896,7 @@ Current momentum drives the strongest component of the market assessment, while 
   <strong>Data Source:</strong> U.S. Census Bureau, American Community Survey (ACS)
   2024 5-Year Estimates (2017–2024).
   Variables: B25077 (Median Home Value), B25064 (Median Gross Rent),
-  B25003 (Tenure). Data collected on 2026-12-23. The price-to-rent
+  B25003 (Tenure). Data collected on 2026-12-24. The price-to-rent
   ratio is calculated as Median Home Value ÷ (Median Monthly Rent × 12).
 </p>
 </article>

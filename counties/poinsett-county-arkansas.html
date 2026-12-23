@@ -48,7 +48,7 @@
 <body>
 <header class="site-header">
   <div class="container">
-    <!-- 🆕 Wrapper area for logo and hub button -->
+    <!-- 🆕 Wrapper area added for logo and hub button -->
     <div class="header-top">
       <a href="/" class="logo">US Housing Data</a>
       <a href="https://dataindp.com" class="hub-btn">Go Data in DP ↗</a>
@@ -110,7 +110,7 @@
 <h1>Poinsett County, Arkansas Housing Market</h1>
 <p class="notes-source">
   Data through 2024 (ACS 2017–2024) ·
-  Last updated 2026-12-23 ·
+  Last updated 2026-12-24 ·
   <a href="/methodology.html">Methodology &amp; sources →</a>
 </p>
 
@@ -280,14 +280,14 @@
 </div>
 <script>
 (function() {
-  // 🆕 apply user weights (localStorage) → scores match exactly across both pages
+  // 🆕 Apply user weights (localStorage) → scores match exactly across both pages
   try {
     const DEFAULT = {affordability:25, stability:15, momentum:15, safety:15, health:10, amenities:20};
     const saved = JSON.parse(localStorage.getItem('livability_weights_v2') || 'null');
-    if (!saved) return;  // no saved value → keep default
+    if (!saved) return;  // No saved value → keep defaults
     
     const isDefault = Object.keys(DEFAULT).every(k => saved[k] === DEFAULT[k]);
-    if (isDefault) return;  // same as default → no recalc needed
+    if (isDefault) return;  // Same as defaults → no recalc needed
     
     const axes = {"affordability": 72.8, "amenities": 47.5, "health": 10.4, "momentum": 18.6, "safety": 6.2, "stability": 40.0};
     let num = 0, den = 0;
@@ -320,7 +320,7 @@
 </div>
 
 
-<!-- 🆕 FHFA HTML section insertion point (1) -->
+<!-- 🆕 FHFA HTML section insertion point ① -->
 
 <div class="chart-container fhfa-section">
   <h2>📊 Recent Market Momentum (FHFA HPI)</h2>
@@ -490,7 +490,7 @@
 </div>
 
 
-<!-- M4: Newcomer Affordability Gap (network-exclusive metric) -->
+<!-- M4: Newcomer Affordability Gap (network unique metric) -->
 
 <div class="econ-snapshot">
   <h2>🚚 Newcomer Affordability Gap</h2>
@@ -585,11 +585,11 @@
 
 <div class="market-notes">
   <h2>📝 Local Market Analysis</h2>
-  <p>Poinsett County’s housing market is classified as a buyer’s market, reflected by a price‑to‑income ratio of 2.21—well below the national average of 3.20—and a rent burden of 15.9%, slightly under the 17.2% benchmark. The owner‑occupancy rate of 64.4% and a median home value of $103,000 indicate that home prices remain affordable relative to local incomes, while median gross rent of $619/month is modest. Over the 2017‑2024 period, home values have risen from $78,200 to $103,000, with a sharp acceleration in 2022 (+14.5%) that has since moderated to +1.8% in 2024, suggesting a cooling after a period of rapid appreciation. Rents have not been provided, but the price‑to‑rent ratio of 13.9 (below the national 18.7) signals that home values are outpacing rental growth, a divergence that warrants attention.
+  <p>Poinsett County’s housing market is defined by a pronounced deceleration in price momentum, with annual appreciation collapsing from a peak of 14.5% in 2022 to just 1.8% in 2024, before turning negative in the most recent FHFA data. The county’s HPI declined 1.65% year-over-year in 2025, underperforming the Arkansas state average of +1.72% by 3.37 percentage points, signaling a distinct loss of traction relative to the broader region. This reversal follows a cumulative 31.7% rise in median values from $78,200 (2017) to $103,000 (2024), a trajectory that has now stalled amid 7.15% mortgage rates and limited transaction volume.
 
-Regionally, Poinsett County’s home values are 54.8% below the national average and 27.2% under the state mean, while median household income is 31.3% lower than the national figure. This positions the county as an affordable outlier, yet the trend signal—home values rising faster than rents—creates a potential imbalance. The FHFA HPI for 2025 shows a county‑wide YoY decline of 1.65%, underperforming the state (+1.09%) by 2.74 percentage points, indicating recent price weakness relative to broader trends.
+Affordability remains the market’s dominant structural feature, driven by a price-to-income ratio of 2.21—well below the 3.20 national benchmark—and a rent burden of only 15.9% of median household income ($46,707), compared to 17.2% nationally. Median home values sit 54.8% below the U.S. average and 27.2% below the state average, while the price-to-rent ratio of 13.9 favors ownership over renting relative to the 18.7 national norm. However, local purchasing power is constrained by incomes running 31.3% below the national median, and the trend signal indicates home values have been rising faster than rents, gradually compressing the rental advantage.
 
-Economically, total employment of 4,262 jobs and an average weekly wage of $1,011 support modest demand, while only 44 new units were authorized in 2025 (36 single‑family, 8 multi‑family), limiting supply growth. Net migration of +227 filers, with inflows averaging $54,375 income versus outflows at $54,971, suggests a slight population gain but little pressure on high‑end segments. With a 30‑year fixed mortgage rate at 7.18%, financing costs are elevated, tempering buyer enthusiasm. The composite rating’s drivers—affordability (73.7) and momentum (58.6) outweigh the low stability (22.7) and vitality (33.6) scores, explaining the overall stressed classification; the market remains accessible but faces constraints from limited new construction and recent price declines.</p>
+Suppside dynamics and economic fundamentals reinforce a low-vitality, high-stability profile. New construction remains minimal at 44 permitted units (36 single-family, 8 multi-family) against a housing stock serving 22,543 residents, while total employment stands at 4,262 jobs with an average weekly wage of $1,011. Net migration turned positive at +227 filers in 2021–2022, though inflows and</p>
   <p class="notes-source">
     Compiled from U.S. Census ACS 2024 5-Year Estimates,
     FHFA House Price Index, BLS QCEW, and IRS migration data.
@@ -682,7 +682,7 @@ Economically, total employment of 4,262 jobs and an average weekly wage of $1,01
   
 </p>
 
-<!-- M2: Buyer's Read — market phase, FHFA momentum, economic indicators -->
+<!-- M2: Buyer's Read — Market phase · FHFA momentum · Economic indicator interpretation -->
 
 <div class="market-notes">
   <h2>🔎 What This Means for Poinsett County Buyers</h2>
@@ -820,7 +820,7 @@ Economically, total employment of 4,262 jobs and an average weekly wage of $1,01
   </tbody>
 </table>
 
-<!-- M2: FAQ — 4 data-driven items + FAQPage JSON-LD -->
+<!-- M2: FAQ — 4 data-driven + FAQPage JSON-LD -->
 
 <h2>Frequently Asked Questions</h2>
 
@@ -857,7 +857,7 @@ Economically, total employment of 4,262 jobs and an average weekly wage of $1,01
   <strong>Data Source:</strong> U.S. Census Bureau, American Community Survey (ACS)
   2024 5-Year Estimates (2017–2024).
   Variables: B25077 (Median Home Value), B25064 (Median Gross Rent),
-  B25003 (Tenure). Data collected on 2026-12-23. The price-to-rent
+  B25003 (Tenure). Data collected on 2026-12-24. The price-to-rent
   ratio is calculated as Median Home Value ÷ (Median Monthly Rent × 12).
 </p>
 </article>

@@ -2,22 +2,22 @@
  * Newcomer Affordability Gap — calculation core (M5, JS port).
  *
  * Python original: scripts/newcomer_index.py (housing-automation).
- * Page numbers produced by the server (Python) and by the browser (JS) match bit-for-bit
- * therefore operation order and rounding rules are kept identical to the original.
- *   - Python round() is round-half-even → reproduced as pyRound()
+ * Server (Python) page numbers and browser (JS) numbers must match bit-for-bit,
+ * so operation order and rounding rules are kept identical to the original.
+ *   - Python round() is round-half-even → reproduced via pyRound()
  *   - fixed evaluation order: (rate/100.0)/12.0, (inc*dti)/12.0,
  *     budget * (pow(1+r,n) - 1) / (r * pow(1+r,n))
- *   - verdict applies to the rounded gap_pct (same as original)
+ *   - verdict applied to rounded gap_pct (same as original)
  *
- * Parity guard: scripts/test_gap_core.py → test_gap_core.js (Node).
- * Any change must pass the parity guard.
+ * parity guard: scripts/test_gap_core.py → test_gap_core.js (Node).
+ * must pass guard on any change.
  *
- * Environment: supports both CommonJS (require) and browser global (GapCore).
+ * environment: supports both CommonJS(require) and browser global (GapCore).
  */
 "use strict";
 
 const DEFAULT_RATE = 6.85;   // FRED fallback rate (same as newcomer_index.py)
-const DEFAULT_DTI = 0.30;    // housing-cost-to-income cap (30% rule)
+const DEFAULT_DTI = 0.30;    // housing cost-to-income threshold (30% rule)
 const DEFAULT_DOWN = 0.20;   // 20% down convention
 const TERM_MONTHS = 360;     // 30yr
 
@@ -29,10 +29,10 @@ const VERDICT_LABELS = {
 };
 
 /**
- * Reproduces Python round(x, digits) — round-half-even.
- * Floating-point error at large scales is a known limit, but within this domain's value range
- * (rate to 2 decimals, GAP to 1, dollars as integers) match the original;
- * Verified against real data by the parity guard.
+ * reproduces Python round(x, digits) — round-half-even.
+ * floating-point error limits at large scale, but within this domain's
+ * value ranges (rate 2 decimals, GAP 1 decimal, dollars integer) parity
+ * is verified by the guard with real data.
  */
 function pyRound(x, digits) {
   const d = digits === undefined ? 0 : digits;
@@ -42,7 +42,7 @@ function pyRound(x, digits) {
   const t = Math.trunc(y);
   let r;
   if (Math.abs(y - t) === 0.5) {
-    // tie: rounds to even (Python round-half-even)
+    // tie: round to even (Python round-half-even)
     r = t % 2 === 0 ? t : t + (t >= 0 ? 1 : -1);
   } else {
     r = Math.round(y);
@@ -51,7 +51,7 @@ function pyRound(x, digits) {
   return Object.is(z, -0) ? 0 : z;
 }
 
-/** Reproduces Python _num() — returns a number when parseable, else null. */
+/** reproduces Python _num() — returns number if convertible, else null. */
 function toNum(v) {
   if (v === null || v === undefined || typeof v === "boolean") return null;
   if (typeof v === "number") return Number.isNaN(v) ? null : v;
@@ -60,9 +60,9 @@ function toNum(v) {
 }
 
 /**
- * Max home price affordable at a 30% DTI (20% down, 30-year loan).
- * Missing income → null. Missing/non-positive rate → DEFAULT_RATE fallback.
- * Returns an integer (matches Python int(round(...))).
+ * max home price affordable on annual income at 30% DTI (20% down, 30yr).
+ * income missing → null. rate missing/zero/negative → DEFAULT_RATE fallback.
+ * returns integer (matches Python int(round(...))).
  */
 function buyingPower(income, annualRatePct, dti, downPct, termMonths) {
   const D = dti === undefined ? DEFAULT_DTI : dti;
@@ -83,7 +83,7 @@ function buyingPower(income, annualRatePct, dti, downPct, termMonths) {
   return pyRound(maxLoan / (1 - DOWN));
 }
 
-/** GAP% → grade key. null → null. (same thresholds as original verdict_for) */
+/** GAP% → verdict key. null → null. (same thresholds as original verdict_for) */
 function verdictFor(gapPct) {
   const g = toNum(gapPct);
   if (g === null) return null;
@@ -94,10 +94,10 @@ function verdictFor(gapPct) {
 }
 
 /**
- * Computes the newcomer inflow affordability gap metric.
- * Returns: {income, home_value, rate_pct, buying_power, gap_pct,
- *        verdict, verdict_label} — null if either income or home value is missing.
- * Key names match the original Python dict (JSON payload compatible).
+ * compute county newcomer affordability metric.
+ * returns: {income, home_value, rate_pct, buying_power, gap_pct,
+ *        verdict, verdict_label} — returns null if either income or home_value missing.
+ * key names match Python original dict (JSON payload compatible).
  */
 function computeNewcomerGap(income, medianHomeValue, annualRatePct, dti, downPct) {
   const inc = toNum(income);
@@ -120,9 +120,9 @@ function computeNewcomerGap(income, medianHomeValue, annualRatePct, dti, downPct
 }
 
 /**
- * County search (calculator autocomplete). Case-insensitive; matches name and slug.
- * Prefix matches take priority; ties keep input order (slug sort = stable).
- * Empty query → []. Returns an array of references to the original objects (no copy).
+ * county search (calculator autocomplete). case-insensitive, matches name & slug.
+ * prefix matches prioritized, ties keep input order (slug sort = stable).
+ * empty query → []. returns original object references (no copy).
  */
 function searchCounties(counties, query, limit) {
   const L = limit === undefined ? 8 : limit;
@@ -145,8 +145,8 @@ function searchCounties(counties, query, limit) {
 }
 
 /**
- * Dollar display — "$407,162". rounded to integer (pyRound), negatives as "-$5,000",
- * Missing values render as "—" (JS counterpart of Python _usd; display-only helper).
+ * format USD — "$407,162". integer rounding (pyRound), negative → "-$5,000",
+ * missing → "—" (JS display counterpart of Python _usd, display-only helper).
  */
 function formatUSD(v) {
   const n = toNum(v);
@@ -156,12 +156,12 @@ function formatUSD(v) {
   return i < 0 ? "-$" + s : "$" + s;
 }
 
-/* ── Derived helpers for widgets (JS display-only, unit-tested) ─────────────── */
+/* ── widget derived helpers (JS display only, unit tested) ─────────────── */
 
 const HOUSING_COUNTY_URL = "https://housing.dataindp.com/counties/";
 const MORTGAGE_COUNTY_URL = "https://mortgage.dataindp.com/counties/";
 
-/** County page crosslinks (network URL rules — slug-based). */
+/** county page crosslinks (network URL rules — slug-based). */
 function countyUrls(slug) {
   return {
     housing: HOUSING_COUNTY_URL + slug + ".html",
@@ -170,9 +170,9 @@ function countyUrls(slug) {
 }
 
 /**
- * Calculator result render model — user-income GAP + mover-household comparison raw values.
- * county: gap_counties.json row {s,n,v,i,g}. missing → null.
- * Numbers come straight from computeNewcomerGap (server-parity guaranteed).
+ * calculator result render model — user income based GAP + migrant household comparison original values.
+ * county: row from gap_counties.json {s,n,v,i,g}. missing → null.
+ * values come straight from computeNewcomerGap (server parity guaranteed).
  */
 function resultModel(income, county, ratePct) {
   if (!county || typeof county !== "object") return null;
@@ -211,7 +211,7 @@ const GapCore = {
   resultModel: resultModel,
 };
 
-/* UMD-lite: supports both Node (CommonJS) and browser globals */
+/* UMD-lite: supports both Node (CommonJS) and browser global */
 if (typeof module === "object" && module.exports) {
   module.exports = GapCore;
 } else {

@@ -48,7 +48,7 @@
 <body>
 <header class="site-header">
   <div class="container">
-    <!-- 🆕 Wrapper area for logo and hub button -->
+    <!-- 🆕 Wrapper area added for logo and hub button -->
     <div class="header-top">
       <a href="/" class="logo">US Housing Data</a>
       <a href="https://dataindp.com" class="hub-btn">Go Data in DP ↗</a>
@@ -110,7 +110,7 @@
 <h1>Yell County, Arkansas Housing Market</h1>
 <p class="notes-source">
   Data through 2024 (ACS 2017–2024) ·
-  Last updated 2026-12-23 ·
+  Last updated 2026-12-24 ·
   <a href="/methodology.html">Methodology &amp; sources →</a>
 </p>
 
@@ -280,14 +280,14 @@
 </div>
 <script>
 (function() {
-  // 🆕 apply user weights (localStorage) → scores match exactly across both pages
+  // 🆕 Apply user weights (localStorage) → scores match exactly across both pages
   try {
     const DEFAULT = {affordability:25, stability:15, momentum:15, safety:15, health:10, amenities:20};
     const saved = JSON.parse(localStorage.getItem('livability_weights_v2') || 'null');
-    if (!saved) return;  // no saved value → keep default
+    if (!saved) return;  // No saved value → keep defaults
     
     const isDefault = Object.keys(DEFAULT).every(k => saved[k] === DEFAULT[k]);
-    if (isDefault) return;  // same as default → no recalc needed
+    if (isDefault) return;  // Same as defaults → no recalc needed
     
     const axes = {"affordability": 65.8, "amenities": 34.8, "health": 15.8, "momentum": 19.8, "safety": 50.8, "stability": 37.1};
     let num = 0, den = 0;
@@ -320,7 +320,7 @@
 </div>
 
 
-<!-- 🆕 FHFA HTML section insertion point (1) -->
+<!-- 🆕 FHFA HTML section insertion point ① -->
 
 <div class="chart-container fhfa-section">
   <h2>📊 Recent Market Momentum (FHFA HPI)</h2>
@@ -478,7 +478,7 @@
 </div>
 
 
-<!-- M4: Newcomer Affordability Gap (network-exclusive metric) -->
+<!-- M4: Newcomer Affordability Gap (network unique metric) -->
 
 <div class="econ-snapshot">
   <h2>🚚 Newcomer Affordability Gap</h2>
@@ -523,7 +523,11 @@
 
 <div class="market-notes">
   <h2>📝 Local Market Analysis</h2>
-  <p>Yell County presents a buyer-favorable market characterized by strong affordability metrics relative to national benchmarks. The price-to-income ratio of 2.57 sits well below the 3.20 national average, while rent burden at 15.8% of income compares favorably to the 17.2% national figure. The price-to-rent ratio of 16.3</p>
+  <p>The most decisive indicator of Yell County’s housing stability is the 13‑year owner‑occupancy rate of 67.5%, which anchors demand and cushions price swings despite modest appreciation. Median home values have risen from $100,300 in 2017 to $143,600 in 2024, a cumulative gain of 43% and a 9.4% jump in the most recent year, while median gross rent increased only from $660 (estimated 2017) to $735 in 2024, a rise of roughly 11% over the same period. This divergence—price growth outpacing rent growth—produces a price‑to‑rent ratio of 16.3, well below the national average of 18.7, indicating that owners capture most of the value increase while renters face limited pressure. The price‑to‑income ratio of 2.57 is also lower than the national 3.20, and rent burden sits at 15.8% of household income versus the 17.2% benchmark, underscoring strong affordability for both buyers and renters.
+
+Relative to Arkansas, Yell County’s median home value is 1.5% higher than the state average but 36.9% below the national median, reflecting a locally competitive market that remains inexpensive on a broader scale. Income lags the national figure by 17.7%, yet the affordability metrics remain favorable because home prices have not kept pace with income growth. Migration data show a net inflow of 456 taxpayers (2021‑22), with inflows and outflows earning similar incomes (~$52,800), suggesting stable demographic composition rather than a talent drain. Employment is modest, with 5,185 jobs and an average weekly wage of $827, while only 15 new single‑family permits were authorized in 2025, indicating limited new supply that could tighten the market if demand rises. The FHFA HPI’s 0.43% YoY increase in 2025—well under the state’s 1.72%—signals continued underperformance, reinforcing the county’s lower volatility but also its slower momentum.
+
+The composite assessment reflects high affordability (65.8/100) and momentum (60.1/100) but low stability (26.7/100) and vitality (37.6/100). Stability is constrained by the modest, uneven appreciation and limited economic diversification, while affordability drives the overall resilience. Prospective buyers should view Yell County as a stable, affordable entry point with modest upside, whereas renters benefit from low cost‑of‑living pressures but face limited rental growth prospects.</p>
   <p class="notes-source">
     Compiled from U.S. Census ACS 2024 5-Year Estimates,
     FHFA House Price Index, BLS QCEW, and IRS migration data.
@@ -616,7 +620,7 @@
   
 </p>
 
-<!-- M2: Buyer's Read — market phase, FHFA momentum, economic indicators -->
+<!-- M2: Buyer's Read — Market phase · FHFA momentum · Economic indicator interpretation -->
 
 <div class="market-notes">
   <h2>🔎 What This Means for Yell County Buyers</h2>
@@ -754,7 +758,7 @@
   </tbody>
 </table>
 
-<!-- M2: FAQ — 4 data-driven items + FAQPage JSON-LD -->
+<!-- M2: FAQ — 4 data-driven + FAQPage JSON-LD -->
 
 <h2>Frequently Asked Questions</h2>
 
@@ -791,7 +795,7 @@
   <strong>Data Source:</strong> U.S. Census Bureau, American Community Survey (ACS)
   2024 5-Year Estimates (2017–2024).
   Variables: B25077 (Median Home Value), B25064 (Median Gross Rent),
-  B25003 (Tenure). Data collected on 2026-12-23. The price-to-rent
+  B25003 (Tenure). Data collected on 2026-12-24. The price-to-rent
   ratio is calculated as Median Home Value ÷ (Median Monthly Rent × 12).
 </p>
 </article>

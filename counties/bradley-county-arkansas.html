@@ -48,7 +48,7 @@
 <body>
 <header class="site-header">
   <div class="container">
-    <!-- 🆕 Wrapper area for logo and hub button -->
+    <!-- 🆕 Wrapper area added for logo and hub button -->
     <div class="header-top">
       <a href="/" class="logo">US Housing Data</a>
       <a href="https://dataindp.com" class="hub-btn">Go Data in DP ↗</a>
@@ -110,7 +110,7 @@
 <h1>Bradley County, Arkansas Housing Market</h1>
 <p class="notes-source">
   Data through 2024 (ACS 2017–2024) ·
-  Last updated 2026-12-23 ·
+  Last updated 2026-12-24 ·
   <a href="/methodology.html">Methodology &amp; sources →</a>
 </p>
 
@@ -280,14 +280,14 @@
 </div>
 <script>
 (function() {
-  // 🆕 apply user weights (localStorage) → scores match exactly across both pages
+  // 🆕 Apply user weights (localStorage) → scores match exactly across both pages
   try {
     const DEFAULT = {affordability:25, stability:15, momentum:15, safety:15, health:10, amenities:20};
     const saved = JSON.parse(localStorage.getItem('livability_weights_v2') || 'null');
-    if (!saved) return;  // no saved value → keep default
+    if (!saved) return;  // No saved value → keep defaults
     
     const isDefault = Object.keys(DEFAULT).every(k => saved[k] === DEFAULT[k]);
-    if (isDefault) return;  // same as default → no recalc needed
+    if (isDefault) return;  // Same as defaults → no recalc needed
     
     const axes = {"affordability": 49.6, "amenities": 21.3, "health": 3.5, "momentum": 1.3, "safety": 34.9, "stability": 10.6};
     let num = 0, den = 0;
@@ -320,7 +320,7 @@
 </div>
 
 
-<!-- 🆕 FHFA HTML section insertion point (1) -->
+<!-- 🆕 FHFA HTML section insertion point ① -->
 
 <div class="chart-container fhfa-section">
   <h2>📊 Recent Market Momentum (FHFA HPI)</h2>
@@ -463,7 +463,7 @@
 </div>
 
 
-<!-- M4: Newcomer Affordability Gap (network-exclusive metric) -->
+<!-- M4: Newcomer Affordability Gap (network unique metric) -->
 
 <div class="econ-snapshot">
   <h2>🚚 Newcomer Affordability Gap</h2>
@@ -508,9 +508,9 @@
 
 <div class="market-notes">
   <h2>📝 Local Market Analysis</h2>
-  <p>Bradley County’s housing market leans toward buyer‑favorability. Median home value of $94,800 is 58.4 % below the national average and yields a price‑to‑income ratio of 2.29, well under the 3.20 national benchmark, while owner occupancy sits at 66 %. Renters face a price‑to‑rent ratio of 11.5—significantly lower than the 18.7 national average—yet rent burden of 19.9 % exceeds the 17.2 % national norm, indicating modest strain on households. The combination of low home values, relatively affordable entry prices, and a slight excess of rental cost burden classifies the market as buyer‑oriented.
+  <p>Bradley County’s housing market is defined by a sharp contraction in recent momentum, with the FHFA House Price Index recording a -14.52% year-over-year decline in 2023, a severe underperformance against the state’s +1.72% gain and a 16.24-percentage-point negative spread. This recent collapse follows the ACS median value’s moderation to $94,800 in 2024, a -2.3% annual drop from the 2023 peak of $97,000, marking the second consecutive year of volatility after a -10.3% plunge in 2021 and a subsequent +11.8% rebound in 2022. The market leans toward a buyer’s advantage given the depressed transaction pricing, yet the extreme instability—evidenced by swings ranging from +15.4% (2019) to -14.5% (FHFA 2023)—undermines traditional classification.
 
-Multi‑year price trends reveal volatility. Home values climbed 15.4 % in 2019 before a sharp 10.3 % drop in 2021, followed by a rebound to $97,000 in 2023 and a modest 2.3 % decline in 2024. The FHFA HPI for 2023 shows a county‑wide YoY change of –14.52 %, far below the state’s +1.09 % increase, underscoring recent price weakness. Rent trends</p>
+Affordability metrics present a mixed picture relative to national benchmarks. The price-to-income ratio sits at 2.29, well below the 3.20 national average, suggesting nominal accessibility for local households earning a median $41,476. However, rent burden stands at 19.9% of income, exceeding the 17.2% national norm, while the price-to-rent ratio of 11.5 signals a heavy tilt toward ownership economics versus the 18.</p>
   <p class="notes-source">
     Compiled from U.S. Census ACS 2024 5-Year Estimates,
     FHFA House Price Index, BLS QCEW, and IRS migration data.
@@ -603,7 +603,7 @@ Multi‑year price trends reveal volatility. Home values climbed 15.4 % in 201
   
 </p>
 
-<!-- M2: Buyer's Read — market phase, FHFA momentum, economic indicators -->
+<!-- M2: Buyer's Read — Market phase · FHFA momentum · Economic indicator interpretation -->
 
 <div class="market-notes">
   <h2>🔎 What This Means for Bradley County Buyers</h2>
@@ -741,7 +741,7 @@ Multi‑year price trends reveal volatility. Home values climbed 15.4 % in 201
   </tbody>
 </table>
 
-<!-- M2: FAQ — 4 data-driven items + FAQPage JSON-LD -->
+<!-- M2: FAQ — 4 data-driven + FAQPage JSON-LD -->
 
 <h2>Frequently Asked Questions</h2>
 
@@ -778,7 +778,7 @@ Multi‑year price trends reveal volatility. Home values climbed 15.4 % in 201
   <strong>Data Source:</strong> U.S. Census Bureau, American Community Survey (ACS)
   2024 5-Year Estimates (2017–2024).
   Variables: B25077 (Median Home Value), B25064 (Median Gross Rent),
-  B25003 (Tenure). Data collected on 2026-12-23. The price-to-rent
+  B25003 (Tenure). Data collected on 2026-12-24. The price-to-rent
   ratio is calculated as Median Home Value ÷ (Median Monthly Rent × 12).
 </p>
 </article>

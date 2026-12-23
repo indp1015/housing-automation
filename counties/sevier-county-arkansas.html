@@ -48,7 +48,7 @@
 <body>
 <header class="site-header">
   <div class="container">
-    <!-- 🆕 Wrapper area for logo and hub button -->
+    <!-- 🆕 Wrapper area added for logo and hub button -->
     <div class="header-top">
       <a href="/" class="logo">US Housing Data</a>
       <a href="https://dataindp.com" class="hub-btn">Go Data in DP ↗</a>
@@ -110,7 +110,7 @@
 <h1>Sevier County, Arkansas Housing Market</h1>
 <p class="notes-source">
   Data through 2024 (ACS 2017–2024) ·
-  Last updated 2026-12-23 ·
+  Last updated 2026-12-24 ·
   <a href="/methodology.html">Methodology &amp; sources →</a>
 </p>
 
@@ -280,14 +280,14 @@
 </div>
 <script>
 (function() {
-  // 🆕 apply user weights (localStorage) → scores match exactly across both pages
+  // 🆕 Apply user weights (localStorage) → scores match exactly across both pages
   try {
     const DEFAULT = {affordability:25, stability:15, momentum:15, safety:15, health:10, amenities:20};
     const saved = JSON.parse(localStorage.getItem('livability_weights_v2') || 'null');
-    if (!saved) return;  // no saved value → keep default
+    if (!saved) return;  // No saved value → keep defaults
     
     const isDefault = Object.keys(DEFAULT).every(k => saved[k] === DEFAULT[k]);
-    if (isDefault) return;  // same as default → no recalc needed
+    if (isDefault) return;  // Same as defaults → no recalc needed
     
     const axes = {"affordability": 67.3, "amenities": 11.2, "health": 7.9, "momentum": 36.3, "safety": 47.9, "stability": 60.3};
     let num = 0, den = 0;
@@ -320,7 +320,7 @@
 </div>
 
 
-<!-- 🆕 FHFA HTML section insertion point (1) -->
+<!-- 🆕 FHFA HTML section insertion point ① -->
 
 <div class="chart-container fhfa-section">
   <h2>📊 Recent Market Momentum (FHFA HPI)</h2>
@@ -463,7 +463,7 @@
 </div>
 
 
-<!-- M4: Newcomer Affordability Gap (network-exclusive metric) -->
+<!-- M4: Newcomer Affordability Gap (network unique metric) -->
 
 <div class="econ-snapshot">
   <h2>🚚 Newcomer Affordability Gap</h2>
@@ -508,9 +508,11 @@
 
 <div class="market-notes">
   <h2>📝 Local Market Analysis</h2>
-  <p>Sevier County’s housing market is best classified as a buyer‑leaning environment. The median home value of $117,600 yields a price‑to‑income ratio of 2.20, well below the national benchmark of 3.20, while the owner‑occupancy rate of 67.6% indicates strong demand for ownership. Renters also benefit from a low rent burden of 16.8% of household income, slightly under the national average of 17.2%, and a price‑to‑rent ratio of 13.0, suggesting homes are comparatively more affordable than renting. The modest supply of new units—only six single‑family permits authorized in 2025—reinforces the advantage for purchasers who can secure financing.
+  <p>Net migration of +192 filers in 2021‑22, combined with an inflow of 5,413 households whose average income ($49,970) closely matches the outflow average ($49,830), signals a modest but stable population turnover that sustains demand while keeping income growth near the county’s median $53,527. The modest net gain, together with a price‑to‑income ratio of 2.20—well below the national 3.20—creates a buyer‑favored environment: homes cost roughly 2.2 times household income, and the rent‑burden sits at 16.8 % of income, slightly under the 17.2 % national level. These affordability metrics, coupled with a 67.6 % owner‑occupancy rate, classify Sevier County as a buyer’s market with ample capacity for new owners.
 
-The multi‑year price trajectory reveals accelerating appreciation. Median values rose from $75,400 in 2017 to $117,600 in 2024, with peak year‑over‑year gains of +12.7% in 2020 and +12.6% in 2023, moderating to +5.3% in 2024. Rent trends, while not quantified, appear to lag this price growth, as evidenced by the low price‑to‑rent ratio and the divergence noted in recent data. This pattern signals that home values are outpacing rental market expansion, a notable anomaly in a region where</p>
+Multi‑year home‑value data show a cumulative increase of 56 % from $75,400 in 2017 to $117,600 in 2024, with the strongest annual gains in 2020 (+12.7 %) and 2023 (+12.6 %). Rent growth, however, has lagged; median gross rent remains at $751, translating to a price‑to‑rent ratio of 13.0, far below the national 18.7 and indicating that property values are appreciating faster than rental income. The FHFA HPI’s 9.69 % YoY rise in 2025—seven points above the state’s 1.72 %—reinforces this divergence, suggesting that recent mortgage‑backed transactions are driving price momentum despite limited rental demand.
+
+Local economic fundamentals temper enthusiasm: total employment stands at 3,874 jobs with an average weekly wage of $886, and only six single‑family units were authorized in 2025, indicating constrained new supply. The 30‑year mortgage rate of 7.15 % raises financing costs, yet the county’s home values remain 48.4 % below the national average and 16.9 % below Arkansas’s average, preserving purchasing power. The composite assessment reflects high momentum (81 / 100) and affordability (69 / 100) but low stability (35 / 100) and vitality (18 / 100), driven by rapid price appreciation, limited supply, and modest economic diversification. Prospective buyers should weigh the attractive price‑to‑income ratio against higher borrowing costs, while renters benefit from comparatively low rent burdens but may face limited rental inventory as owners capitalize on strong price gains.</p>
   <p class="notes-source">
     Compiled from U.S. Census ACS 2024 5-Year Estimates,
     FHFA House Price Index, BLS QCEW, and IRS migration data.
@@ -603,7 +605,7 @@ The multi‑year price trajectory reveals accelerating appreciation. Median valu
   
 </p>
 
-<!-- M2: Buyer's Read — market phase, FHFA momentum, economic indicators -->
+<!-- M2: Buyer's Read — Market phase · FHFA momentum · Economic indicator interpretation -->
 
 <div class="market-notes">
   <h2>🔎 What This Means for Sevier County Buyers</h2>
@@ -741,7 +743,7 @@ The multi‑year price trajectory reveals accelerating appreciation. Median valu
   </tbody>
 </table>
 
-<!-- M2: FAQ — 4 data-driven items + FAQPage JSON-LD -->
+<!-- M2: FAQ — 4 data-driven + FAQPage JSON-LD -->
 
 <h2>Frequently Asked Questions</h2>
 
@@ -778,7 +780,7 @@ The multi‑year price trajectory reveals accelerating appreciation. Median valu
   <strong>Data Source:</strong> U.S. Census Bureau, American Community Survey (ACS)
   2024 5-Year Estimates (2017–2024).
   Variables: B25077 (Median Home Value), B25064 (Median Gross Rent),
-  B25003 (Tenure). Data collected on 2026-12-23. The price-to-rent
+  B25003 (Tenure). Data collected on 2026-12-24. The price-to-rent
   ratio is calculated as Median Home Value ÷ (Median Monthly Rent × 12).
 </p>
 </article>

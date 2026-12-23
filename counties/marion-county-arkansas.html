@@ -48,7 +48,7 @@
 <body>
 <header class="site-header">
   <div class="container">
-    <!-- 🆕 Wrapper area for logo and hub button -->
+    <!-- 🆕 Wrapper area added for logo and hub button -->
     <div class="header-top">
       <a href="/" class="logo">US Housing Data</a>
       <a href="https://dataindp.com" class="hub-btn">Go Data in DP ↗</a>
@@ -110,7 +110,7 @@
 <h1>Marion County, Arkansas Housing Market</h1>
 <p class="notes-source">
   Data through 2024 (ACS 2017–2024) ·
-  Last updated 2026-12-23 ·
+  Last updated 2026-12-24 ·
   <a href="/methodology.html">Methodology &amp; sources →</a>
 </p>
 
@@ -280,14 +280,14 @@
 </div>
 <script>
 (function() {
-  // 🆕 apply user weights (localStorage) → scores match exactly across both pages
+  // 🆕 Apply user weights (localStorage) → scores match exactly across both pages
   try {
     const DEFAULT = {affordability:25, stability:15, momentum:15, safety:15, health:10, amenities:20};
     const saved = JSON.parse(localStorage.getItem('livability_weights_v2') || 'null');
-    if (!saved) return;  // no saved value → keep default
+    if (!saved) return;  // No saved value → keep defaults
     
     const isDefault = Object.keys(DEFAULT).every(k => saved[k] === DEFAULT[k]);
-    if (isDefault) return;  // same as default → no recalc needed
+    if (isDefault) return;  // Same as defaults → no recalc needed
     
     const axes = {"affordability": 27.8, "amenities": 28.4, "health": 17.8, "momentum": 27.4, "safety": 42.2, "stability": 95.1};
     let num = 0, den = 0;
@@ -320,7 +320,7 @@
 </div>
 
 
-<!-- 🆕 FHFA HTML section insertion point (1) -->
+<!-- 🆕 FHFA HTML section insertion point ① -->
 
 <div class="chart-container fhfa-section">
   <h2>📊 Recent Market Momentum (FHFA HPI)</h2>
@@ -479,7 +479,7 @@
 </div>
 
 
-<!-- M4: Newcomer Affordability Gap (network-exclusive metric) -->
+<!-- M4: Newcomer Affordability Gap (network unique metric) -->
 
 <div class="econ-snapshot">
   <h2>🚚 Newcomer Affordability Gap</h2>
@@ -524,11 +524,9 @@
 
 <div class="market-notes">
   <h2>📝 Local Market Analysis</h2>
-  <p>Marion County presents a balanced market with a slight tilt toward sellers, evidenced by a price-to-income ratio of 3.36 exceeding the national 3.20 benchmark and a price-to-rent ratio of 17.1 below the 18.7 national average, indicating ownership remains relatively attractive despite affordability pressures. The eight-year price trajectory reveals accelerating appreciation through 2023—peaking at 9.5% year-over-year in 2020 before moderating to 3.1% in 2024—yielding a cumulative 39% increase from $117,300 to $163,300. Rent burden at 19.6% of income surpasses the 17.2% national rate, while median gross rent of $795 tracks income growth, suggesting parallel escalation in ownership and rental costs rather than divergence.
+  <p>Marion County’s housing market is defined by an 81.3% owner-occupancy rate that underpins a seven-year appreciation streak marked by remarkable consistency; median home values have risen every year since 2017, climbing from $117,300 to $163,300 without a single annual decline, while volatility has moderated from a peak 9.5% gain in 2020 to 3.1% in 2024. This stability axis is reinforced by a price-to-rent ratio of 17.1, below the 18.7 national average, indicating ownership remains relatively favored over renting despite a rent burden of 19.6% of income that exceeds the 17.2% national benchmark. The price-to-income ratio of 3.36 sits modestly above the 3.20 national level, reflecting a median household income of $48,619 that trails the U.S. average by 28.5%, even as home values sit 28.3% below the national median yet 15.4% above the state average.
 
-Regionally, home values sit 28.3% below the national median yet exceed the Arkansas average by 15.4%, while household income lags the nation by 28.5%, creating a localized affordability gap masked by nominally low prices. The FHFA House Price Index signals renewed momentum at 275.51 with a 5.84% year-over-year gain through 2025, outperforming the state’s 1.09% by 4.75 percentage points. Migration data reinforces demand: net inflow of 716 filers (2021–2022) brought households earning $53,965 on average, exceeding the $52,145 of those departing. Supply response remains modest—190 single-family permits authorized in 2025 with zero multi-family units—constraining inventory amid 81.3% owner occupancy.
-
-Economic fundamentals reflect a small, wage-constrained labor market: 2,534 jobs at an $841 average weekly wage against a 7.18% mortgage rate elevate financing costs for local buyers. The market’s composite profile is driven by exceptional stability (89.2) from high ownership and low volatility, strong momentum (83.3) from recent HPI outperformance and migration, and solid vitality (78.1) from employment consistency, while affordability</p>
+Recent momentum</p>
   <p class="notes-source">
     Compiled from U.S. Census ACS 2024 5-Year Estimates,
     FHFA House Price Index, BLS QCEW, and IRS migration data.
@@ -621,7 +619,7 @@ Economic fundamentals reflect a small, wage-constrained labor market: 2,534 jobs
   
 </p>
 
-<!-- M2: Buyer's Read — market phase, FHFA momentum, economic indicators -->
+<!-- M2: Buyer's Read — Market phase · FHFA momentum · Economic indicator interpretation -->
 
 <div class="market-notes">
   <h2>🔎 What This Means for Marion County Buyers</h2>
@@ -759,7 +757,7 @@ Economic fundamentals reflect a small, wage-constrained labor market: 2,534 jobs
   </tbody>
 </table>
 
-<!-- M2: FAQ — 4 data-driven items + FAQPage JSON-LD -->
+<!-- M2: FAQ — 4 data-driven + FAQPage JSON-LD -->
 
 <h2>Frequently Asked Questions</h2>
 
@@ -796,7 +794,7 @@ Economic fundamentals reflect a small, wage-constrained labor market: 2,534 jobs
   <strong>Data Source:</strong> U.S. Census Bureau, American Community Survey (ACS)
   2024 5-Year Estimates (2017–2024).
   Variables: B25077 (Median Home Value), B25064 (Median Gross Rent),
-  B25003 (Tenure). Data collected on 2026-12-23. The price-to-rent
+  B25003 (Tenure). Data collected on 2026-12-24. The price-to-rent
   ratio is calculated as Median Home Value ÷ (Median Monthly Rent × 12).
 </p>
 </article>

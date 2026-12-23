@@ -48,7 +48,7 @@
 <body>
 <header class="site-header">
   <div class="container">
-    <!-- 🆕 Wrapper area for logo and hub button -->
+    <!-- 🆕 Wrapper area added for logo and hub button -->
     <div class="header-top">
       <a href="/" class="logo">US Housing Data</a>
       <a href="https://dataindp.com" class="hub-btn">Go Data in DP ↗</a>
@@ -110,7 +110,7 @@
 <h1>Hempstead County, Arkansas Housing Market</h1>
 <p class="notes-source">
   Data through 2024 (ACS 2017–2024) ·
-  Last updated 2026-12-23 ·
+  Last updated 2026-12-24 ·
   <a href="/methodology.html">Methodology &amp; sources →</a>
 </p>
 
@@ -280,14 +280,14 @@
 </div>
 <script>
 (function() {
-  // 🆕 apply user weights (localStorage) → scores match exactly across both pages
+  // 🆕 Apply user weights (localStorage) → scores match exactly across both pages
   try {
     const DEFAULT = {affordability:25, stability:15, momentum:15, safety:15, health:10, amenities:20};
     const saved = JSON.parse(localStorage.getItem('livability_weights_v2') || 'null');
-    if (!saved) return;  // no saved value → keep default
+    if (!saved) return;  // No saved value → keep defaults
     
     const isDefault = Object.keys(DEFAULT).every(k => saved[k] === DEFAULT[k]);
-    if (isDefault) return;  // same as default → no recalc needed
+    if (isDefault) return;  // Same as defaults → no recalc needed
     
     const axes = {"affordability": 47.3, "amenities": 36.6, "health": 5.1, "momentum": 18.0, "safety": 6.4, "stability": 48.5};
     let num = 0, den = 0;
@@ -320,7 +320,7 @@
 </div>
 
 
-<!-- 🆕 FHFA HTML section insertion point (1) -->
+<!-- 🆕 FHFA HTML section insertion point ① -->
 
 <div class="chart-container fhfa-section">
   <h2>📊 Recent Market Momentum (FHFA HPI)</h2>
@@ -463,7 +463,7 @@
 </div>
 
 
-<!-- M4: Newcomer Affordability Gap (network-exclusive metric) -->
+<!-- M4: Newcomer Affordability Gap (network unique metric) -->
 
 <div class="econ-snapshot">
   <h2>🚚 Newcomer Affordability Gap</h2>
@@ -579,9 +579,11 @@
 
 <div class="market-notes">
   <h2>📝 Local Market Analysis</h2>
-  <p>Hempstead County’s housing market is classified as a buyer‑dominant environment, reflected by a price‑to‑income ratio of 2.26—well below the national average of 3.20—and an owner‑occupancy rate of 71.7 %, indicating ample supply relative to demand. The multi‑year price trajectory shows a sharp acceleration from 2020 to 2022, peaking at a 12.6 % year‑over‑year increase, before moderating to a 5.5 % rise in 2024, suggesting a cooling after a rapid appreciation cycle. Rent growth mirrors price movements, with median gross rent at $815 and a rent burden of 20.9 % of income, slightly higher than the national benchmark of 17.2 %. Regionally, home values sit 53.6 % below the national level and 25.3 % under the state average, while median household income is 31.2 % lower than the national figure, underscoring the county’s relative affordability. A notable pattern emerges in the price‑to‑rent ratio of 10.8, far below the national 18.7, indicating that home prices have risen faster than rents, a divergence that can signal speculative pressure rather than rental‑driven demand.
+  <p>Hempstead County’s housing market is defined by severely constrained supply dynamics, anchored by a 71.7% owner-occupancy rate that limits rental inventory and just two single-family building permits authorized in 2025, signaling negligible new stock entering the market. This scarcity creates a divergent classification: a buyer’s market by valuation metrics but a landlord’s market by availability. The price-to-rent ratio of 10.8—far below the 18.7 national average—strongly favors purchasing over leasing, yet the median home value of $105,700 sits 53.6% below the national level, reflecting limited demand depth rather than pure affordability.
 
-Potential buyers benefit from lower entry costs and a buyer’s market, but must consider the recent FHFA HPI decline of 4.58 % year‑over‑year, which signals weakening momentum relative to the state’s 1.09 % gain. The local economy supports this outlook with 6,175 jobs and an average weekly wage of $890, while new construction is minimal—only two single‑family permits authorized in 2025—limiting supply expansion. Net migration of +259 filers, with inflows averaging $49,030 and outflows $49,362, suggests modest population growth that may sustain demand. The composite rating’s affordability axis (50.6) drives the overall score, offset by lower vitality (17.2) due to scant new development and the FHFA HPI downturn, while stability (40.1) and momentum (52.5) reflect mixed signals of price moderation and recent decline.</p>
+Multi-year trends reveal a volatile appreciation cycle peaking at 12.6% year-over-year in 2022 before a 4.3% correction in 2023 and a 5.5% rebound to $105,700 in 2024. However, the FHFA House Price Index shows recent momentum deteriorating sharply at -4.58% year-over-year in 2025, underperforming the state’s +1.72% by 6.3 percentage points. Affordability remains the market’s strongest pillar: a price-to-income ratio of 2.26 sits well under the 3.20 national benchmark, though rent burden consumes 20.9% of the $46,787 median income, exceeding the 17.2% national rate. Regionally, values trail the state average by 25.3% while incomes lag the nation by 31.2%, compressing local purchasing power despite low absolute prices.
+
+Economic fundamentals underscore low vitality; total employment stands at 6,175 with an average weekly wage of $</p>
   <p class="notes-source">
     Compiled from U.S. Census ACS 2024 5-Year Estimates,
     FHFA House Price Index, BLS QCEW, and IRS migration data.
@@ -674,7 +676,7 @@ Potential buyers benefit from lower entry costs and a buyer’s market, but must
   
 </p>
 
-<!-- M2: Buyer's Read — market phase, FHFA momentum, economic indicators -->
+<!-- M2: Buyer's Read — Market phase · FHFA momentum · Economic indicator interpretation -->
 
 <div class="market-notes">
   <h2>🔎 What This Means for Hempstead County Buyers</h2>
@@ -812,7 +814,7 @@ Potential buyers benefit from lower entry costs and a buyer’s market, but must
   </tbody>
 </table>
 
-<!-- M2: FAQ — 4 data-driven items + FAQPage JSON-LD -->
+<!-- M2: FAQ — 4 data-driven + FAQPage JSON-LD -->
 
 <h2>Frequently Asked Questions</h2>
 
@@ -849,7 +851,7 @@ Potential buyers benefit from lower entry costs and a buyer’s market, but must
   <strong>Data Source:</strong> U.S. Census Bureau, American Community Survey (ACS)
   2024 5-Year Estimates (2017–2024).
   Variables: B25077 (Median Home Value), B25064 (Median Gross Rent),
-  B25003 (Tenure). Data collected on 2026-12-23. The price-to-rent
+  B25003 (Tenure). Data collected on 2026-12-24. The price-to-rent
   ratio is calculated as Median Home Value ÷ (Median Monthly Rent × 12).
 </p>
 </article>

@@ -48,7 +48,7 @@
 <body>
 <header class="site-header">
   <div class="container">
-    <!-- 🆕 Wrapper area for logo and hub button -->
+    <!-- 🆕 Wrapper area added for logo and hub button -->
     <div class="header-top">
       <a href="/" class="logo">US Housing Data</a>
       <a href="https://dataindp.com" class="hub-btn">Go Data in DP ↗</a>
@@ -110,7 +110,7 @@
 <h1>Phillips County, Arkansas Housing Market</h1>
 <p class="notes-source">
   Data through 2024 (ACS 2017–2024) ·
-  Last updated 2026-12-23 ·
+  Last updated 2026-12-24 ·
   <a href="/methodology.html">Methodology &amp; sources →</a>
 </p>
 
@@ -280,14 +280,14 @@
 </div>
 <script>
 (function() {
-  // 🆕 apply user weights (localStorage) → scores match exactly across both pages
+  // 🆕 Apply user weights (localStorage) → scores match exactly across both pages
   try {
     const DEFAULT = {affordability:25, stability:15, momentum:15, safety:15, health:10, amenities:20};
     const saved = JSON.parse(localStorage.getItem('livability_weights_v2') || 'null');
-    if (!saved) return;  // no saved value → keep default
+    if (!saved) return;  // No saved value → keep defaults
     
     const isDefault = Object.keys(DEFAULT).every(k => saved[k] === DEFAULT[k]);
-    if (isDefault) return;  // same as default → no recalc needed
+    if (isDefault) return;  // Same as defaults → no recalc needed
     
     const axes = {"affordability": 49.6, "amenities": 56.7, "health": 0.2, "momentum": 2.3, "safety": 2.4, "stability": 25.6};
     let num = 0, den = 0;
@@ -320,7 +320,7 @@
 </div>
 
 
-<!-- 🆕 FHFA HTML section insertion point (1) -->
+<!-- 🆕 FHFA HTML section insertion point ① -->
 
 <div class="chart-container fhfa-section">
   <h2>📊 Recent Market Momentum (FHFA HPI)</h2>
@@ -463,7 +463,7 @@
 </div>
 
 
-<!-- M4: Newcomer Affordability Gap (network-exclusive metric) -->
+<!-- M4: Newcomer Affordability Gap (network unique metric) -->
 
 <div class="econ-snapshot">
   <h2>🚚 Newcomer Affordability Gap</h2>
@@ -579,11 +579,13 @@
 
 <div class="market-notes">
   <h2>📝 Local Market Analysis</h2>
-  <p>Phillips County presents a buyer’s market characterized by exceptionally low valuation metrics and weak momentum. The median home value of $78,200 sits 65.7% below the national average and 44.7% below the state average, yielding a price-to-income ratio of 1.95—well under the 3.20 national benchmark. However, ownership affordability contrasts with rental pressure; the median gross rent of $737 consumes 22.0% of the $40,134 median household income, exceeding the 17.2% national rent burden. A price-to-rent ratio of 8.8, less than half the 18.7 national figure, mathematically favors buying over renting, yet the 51.2% owner-occupancy rate suggests barriers such as credit access or inventory quality suppress ownership conversion.
+  <p>The most decisive factor shaping Phillips County’s housing landscape is the extreme scarcity of new supply—only three multi‑family units were authorized in 2025, with zero single‑family permits, leaving a total stock of 3,485 jobs supporting just 521 establishments and an owner‑occupancy rate of 51.2%. With a median home value of $78,200 and a median household income of $40,134, the price‑to‑income ratio sits at 1.95, far below the national average of 3.20, indicating that existing homes are inexpensive relative to earnings, yet the limited construction pipeline constrains turnover and keeps owner‑occupied inventory tight.
 
-Multi-year trends reveal significant volatility. Values surged 14.3% in 2020 to $80,800 before correcting 9.2% in 2021, stabilizing near $78,200 with modest 2.6% annual growth in 2024. Notably, the FHFA House Price Index indicates recent deterioration, posting a -1.31% year-over-year change against a +1.09% state gain, marking a 2.40 percentage point underperformance. This divergence aligns with the derived signal that rents are rising faster than home values, pressuring yields. Supply-side dynamics offer little offset; only three multi-family units were authorized in 2025 with zero single-family permits, constraining modern inventory against a backdrop of 3,485 total jobs averaging $815 weekly wages.
+Multi‑year values show a volatile but upward trajectory: median home values rose from $67,100 in 2017 to $78,200 in 2024 (+2.6% YoY), after a 14.3% surge in 2020 and a 9.2% dip in 2021. Rent growth outpaces home‑price appreciation, with median gross rent at $737/month and a rent‑burden of 22.0% of income—higher than the national 17.2%—while the price‑to‑rent ratio of 8.8 is well below the national 18.7, signaling that renting is comparatively costlier than buying. The FHFA HPI shows a -1.31% county‑level change in 2024 versus a +1.72% state increase, underscoring Phillips County’s underperformance and suggesting recent transaction pressure rather than price appreciation.
 
-Migration data shows a net inflow of 248 filers (2021-2022), though incoming households earn slightly less ($42,054) than those departing ($42,767), suggesting limited economic upgrading. The composite assessment reflects stressed vitality (20.8) and stability (10.0) driven by low income levels, declining transaction-based price indices, and minimal construction activity, partially offset by moderate affordability (53.8) and momentum (49.2) scores. With mortgage rates at 7.18%, financing costs remain elevated relative to local wage growth, reinforcing the market’s classification as a low-velocity, high-affordability environment where price depreciation risk currently outweighs appreciation potential.</p>
+Compared with Arkansas, the county’s home values are 44.7% lower and incomes 41.0% lower than national averages, producing a modest affordability score (53.8/100) but a very low stability score (10.0/100) driven by the thin supply and modest owner‑occupancy. Migration data reveal a near‑balanced net inflow (+248 filers) with incoming and outgoing earners averaging $42k, indicating limited demographic shift. The 7.15% 30‑year mortgage rate further dampens buyer enthusiasm, reinforcing a renter‑leaning environment despite the low price‑to‑income metric.
+
+For prospective buyers, the low price‑to‑income ratio and favorable price‑to‑rent ratio suggest purchasing is financially advantageous, but the paucity of new listings and modest owner‑occupancy imply competition for existing homes. Renters face a higher burden and should anticipate limited new rental units. Overall, affordability and momentum drive the county’s modest composite rating, while weak stability and vitality reflect constrained supply, modest employment base, and lagging price growth relative to the state.</p>
   <p class="notes-source">
     Compiled from U.S. Census ACS 2024 5-Year Estimates,
     FHFA House Price Index, BLS QCEW, and IRS migration data.
@@ -676,7 +678,7 @@ Migration data shows a net inflow of 248 filers (2021-2022), though incoming hou
   
 </p>
 
-<!-- M2: Buyer's Read — market phase, FHFA momentum, economic indicators -->
+<!-- M2: Buyer's Read — Market phase · FHFA momentum · Economic indicator interpretation -->
 
 <div class="market-notes">
   <h2>🔎 What This Means for Phillips County Buyers</h2>
@@ -814,7 +816,7 @@ Migration data shows a net inflow of 248 filers (2021-2022), though incoming hou
   </tbody>
 </table>
 
-<!-- M2: FAQ — 4 data-driven items + FAQPage JSON-LD -->
+<!-- M2: FAQ — 4 data-driven + FAQPage JSON-LD -->
 
 <h2>Frequently Asked Questions</h2>
 
@@ -851,7 +853,7 @@ Migration data shows a net inflow of 248 filers (2021-2022), though incoming hou
   <strong>Data Source:</strong> U.S. Census Bureau, American Community Survey (ACS)
   2024 5-Year Estimates (2017–2024).
   Variables: B25077 (Median Home Value), B25064 (Median Gross Rent),
-  B25003 (Tenure). Data collected on 2026-12-23. The price-to-rent
+  B25003 (Tenure). Data collected on 2026-12-24. The price-to-rent
   ratio is calculated as Median Home Value ÷ (Median Monthly Rent × 12).
 </p>
 </article>

@@ -48,7 +48,7 @@
 <body>
 <header class="site-header">
   <div class="container">
-    <!-- 🆕 Wrapper area for logo and hub button -->
+    <!-- 🆕 Wrapper area added for logo and hub button -->
     <div class="header-top">
       <a href="/" class="logo">US Housing Data</a>
       <a href="https://dataindp.com" class="hub-btn">Go Data in DP ↗</a>
@@ -110,7 +110,7 @@
 <h1>Hot Spring County, Arkansas Housing Market</h1>
 <p class="notes-source">
   Data through 2024 (ACS 2017–2024) ·
-  Last updated 2026-12-23 ·
+  Last updated 2026-12-24 ·
   <a href="/methodology.html">Methodology &amp; sources →</a>
 </p>
 
@@ -280,14 +280,14 @@
 </div>
 <script>
 (function() {
-  // 🆕 apply user weights (localStorage) → scores match exactly across both pages
+  // 🆕 Apply user weights (localStorage) → scores match exactly across both pages
   try {
     const DEFAULT = {affordability:25, stability:15, momentum:15, safety:15, health:10, amenities:20};
     const saved = JSON.parse(localStorage.getItem('livability_weights_v2') || 'null');
-    if (!saved) return;  // no saved value → keep default
+    if (!saved) return;  // No saved value → keep defaults
     
     const isDefault = Object.keys(DEFAULT).every(k => saved[k] === DEFAULT[k]);
-    if (isDefault) return;  // same as default → no recalc needed
+    if (isDefault) return;  // Same as defaults → no recalc needed
     
     const axes = {"affordability": 57.1, "amenities": 39.6, "health": 28.7, "momentum": 72.6, "safety": 42.0, "stability": 25.4};
     let num = 0, den = 0;
@@ -320,7 +320,7 @@
 </div>
 
 
-<!-- 🆕 FHFA HTML section insertion point (1) -->
+<!-- 🆕 FHFA HTML section insertion point ① -->
 
 <div class="chart-container fhfa-section">
   <h2>📊 Recent Market Momentum (FHFA HPI)</h2>
@@ -463,7 +463,7 @@
 </div>
 
 
-<!-- M4: Newcomer Affordability Gap (network-exclusive metric) -->
+<!-- M4: Newcomer Affordability Gap (network unique metric) -->
 
 <div class="econ-snapshot">
   <h2>🚚 Newcomer Affordability Gap</h2>
@@ -508,11 +508,7 @@
 
 <div class="market-notes">
   <h2>📝 Local Market Analysis</h2>
-  <p>Hot Spring County presents a buyer-favorable market characterized by moderate affordability metrics and accelerating price momentum. The price-to-income ratio of 2.73 sits well below the national 3.20 average, while rent burden at 16.6% of income compares favorably to the 17.2% national benchmark, indicating ownership remains accessible relative to local earnings. However, the price-to-rent ratio of 16.4—below the 18.7 national average—suggests rental economics are relatively attractive, creating a balanced dynamic where neither tenure dominates decisively. Regionally, median home values at $151,100 run 33.6% below the national average but exceed the Arkansas state average by 6.8%, while household income of $55,405 lags the national figure by 18.5%, underscoring a localized affordability advantage that partially offsets lower wage levels.
-
-Multi-year trends reveal a pronounced acceleration phase: after modest 3-6% annual gains from 2017-2020, values surged 16.9% in 2022 and 18.1% in 2024, pushing the seven-year cumulative increase to 70%. This trajectory diverges sharply from rent growth, as the widening price-to-rent gap signals owner-occupant and investor demand outpacing rental market fundamentals. The FHFA HPI confirms residual momentum at +1.17% year-over-year through 2025, marginally exceeding the state's +1.09% pace. Yet supply constraints are extreme—only seven single-family permits issued in 2025 against 5,746 total jobs and an average weekly wage of $992—while net migration of +628 filers (2021-2022) with near-identical inflow/outflow incomes ($57,742 vs $57,817) suggests population churn rather than strong economic in-migration. At a 7.18% mortgage rate, financing costs pressure marginal buyers despite the low absolute price level.
-
-The market's stressed overall assessment derives primarily from weak vitality—reflected in minimal construction activity, modest employment base, and income lagging national norms</p>
+  <p>Hot Spring County’s defining characteristic is a tension between a deeply entrenched owner-occupied base and volatile price appreciation; median home values surged 70% from $88,900 in 2017 to $151,100 in 2024, yet the trajectory swung violently from a 0.1% decline in 2021 to successive double-digit spikes of 16.9% and 18.1% in 2022 and 2024. This inconsistency undermines long-run stability despite a 76.5% owner-occupancy rate that typically anchors markets. Affordability remains the county’s strongest structural attribute: a price-to-income ratio of 2.73 sits well below the 3.20 national average, and rent burden at 16.6% of income compares favorably to the 17.2% benchmark, supporting a classification as a buyer’s market relative to national norms. Values sit 33.6% below the U.S. median but exceed the Arkansas average by 6.8%, while a price-to-rent ratio of 16.4—versus 1</p>
   <p class="notes-source">
     Compiled from U.S. Census ACS 2024 5-Year Estimates,
     FHFA House Price Index, BLS QCEW, and IRS migration data.
@@ -605,7 +601,7 @@ The market's stressed overall assessment derives primarily from weak vitality—
   
 </p>
 
-<!-- M2: Buyer's Read — market phase, FHFA momentum, economic indicators -->
+<!-- M2: Buyer's Read — Market phase · FHFA momentum · Economic indicator interpretation -->
 
 <div class="market-notes">
   <h2>🔎 What This Means for Hot Spring County Buyers</h2>
@@ -743,7 +739,7 @@ The market's stressed overall assessment derives primarily from weak vitality—
   </tbody>
 </table>
 
-<!-- M2: FAQ — 4 data-driven items + FAQPage JSON-LD -->
+<!-- M2: FAQ — 4 data-driven + FAQPage JSON-LD -->
 
 <h2>Frequently Asked Questions</h2>
 
@@ -780,7 +776,7 @@ The market's stressed overall assessment derives primarily from weak vitality—
   <strong>Data Source:</strong> U.S. Census Bureau, American Community Survey (ACS)
   2024 5-Year Estimates (2017–2024).
   Variables: B25077 (Median Home Value), B25064 (Median Gross Rent),
-  B25003 (Tenure). Data collected on 2026-12-23. The price-to-rent
+  B25003 (Tenure). Data collected on 2026-12-24. The price-to-rent
   ratio is calculated as Median Home Value ÷ (Median Monthly Rent × 12).
 </p>
 </article>

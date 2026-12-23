@@ -48,7 +48,7 @@
 <body>
 <header class="site-header">
   <div class="container">
-    <!-- 🆕 Wrapper area for logo and hub button -->
+    <!-- 🆕 Wrapper area added for logo and hub button -->
     <div class="header-top">
       <a href="/" class="logo">US Housing Data</a>
       <a href="https://dataindp.com" class="hub-btn">Go Data in DP ↗</a>
@@ -110,7 +110,7 @@
 <h1>Montgomery County, Arkansas Housing Market</h1>
 <p class="notes-source">
   Data through 2024 (ACS 2017–2024) ·
-  Last updated 2026-12-23 ·
+  Last updated 2026-12-24 ·
   <a href="/methodology.html">Methodology &amp; sources →</a>
 </p>
 
@@ -280,14 +280,14 @@
 </div>
 <script>
 (function() {
-  // 🆕 apply user weights (localStorage) → scores match exactly across both pages
+  // 🆕 Apply user weights (localStorage) → scores match exactly across both pages
   try {
     const DEFAULT = {affordability:25, stability:15, momentum:15, safety:15, health:10, amenities:20};
     const saved = JSON.parse(localStorage.getItem('livability_weights_v2') || 'null');
-    if (!saved) return;  // no saved value → keep default
+    if (!saved) return;  // No saved value → keep defaults
     
     const isDefault = Object.keys(DEFAULT).every(k => saved[k] === DEFAULT[k]);
-    if (isDefault) return;  // same as default → no recalc needed
+    if (isDefault) return;  // Same as defaults → no recalc needed
     
     const axes = {"affordability": 54.3, "amenities": 23.7, "health": 18.6, "momentum": 56.5, "safety": 70.6, "stability": 52.0};
     let num = 0, den = 0;
@@ -320,7 +320,7 @@
 </div>
 
 
-<!-- 🆕 FHFA HTML section insertion point (1) -->
+<!-- 🆕 FHFA HTML section insertion point ① -->
 
 <div class="chart-container fhfa-section">
   <h2>📊 Recent Market Momentum (FHFA HPI)</h2>
@@ -451,7 +451,7 @@
 </div>
 
 
-<!-- M4: Newcomer Affordability Gap (network-exclusive metric) -->
+<!-- M4: Newcomer Affordability Gap (network unique metric) -->
 
 <div class="econ-snapshot">
   <h2>🚚 Newcomer Affordability Gap</h2>
@@ -496,15 +496,9 @@
 
 <div class="market-notes">
   <h2>📝 Local Market Analysis</h2>
-  <p>Montgomery County’s housing environment in 2024 aligns most closely with a buyer’s market, as indicated by a price‑to‑income ratio of 3.11—slightly below the national average of 3.20—combined with a rent‑burden figure of 15.6 % of household income, also under the national 17.2 % benchmark. The median home value of $151,900 represents a 33.3 % discount to the national median, while the median gross rent of $636 is roughly 10 % lower than the national median, reinforcing purchasing power for prospective owners.  
+  <p>An 80.6% owner-occupancy rate is the defining structural feature of this market: with only about one-fifth of occupied units available to rent across a population of 8,553, the rental stock is thin and the for-sale inventory equally constrained. That scarcity is compounded by an employment base of just 809 jobs across 153 establishments — an average of roughly five employees per establishment — which limits the commercial capacity to generate new housing demand or support multifamily development. Net migration of +348 filers, with 3,089 inflows averaging $51,185 against 2,741 outflows at $49,796, adds modest but income-superior demand to a fixed stock.
 
-From 2017 to 2024, median home values rose from $96,900 to $151,900, a cumulative increase of 56.7 % and an 11.7 % jump in the most recent year. Rent growth, however, has been modest; the median rent of $636 translates to an implied annual increase of about 3 % when adjusted for the 2024 median home value, yielding a price‑to‑rent ratio of 19.9 versus the national 18.7. This divergence—rapid home‑price appreciation outpacing rent growth—signals that investors may be prioritizing equity gains over cash‑flow yields, and that renters face comparatively gentle cost pressure.  
-
-Affordability remains a relative strength: the county’s price‑to‑income ratio is 0.09 points below the national norm, and rent‑burden is 1.6 percentage points lower, indicating that households can comfortably meet housing costs despite median incomes that are 28.1 % below the national average. Compared with Arkansas, the county’s home values exceed the state median by 7.4 % while income lags, creating a modest upside for buyers who can secure financing.  
-
-The FHFA HPI shows a 5.87 % year‑over‑year increase, outpacing the state’s 1.09 % gain by 4.78 percentage points, confirming strong price momentum driven by limited supply—evidenced by an 80.6 % owner‑occupancy rate and only 153 establishments supporting 809 jobs. Net migration of +348 filers, with inflows earning slightly more than outflows, adds modest demand, while the 30‑year mortgage rate of 7.18 % tempers purchasing power but does not offset the affordability advantage.  
-
-Overall market quality is buoyed by stability (high owner occupancy and low rent burden) and momentum (robust HPI growth), while vitality scores lower due to limited employment diversity and modest income growth. Consequently, buyers benefit from favorable price fundamentals and strong price appreciation, whereas renters enjoy low cost‑of‑living pressure but limited upside in rental income potential.</p>
+The price trajectory reflects that constraint. Median value rose from $96,900 in 2017 to $151,900 in 2024, a 56.8% gain equal to roughly 6.6% annualized, including an 11.7% jump in 2024 alone. FHFA data confirms continued outperformance: +5.87% county year-over-year against +1.72% for Arkansas, a 4.15-percentage-point spread. The most notable pattern is the divergence between asset classes — values appreciating far faster than the $6</p>
   <p class="notes-source">
     Compiled from U.S. Census ACS 2024 5-Year Estimates,
     FHFA House Price Index, BLS QCEW, and IRS migration data.
@@ -597,7 +591,7 @@ Overall market quality is buoyed by stability (high owner occupancy and low rent
   
 </p>
 
-<!-- M2: Buyer's Read — market phase, FHFA momentum, economic indicators -->
+<!-- M2: Buyer's Read — Market phase · FHFA momentum · Economic indicator interpretation -->
 
 <div class="market-notes">
   <h2>🔎 What This Means for Montgomery County Buyers</h2>
@@ -735,7 +729,7 @@ Overall market quality is buoyed by stability (high owner occupancy and low rent
   </tbody>
 </table>
 
-<!-- M2: FAQ — 4 data-driven items + FAQPage JSON-LD -->
+<!-- M2: FAQ — 4 data-driven + FAQPage JSON-LD -->
 
 <h2>Frequently Asked Questions</h2>
 
@@ -772,7 +766,7 @@ Overall market quality is buoyed by stability (high owner occupancy and low rent
   <strong>Data Source:</strong> U.S. Census Bureau, American Community Survey (ACS)
   2024 5-Year Estimates (2017–2024).
   Variables: B25077 (Median Home Value), B25064 (Median Gross Rent),
-  B25003 (Tenure). Data collected on 2026-12-23. The price-to-rent
+  B25003 (Tenure). Data collected on 2026-12-24. The price-to-rent
   ratio is calculated as Median Home Value ÷ (Median Monthly Rent × 12).
 </p>
 </article>

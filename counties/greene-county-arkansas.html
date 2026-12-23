@@ -48,7 +48,7 @@
 <body>
 <header class="site-header">
   <div class="container">
-    <!-- 🆕 Wrapper area for logo and hub button -->
+    <!-- 🆕 Wrapper area added for logo and hub button -->
     <div class="header-top">
       <a href="/" class="logo">US Housing Data</a>
       <a href="https://dataindp.com" class="hub-btn">Go Data in DP ↗</a>
@@ -110,7 +110,7 @@
 <h1>Greene County, Arkansas Housing Market</h1>
 <p class="notes-source">
   Data through 2024 (ACS 2017–2024) ·
-  Last updated 2026-12-23 ·
+  Last updated 2026-12-24 ·
   <a href="/methodology.html">Methodology &amp; sources →</a>
 </p>
 
@@ -280,14 +280,14 @@
 </div>
 <script>
 (function() {
-  // 🆕 apply user weights (localStorage) → scores match exactly across both pages
+  // 🆕 Apply user weights (localStorage) → scores match exactly across both pages
   try {
     const DEFAULT = {affordability:25, stability:15, momentum:15, safety:15, health:10, amenities:20};
     const saved = JSON.parse(localStorage.getItem('livability_weights_v2') || 'null');
-    if (!saved) return;  // no saved value → keep default
+    if (!saved) return;  // No saved value → keep defaults
     
     const isDefault = Object.keys(DEFAULT).every(k => saved[k] === DEFAULT[k]);
-    if (isDefault) return;  // same as default → no recalc needed
+    if (isDefault) return;  // Same as defaults → no recalc needed
     
     const axes = {"affordability": 39.7, "amenities": 59.4, "health": 15.0, "momentum": 43.9, "safety": 3.2, "stability": 66.8};
     let num = 0, den = 0;
@@ -320,7 +320,7 @@
 </div>
 
 
-<!-- 🆕 FHFA HTML section insertion point (1) -->
+<!-- 🆕 FHFA HTML section insertion point ① -->
 
 <div class="chart-container fhfa-section">
   <h2>📊 Recent Market Momentum (FHFA HPI)</h2>
@@ -479,7 +479,7 @@
 </div>
 
 
-<!-- M4: Newcomer Affordability Gap (network-exclusive metric) -->
+<!-- M4: Newcomer Affordability Gap (network unique metric) -->
 
 <div class="econ-snapshot">
   <h2>🚚 Newcomer Affordability Gap</h2>
@@ -524,9 +524,11 @@
 
 <div class="market-notes">
   <h2>📝 Local Market Analysis</h2>
-  <p>Greene County’s housing market leans toward buyer‑friendly conditions, supported by a price‑to‑income ratio of 2.93—below the national benchmark of 3.20—and an owner‑occupancy rate of 66.2 %. However, renters encounter strain, with a rent burden of 18.8 % versus the 17.2 % national average, indicating a renter‑stress component. Median home values have risen steadily from $110,400 in 2017 to $169,300 in 2024, with the most aggressive year‑over‑year jump of +15.1 % in 2022 moderating to +4.4 % in 2024, while rent growth remains more modest. The county’s home values sit 19.7 % above the state median yet 25.6 % below the national level, and household income trails the national average by 14.9 %. Notably, the price‑to‑rent ratio of 15.6 is well under the 18.7 national figure, revealing that price appreciation outpaces rent increases—a divergence that underscores the buyer‑dominant dynamic.
+  <p>Greene County's most decisive metric is a rent burden of 18.8% of median household income ($57,839), exceeding the 17.2% national benchmark despite a price-to-income ratio of 2.93 that sits comfortably below the 3.20 national average. This divergence reveals a market where ownership remains relatively accessible—median home values of $169,300 run 25.6% below the national level—yet rental costs of $904 monthly consume a disproportionate share of local earnings. The price-to-rent ratio of 15.6, well under the 18.7 national norm, confirms buying is mathematically favorable over renting, though the 7.15% mortgage rate substantially raises the effective cost of financing.
 
-Potential entrants should recognize that financing costs are elevated, with a 30‑year fixed rate of 7.18 %, but the relative affordability of ownership remains strong compared with the broader market. The FHFA Home Price Index of 290.89 records a 1.25</p>
+Price appreciation has decelerated sharply from the 2022 peak of 15.1% year-over-year to 4.4% in 2024, with the FHFA HPI registering just 1.25% annual growth through 2025—trailing the state's 1.72% by 47 basis points. This moderation aligns with 156 new permitted units (122 single-family) adding incremental supply against a population of 46,432. Net migration of +826 filers (2021–2022) signals sustained demand, though incoming households earn slightly less ($61,413) than those departing ($62,541), a subtle pressure on local income trends. Employment stands at 13,253 jobs with a $944 average weekly wage, providing a stable but modest economic base.
+
+The market's stressed classification stems primarily from stability (34.9) and affordability (40.4) constraints: rental cost burdens outpace national norms, and the 66.2% owner-occupancy rate reflects limited turnover. Momentum (56.9) and vitality (49.7) are middling, supported by positive migration and permitting but tempered by decelerating appreciation. For buyers, the low price-to-income ratio offers entry opportunity if financing costs are manageable; for renters, the elevated burden ratio suggests limited relief absent new multi-family delivery.</p>
   <p class="notes-source">
     Compiled from U.S. Census ACS 2024 5-Year Estimates,
     FHFA House Price Index, BLS QCEW, and IRS migration data.
@@ -619,7 +621,7 @@ Potential entrants should recognize that financing costs are elevated, with a 30
   
 </p>
 
-<!-- M2: Buyer's Read — market phase, FHFA momentum, economic indicators -->
+<!-- M2: Buyer's Read — Market phase · FHFA momentum · Economic indicator interpretation -->
 
 <div class="market-notes">
   <h2>🔎 What This Means for Greene County Buyers</h2>
@@ -757,7 +759,7 @@ Potential entrants should recognize that financing costs are elevated, with a 30
   </tbody>
 </table>
 
-<!-- M2: FAQ — 4 data-driven items + FAQPage JSON-LD -->
+<!-- M2: FAQ — 4 data-driven + FAQPage JSON-LD -->
 
 <h2>Frequently Asked Questions</h2>
 
@@ -794,7 +796,7 @@ Potential entrants should recognize that financing costs are elevated, with a 30
   <strong>Data Source:</strong> U.S. Census Bureau, American Community Survey (ACS)
   2024 5-Year Estimates (2017–2024).
   Variables: B25077 (Median Home Value), B25064 (Median Gross Rent),
-  B25003 (Tenure). Data collected on 2026-12-23. The price-to-rent
+  B25003 (Tenure). Data collected on 2026-12-24. The price-to-rent
   ratio is calculated as Median Home Value ÷ (Median Monthly Rent × 12).
 </p>
 </article>

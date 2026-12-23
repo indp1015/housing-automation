@@ -48,7 +48,7 @@
 <body>
 <header class="site-header">
   <div class="container">
-    <!-- 🆕 Wrapper area for logo and hub button -->
+    <!-- 🆕 Wrapper area added for logo and hub button -->
     <div class="header-top">
       <a href="/" class="logo">US Housing Data</a>
       <a href="https://dataindp.com" class="hub-btn">Go Data in DP ↗</a>
@@ -110,7 +110,7 @@
 <h1>Mississippi County, Arkansas Housing Market</h1>
 <p class="notes-source">
   Data through 2024 (ACS 2017–2024) ·
-  Last updated 2026-12-23 ·
+  Last updated 2026-12-24 ·
   <a href="/methodology.html">Methodology &amp; sources →</a>
 </p>
 
@@ -280,14 +280,14 @@
 </div>
 <script>
 (function() {
-  // 🆕 apply user weights (localStorage) → scores match exactly across both pages
+  // 🆕 Apply user weights (localStorage) → scores match exactly across both pages
   try {
     const DEFAULT = {affordability:25, stability:15, momentum:15, safety:15, health:10, amenities:20};
     const saved = JSON.parse(localStorage.getItem('livability_weights_v2') || 'null');
-    if (!saved) return;  // no saved value → keep default
+    if (!saved) return;  // No saved value → keep defaults
     
     const isDefault = Object.keys(DEFAULT).every(k => saved[k] === DEFAULT[k]);
-    if (isDefault) return;  // same as default → no recalc needed
+    if (isDefault) return;  // Same as defaults → no recalc needed
     
     const axes = {"affordability": 52.3, "amenities": 69.6, "health": 5.3, "momentum": 49.8, "safety": 4.9, "stability": 63.7};
     let num = 0, den = 0;
@@ -320,7 +320,7 @@
 </div>
 
 
-<!-- 🆕 FHFA HTML section insertion point (1) -->
+<!-- 🆕 FHFA HTML section insertion point ① -->
 
 <div class="chart-container fhfa-section">
   <h2>📊 Recent Market Momentum (FHFA HPI)</h2>
@@ -479,7 +479,7 @@
 </div>
 
 
-<!-- M4: Newcomer Affordability Gap (network-exclusive metric) -->
+<!-- M4: Newcomer Affordability Gap (network unique metric) -->
 
 <div class="econ-snapshot">
   <h2>🚚 Newcomer Affordability Gap</h2>
@@ -616,9 +616,9 @@
 
 <div class="market-notes">
   <h2>📝 Local Market Analysis</h2>
-  <p>Mississippi County presents a buyer’s market characterized by significant undervaluation relative to national benchmarks. The median home value of $122,500 sits 46.2% below the national average and 13.4% below the state average, yielding a price-to-income ratio of 2.33—well under the 3.20 national norm—indicating strong purchase affordability despite a median household income of $52,548 that trails the U.S. by 22.7%. However, the rental market signals stress: a 19.0% rent burden exceeds the 17.2% national average, and the price-to-rent ratio of 12.3 (versus 18.7 nationally) confirms ownership is financially favorable over renting. The 60.0% owner-occupancy rate reflects this dynamic, though the county’s overall composite rating of 47.0 suggests underlying structural strain.
+  <p>Mississippi County's net in-migration of 377 tax filers during 2021–2022 underscores a demographic tailwind that has supported a 50.5 percent surge in median home values since 2017, lifting the benchmark from $81,400 to $122,500 despite a population of just 39,126. Inflow earners averaged $56,667, nearly matching the $57,165 of those departing, suggesting replacement rather than upgrading of the household base. The county's price-to-income ratio sits at 2.33, well below the 3.20 national average, while the price-to-rent ratio of 12.3 trails the 18.7 U.S. norm, signaling that ownership remains relatively accessible even as values climb. Owner occupancy holds at 60 percent, and rent burden registers at 19.0 percent of income, modestly above the 17.2 percent national figure.
 
-Price appreciation has been volatile but substantial, climbing 50.5% from $81,400 in 2017 to $122,500 in 2024. Growth peaked at 14.3% year-over-year in 2022 before moderating to 5.8% in 2024, a deceleration mirrored in the FHFA HPI’s 2.25% annual gain through 2025, which still outperforms the state’s 1.09% by 116 basis points. A notable divergence exists between home values and rents; values are rising faster than rents, compressing yields. Supply remains constrained with only 69 units permitted in 2025 (59 single-family), insufficient to absorb net in-migration of 377 filers (2021–20</p>
+Recent momentum confirms the trend: the FHFA House Price Index rose 2.25 percent year-over-year in 2025, outpacing Arkansas's 1.72 percent gain by 53 basis points and reaching an index level of 371.25 (2000 = 100). Annual appreciation has decelerated from the 14.3 percent peak recorded in 2022 to 5.8 percent in 2024, aligning with a moderating but persistent upward trajectory. Supply response remains muted; only 69 units were authorized in 2025, 59 of them single-family, against 17,364 local jobs paying an average weekly wage of $1,560. The limited pipeline constrains inventory in a market where values already sit 13.</p>
   <p class="notes-source">
     Compiled from U.S. Census ACS 2024 5-Year Estimates,
     FHFA House Price Index, BLS QCEW, and IRS migration data.
@@ -711,7 +711,7 @@ Price appreciation has been volatile but substantial, climbing 50.5% from $81,40
   
 </p>
 
-<!-- M2: Buyer's Read — market phase, FHFA momentum, economic indicators -->
+<!-- M2: Buyer's Read — Market phase · FHFA momentum · Economic indicator interpretation -->
 
 <div class="market-notes">
   <h2>🔎 What This Means for Mississippi County Buyers</h2>
@@ -849,7 +849,7 @@ Price appreciation has been volatile but substantial, climbing 50.5% from $81,40
   </tbody>
 </table>
 
-<!-- M2: FAQ — 4 data-driven items + FAQPage JSON-LD -->
+<!-- M2: FAQ — 4 data-driven + FAQPage JSON-LD -->
 
 <h2>Frequently Asked Questions</h2>
 
@@ -886,7 +886,7 @@ Price appreciation has been volatile but substantial, climbing 50.5% from $81,40
   <strong>Data Source:</strong> U.S. Census Bureau, American Community Survey (ACS)
   2024 5-Year Estimates (2017–2024).
   Variables: B25077 (Median Home Value), B25064 (Median Gross Rent),
-  B25003 (Tenure). Data collected on 2026-12-23. The price-to-rent
+  B25003 (Tenure). Data collected on 2026-12-24. The price-to-rent
   ratio is calculated as Median Home Value ÷ (Median Monthly Rent × 12).
 </p>
 </article>

@@ -48,7 +48,7 @@
 <body>
 <header class="site-header">
   <div class="container">
-    <!-- 🆕 Wrapper area for logo and hub button -->
+    <!-- 🆕 Wrapper area added for logo and hub button -->
     <div class="header-top">
       <a href="/" class="logo">US Housing Data</a>
       <a href="https://dataindp.com" class="hub-btn">Go Data in DP ↗</a>
@@ -110,7 +110,7 @@
 <h1>Pike County, Arkansas Housing Market</h1>
 <p class="notes-source">
   Data through 2024 (ACS 2017–2024) ·
-  Last updated 2026-12-23 ·
+  Last updated 2026-12-24 ·
   <a href="/methodology.html">Methodology &amp; sources →</a>
 </p>
 
@@ -280,14 +280,14 @@
 </div>
 <script>
 (function() {
-  // 🆕 apply user weights (localStorage) → scores match exactly across both pages
+  // 🆕 Apply user weights (localStorage) → scores match exactly across both pages
   try {
     const DEFAULT = {affordability:25, stability:15, momentum:15, safety:15, health:10, amenities:20};
     const saved = JSON.parse(localStorage.getItem('livability_weights_v2') || 'null');
-    if (!saved) return;  // no saved value → keep default
+    if (!saved) return;  // No saved value → keep defaults
     
     const isDefault = Object.keys(DEFAULT).every(k => saved[k] === DEFAULT[k]);
-    if (isDefault) return;  // same as default → no recalc needed
+    if (isDefault) return;  // Same as defaults → no recalc needed
     
     const axes = {"affordability": 62.5, "amenities": 30.0, "health": 15.1, "momentum": 46.0, "safety": 78.8, "stability": 32.8};
     let num = 0, den = 0;
@@ -320,7 +320,7 @@
 </div>
 
 
-<!-- 🆕 FHFA HTML section insertion point (1) -->
+<!-- 🆕 FHFA HTML section insertion point ① -->
 
 <div class="chart-container fhfa-section">
   <h2>📊 Recent Market Momentum (FHFA HPI)</h2>
@@ -451,7 +451,7 @@
 </div>
 
 
-<!-- M4: Newcomer Affordability Gap (network-exclusive metric) -->
+<!-- M4: Newcomer Affordability Gap (network unique metric) -->
 
 <div class="econ-snapshot">
   <h2>🚚 Newcomer Affordability Gap</h2>
@@ -496,13 +496,11 @@
 
 <div class="market-notes">
   <h2>📝 Local Market Analysis</h2>
-  <p>Pike County’s housing environment is best described as a buyer‑favored market. The price‑to‑income ratio of 2.47 sits well below the national average of 3.20, indicating that homes cost roughly 2½ years of median household earnings, while the rent‑burden metric of 16.7 % of income is slightly lower than the 17.2 % national benchmark. These affordability indicators, combined with a 75 % owner‑occupancy rate, suggest that purchase is financially more attainable than rental for most households.
+  <p>Pike County's most decisive metric is the structural break in appreciation velocity: after four years of sub-2% annual gains (2017–2021), median home values surged 14.2% in 2022 and 16.3% in 2023 before moderating to 5.4% in 2024, lifting the median from $78,600 to $121,600—a 54.7% cumulative increase. The FHFA purchase-only index confirms recent momentum at +16.71% year-over-year, outpacing Arkansas by 14.99 percentage points, yet the owner-occupancy rate of 75.0% anchors the market against investor-driven volatility seen in peer counties. This high owner-occupied base, combined with a price-to-income ratio of 2.47 (versus 3.20 nationally) and rent burden of 16.7% (versus 17.2%), signals that appreciation has not yet eroded fundamental affordability despite the sharp repricing.
 
-Multi‑year price data show a pronounced acceleration after 2021: values rose 14.2 % in 2022, 16.3 % in 2023, and continued with a 5.4 % gain in 2024, lifting the median home value from $78,600 in 2017 to $121,600. In contrast, median gross rent has increased only modestly, remaining near $686 per month, which translates to a price‑to‑rent ratio of 14.8 versus the national 18.7. The divergence signals that home‑price appreciation is outpacing rent growth, reinforcing the buyer‑oriented tilt.
+The divergence between price and rent trajectories underscores the anomaly: the price-to-rent ratio sits at 14.8, well below the 18.7 national average, indicating home values are rising faster than rental fundamentals justify. Net migration of +164 filers (2021–2022) with inbound incomes averaging $53,258—modestly above the local $49,269 median—suggests demand is migrating from higher-cost areas rather than organic wage growth, as local employment remains limited at 1,884 jobs with an $822 average weekly wage. At a 7.15% mortgage rate, the monthly carrying cost on a median-priced home consumes roughly 22% of median income, still manageable but rising.
 
-Relative to broader geographies, Pike County’s home values are 46.6 % below the national average and 14.0 % below the Arkansas average, while median income trails the nation by 27.5 %. Despite lower income levels, the county’s FHFA house‑price index of 200.22 (2020 = 100) posted a 16.71 % year‑over‑year increase, dwarfing the state’s 1.09 % rise and underscoring a localized surge in transaction prices. Employment remains modest, with 1,884 jobs and an average weekly wage of $822, and net migration is essentially flat (+164 filers), indicating limited labor‑market pressure on housing demand. The prevailing 30‑year mortgage rate of 7.18 % adds cost to financing but does not appear to have halted price momentum.
-
-The composite assessment reflects strong momentum (≈85 /100) driving the overall rating, while affordability contributes positively (≈63 /100). Stability scores are low (≈45 /100) because price volatility and limited economic diversification temper confidence, and vitality is minimal (≈18 /100) due to stagnant population and modest job growth. Prospective buyers should weigh the attractive price‑to‑income ratio against a high‑rate financing environment, whereas renters benefit from comparatively low rent burdens but face limited upside in rental cost growth.</p>
+Stability metrics reflect this tension: the long-run owner-occupied foundation and persistent affordability advantage relative to state (-14.0% value gap) and national (-46.6%) benchmarks provide a floor, while the recent acceleration and migration-dependent demand introduce fragility. The market's composite profile—strong affordability and momentum offset by low economic vitality and moderating stability—positions it as a buyer's market in structural terms but a momentum-driven one in near-term pricing, where the 75% ownership rate remains the primary buffer against correction.</p>
   <p class="notes-source">
     Compiled from U.S. Census ACS 2024 5-Year Estimates,
     FHFA House Price Index, BLS QCEW, and IRS migration data.
@@ -595,7 +593,7 @@ The composite assessment reflects strong momentum (≈85 /100) driving the ove
   
 </p>
 
-<!-- M2: Buyer's Read — market phase, FHFA momentum, economic indicators -->
+<!-- M2: Buyer's Read — Market phase · FHFA momentum · Economic indicator interpretation -->
 
 <div class="market-notes">
   <h2>🔎 What This Means for Pike County Buyers</h2>
@@ -733,7 +731,7 @@ The composite assessment reflects strong momentum (≈85 /100) driving the ove
   </tbody>
 </table>
 
-<!-- M2: FAQ — 4 data-driven items + FAQPage JSON-LD -->
+<!-- M2: FAQ — 4 data-driven + FAQPage JSON-LD -->
 
 <h2>Frequently Asked Questions</h2>
 
@@ -770,7 +768,7 @@ The composite assessment reflects strong momentum (≈85 /100) driving the ove
   <strong>Data Source:</strong> U.S. Census Bureau, American Community Survey (ACS)
   2024 5-Year Estimates (2017–2024).
   Variables: B25077 (Median Home Value), B25064 (Median Gross Rent),
-  B25003 (Tenure). Data collected on 2026-12-23. The price-to-rent
+  B25003 (Tenure). Data collected on 2026-12-24. The price-to-rent
   ratio is calculated as Median Home Value ÷ (Median Monthly Rent × 12).
 </p>
 </article>
