@@ -36,7 +36,7 @@
       loadFromUrl();
       bindEvents();
     })
-    .catch(err => console.error('Failed to load data:', err));
+    .catch(err => console.error('Data load failed:', err));
 
   function bindEvents() {
     const input = document.getElementById('countySearch');

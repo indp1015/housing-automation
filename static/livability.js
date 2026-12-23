@@ -31,7 +31,7 @@
     young:    { affordability: 25, stability: 5,  momentum: 15, safety: 15, health: 10, amenities: 30 },
   };
 
-  // 🆕 ensure-sum-100 utility
+  // 🆕 Sum-to-100 utility
   function totalWeights() {
     return AXES.reduce((s, k) => s + state.weights[k], 0);
   }
@@ -39,7 +39,7 @@
   function normalizeTo100() {
     const total = totalWeights();
     if (total === 0) {
-      // if all are 0, split evenly
+      // If all zero, distribute equally
       const each = Math.floor(100 / AXES.length);
       AXES.forEach((k, i) => {
         state.weights[k] = i === AXES.length - 1 ? 100 - each * (AXES.length - 1) : each;
@@ -48,7 +48,7 @@
     }
     if (total === 100) return;
 
-    // proportional adjustment
+    // Proportional adjustment
     let allocated = 0;
     AXES.forEach((k, i) => {
       if (i === AXES.length - 1) {
@@ -61,7 +61,7 @@
     });
   }
 
-  // 🆕 set one axis to newVal, redistribute the rest to keep the sum at 100
+  // 🆕 Change specific axis to newVal, redistribute rest proportionally to keep sum 100
   function setWeightAndRebalance(changedAxis, newVal) {
     newVal = Math.max(0, Math.min(100, parseInt(newVal, 10) || 0));
     const others = AXES.filter(a => a !== changedAxis);
@@ -73,7 +73,7 @@
     if (remaining === 0) {
       others.forEach(a => state.weights[a] = 0);
     } else if (otherTotal === 0) {
-      // if the rest are all 0, split evenly
+      // If rest all zero, distribute equally
       const each = Math.floor(remaining / others.length);
       others.forEach((a, i) => {
         state.weights[a] = i === others.length - 1
@@ -81,7 +81,7 @@
           : each;
       });
     } else {
-      // proportional redistribution
+      // Proportional redistribution
       let allocated = 0;
       others.forEach((a, i) => {
         if (i === others.length - 1) {
@@ -93,11 +93,11 @@
         }
       });
     }
-    normalizeTo100();  // correct rounding drift
+    normalizeTo100();  // Rounding error correction
   }
 
     function loadWeights() {
-    // 1st priority: URL parameter (?w=25,15,15,15,10,20)
+    // Priority 1: URL param (?w=25,15,15,15,10,20)
     try {
       const urlParams = new URLSearchParams(window.location.search);
       const wParam = urlParams.get('w');
@@ -111,7 +111,7 @@
       }
     } catch (e) { /* ignore */ }
 
-    // 2nd priority: localStorage
+    // Priority 2: localStorage
     try {
       const saved = JSON.parse(localStorage.getItem(STORAGE_KEY) || 'null');
       if (saved && typeof saved === 'object') {
@@ -131,7 +131,7 @@
     } catch (e) { /* ignore */ }
   }
 
-  // 🆕 auto-update URL (replaceState, no history pollution)
+  // 🆕 Auto-update URL (replaceState without history pollution)
   function updateURL() {
     try {
       const parts = AXES.map(k => state.weights[k]).join(',');
@@ -222,7 +222,7 @@
       const bars = AXES.map(function (k) {
       const v = c.axes[k];
       const w = v != null ? Math.max(0, Math.min(100, Math.round(v))) : 0;
-      const disp = v != null ? v.toFixed(1) : '–';   // 🆕 integer → 1 decimal
+      const disp = v != null ? v.toFixed(1) : '–';   // 🆕 Int → 1 decimal
         return ''
           + '<div class="liv-card-bar-row">'
           +   '<span class="lbl">' + LABELS[k] + '</span>'
@@ -246,7 +246,7 @@
         +   '<div class="liv-card-bars">' + bars + '</div>'
         + '</div>';
 
-      // 🆕 wrap in a clickable link when slug exists
+      // 🆕 If slug exists, wrap as clickable link
       if (url) {
         return '<a class="liv-card-link" href="' + url + '">' + cardHtml + '</a>';
       }
@@ -374,7 +374,7 @@
             setTimeout(() => { shareBtn.textContent = '🔗 Share'; }, 2000);
           }
         } catch (e) {
-          // fallback when clipboard is unavailable: show prompt
+          // Fallback when clipboard permission denied: show prompt
           window.prompt('Copy this link:', shareUrl);
         }
       });
@@ -400,11 +400,11 @@
     });
   }
 
-  // 🆕 CSV download (BOM included → Excel-safe Korean/special chars)
+  // 🆕 CSV download (with BOM → Excel Korean/special char support)
   function downloadCSV() {
     if (!state.counties) return;
 
-    // produce Top 100 sorted by current weights
+    // Produce Top 100 sorted by current weights
     const rows = [];
     Object.keys(state.counties).forEach(function (fips) {
       const c = state.counties[fips];
@@ -433,7 +433,7 @@
       lines.push(rowData.join(','));
     });
 
-    // meta info (see file-top comment)
+    // Meta info (file header comment)
     const meta = [
       '# U.S. County Livability Score — Top ' + TOP_N,
       '# Generated: ' + new Date().toISOString(),
@@ -453,7 +453,7 @@
     URL.revokeObjectURL(url);
   }
 
-  // 🆕 table row click delegation (uses data-href)
+  // 🆕 Table row click delegation (using data-href attribute)
   function bindTableRowClicks() {
     const wrap = document.getElementById('results-table-wrap');
     if (!wrap || wrap.dataset.bound === '1') return;
@@ -474,7 +474,7 @@
       const data = await resp.json();
       state.counties = data.counties || {};
       renderTable();
-      bindTableRowClicks();  // 🆕 table row click delegation
+      bindTableRowClicks();  // 🆕 Table row click delegation
     } catch (err) {
       console.error(err);
       wrap.innerHTML = '<p class="error">Failed to load county data. Please refresh.</p>';

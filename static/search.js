@@ -2,7 +2,7 @@
 (function () {
   'use strict';
 
-  // 🆕 state abbreviation -> full name mapping (auto-converted on search)
+  // 🆕 State abbrev -> full name mapping (auto-convert on search)
   const STATE_ABBR_TO_NAME = {
     "AL": "Alabama", "AK": "Alaska", "AZ": "Arizona", "AR": "Arkansas",
     "CA": "California", "CO": "Colorado", "CT": "Connecticut", "DE": "Delaware",
@@ -19,7 +19,7 @@
     "WI": "Wisconsin", "WY": "Wyoming", "DC": "District of Columbia"
   };
 
-  // 🆕 city-name aliases (searching a city jumps to its county)
+  // 🆕 City name aliases (search by city name navigates to county)
   const CITY_ALIASES = {
     "nyc": "new york",
     "new york city": "new york",
@@ -40,16 +40,16 @@
     "san diego": "san diego"
   };
 
-  // 🆕 query normalization (state abbreviations, city aliases)
+  // 🆕 Query normalization (state abbrev conversion, city alias conversion)
   function normalizeQuery(query) {
     let q = query.trim().toLowerCase();
     
-    // city-name alias conversion (exact matches only)
+    // City alias conversion (exact match only)
     if (CITY_ALIASES[q]) {
       return CITY_ALIASES[q];
     }
     
-    // convert "city, state-abbr" form (e.g. "new york, ny" -> "new york, new york")
+    // "City, StateAbbrev" conversion (e.g. "new york, ny" -> "new york, new york")
     const parts = q.split(',').map(s => s.trim());
     if (parts.length >= 2) {
       const lastPart = parts[parts.length - 1].toUpperCase();
@@ -60,15 +60,15 @@
     return parts.join(', ');
   }
 
-  // 🆕 fuzzy matching (word-based)
+  // 🆕 Fuzzy matching (word-based)
   function matchesQuery(itemName, query) {
     const normalizedName = itemName.toLowerCase();
     const normalizedQuery = normalizeQuery(query);
     
-    // 1. exact substring match
+    // 1. Exact substring match
     if (normalizedName.includes(normalizedQuery)) return true;
     
-    // 2. word-based matching (every query word must appear in the name)
+    // 2. Word-based matching (all query words must be in name)
     const queryWords = normalizedQuery.split(/[\s,]+/).filter(w => w.length > 0);
     const nameWords = normalizedName.split(/[\s,]+/).filter(w => w.length > 0);
     
@@ -114,7 +114,7 @@
       return dataPromise;
     }
 
-    // 🆕 use the improved matching function
+    // 🆕 Use improved matching function
     function findMatches(query) {
       return data.filter((item) => matchesQuery(item.name, query));
     }
@@ -198,7 +198,7 @@
       }
     });
 
-    // popular search click
+    // Popular search click
     popularLinks.forEach(link => {
       link.addEventListener('click', (e) => {
         e.preventDefault();
@@ -208,7 +208,7 @@
       });
     });
 
-    // use my location
+    // Use my location
     locationBtn.addEventListener('click', () => {
       if (!navigator.geolocation) {
         alert('Geolocation is not supported by your browser.');

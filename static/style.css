@@ -161,7 +161,7 @@ h2 { font-size: 1.4em; margin-top: 1.8em; color: #1a3d5c; border-bottom: 2px sol
   height: 380px;
   width: 100%;
 }
-/* ── M3: build-time SVG charts ── */
+/* ── M3: Build-time SVG charts ── */
 .bt-chart {
   display: block;
   width: 100%;
@@ -312,7 +312,7 @@ h2 { font-size: 1.4em; margin-top: 1.8em; color: #1a3d5c; border-bottom: 2px sol
 @media (min-width: 700px) {
   .post-grid { grid-template-columns: 1fr 1fr; }
 }
-/* ── About page only ── */
+/* ── About page dedicated ── */
 .static-page h3 {
   margin-top: 1.8rem;
   margin-bottom: 0.6rem;
@@ -469,7 +469,7 @@ h2 { font-size: 1.4em; margin-top: 1.8em; color: #1a3d5c; border-bottom: 2px sol
   border-bottom-color: #27ae60;
 }
 
-/* Up/down styles for ZIP pages */
+/* ZIP page up/down styles */
 .key-stats .stat-value.up   { color: #c0392b; }
 .key-stats .stat-value.down { color: #27ae60; }
 .up   { color: #c0392b; font-weight: 600; }
@@ -1186,7 +1186,7 @@ h2 { font-size: 1.4em; margin-top: 1.8em; color: #1a3d5c; border-bottom: 2px sol
   line-height: 1.5;
 }
 .bvr-detail p { margin: 0; }
-/* 📱 Top 10 Market Score cards: prevent overflow on mobile */
+/* 📱 Top 10 Market Score card: prevent overflow on mobile */
 @media (max-width: 550px) {
   .top-scores-grid {
     grid-template-columns: 1fr;
@@ -1210,7 +1210,7 @@ h2 { font-size: 1.4em; margin-top: 1.8em; color: #1a3d5c; border-bottom: 2px sol
     font-size: 0.92em;
   }
   .top-score-breakdown {
-    display: none;       /* hide emoji breakdown */
+    display: none;       /* Hide emoji breakdown */
   }
   .top-score-value {
     flex-shrink: 0;
@@ -1229,7 +1229,7 @@ h2 { font-size: 1.4em; margin-top: 1.8em; color: #1a3d5c; border-bottom: 2px sol
    🆕 Header Layout (Logo + Hub Button)
    ========================================= */
 
-/* Mobile default layout (vertical) */
+/* Mobile default layout (vertical stacking) */
 .site-header .container {
   display: flex;
   flex-direction: column;
@@ -1238,22 +1238,22 @@ h2 { font-size: 1.4em; margin-top: 1.8em; color: #1a3d5c; border-bottom: 2px sol
 
 .header-top {
   display: flex;
-  justify-content: space-between; /* logo left, button flush right */
+  justify-content: space-between; /* Logo left, button far right */
   align-items: center;
   width: 100%;
-  margin-bottom: 10px; /* spacing from submenu */
+  margin-bottom: 10px; /* Gap with submenu */
 }
 
 /* Hub button styles */
 .hub-btn {
-  background-color: #e67e22; /* eye-catching orange */
+  background-color: #e67e22; /* Prominent orange */
   color: white !important;
   padding: 6px 12px;
   border-radius: 20px;
   font-weight: bold;
   font-size: 0.85em;
   text-decoration: none;
-  white-space: nowrap; /* prevent button text wrapping */
+  white-space: nowrap; /* Prevent button text wrap */
   transition: background-color 0.2s;
 }
 
@@ -1264,7 +1264,7 @@ h2 { font-size: 1.4em; margin-top: 1.8em; color: #1a3d5c; border-bottom: 2px sol
 /* Desktop (wide screen) layout (horizontal) */
 @media (min-width: 768px) {
   .site-header .container {
-    flex-direction: row; /* lay out in a single row */
+    flex-direction: row; /* Horizontal single row */
     justify-content: space-between;
     align-items: center;
     padding: 15px 20px;
@@ -1273,7 +1273,7 @@ h2 { font-size: 1.4em; margin-top: 1.8em; color: #1a3d5c; border-bottom: 2px sol
   .header-top {
     width: auto;
     margin-bottom: 0;
-    gap: 20px; /* logo-to-button spacing on desktop */
+    gap: 20px; /* Desktop logo-button spacing */
   }
 }
 /* OSM / CDC attribution footer */
@@ -1506,7 +1506,7 @@ h2 { font-size: 1.4em; margin-top: 1.8em; color: #1a3d5c; border-bottom: 2px sol
 .si-state  { background: #fdf3d4; color: #b8860b; }
 
 /* ═══════════════════════════════════════════════════════════
-   HOME ARTICLE (in-depth content for AdSense)
+   HOME ARTICLE (for AdSense deep content)
    ═══════════════════════════════════════════════════════════ */
 .home-article {
   margin: 50px 0 20px;
@@ -1573,7 +1573,7 @@ h2 { font-size: 1.4em; margin-top: 1.8em; color: #1a3d5c; border-bottom: 2px sol
    ═══════════════════════════════════════════════════════════ */
 .search-wrapper {
   max-width: 680px;
-  margin: 30px auto 40px; /* centered */
+  margin: 30px auto 40px; /* Center align */
   text-align: center;
 }
 
@@ -1588,7 +1588,7 @@ h2 { font-size: 1.4em; margin-top: 1.8em; color: #1a3d5c; border-bottom: 2px sol
   background: white;
   border: 2px solid #d4e8f0;
   border-radius: 10px;
-  padding: 4px 4px 4px 16px; /* right padding doubles as button space */
+  padding: 4px 4px 4px 16px; /* Right padding for button space */
   box-shadow: 0 4px 12px rgba(26, 61, 92, 0.08);
   transition: border-color 0.2s, box-shadow 0.2s;
 }
@@ -1619,7 +1619,7 @@ h2 { font-size: 1.4em; margin-top: 1.8em; color: #1a3d5c; border-bottom: 2px sol
 }
 
 .search-btn {
-  background-color: #e67e22; /* orange similar to the solar site */
+  background-color: #e67e22; /* Orange similar to solar site */
   color: white;
   border: none;
   border-radius: 8px;

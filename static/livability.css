@@ -141,7 +141,7 @@
   position: relative;
   background: #fff;
   border: 1px solid #e1e6eb;
-  border-left: 4px solid #2ecc71;   /* changed dynamically to tier color */
+  border-left: 4px solid #2ecc71;   /* Dynamic tier color change */
   border-radius: 8px;
   padding: 1rem 1.1rem;
   transition: box-shadow 0.15s ease, transform 0.15s ease;
@@ -164,7 +164,7 @@
   font-weight: 700;
   color: #1a3d5c;
   margin: 0 0 0.1rem;
-  padding-right: 2.5rem; /* room for rank */
+  padding-right: 2.5rem; /* Rank space */
   line-height: 1.25;
 }
 
@@ -203,7 +203,7 @@
 .badge-challenging{ background: #fde2d0; color: #a04000; }
 .badge-stressed   { background: #f5d0d0; color: #922b21; }
 
-/* Per-axis mini bars (inside cards) */
+/* Axis mini bars (inside card) */
 .liv-card-bars {
   display: flex;
   flex-direction: column;
@@ -254,7 +254,7 @@
   color: white; 
   border-color: #1a3d5c; 
 }
-/* Card click links */
+/* Card click link */
 .liv-card-link {
   display: block;
   text-decoration: none;
@@ -274,7 +274,7 @@
   outline-offset: 2px;
 }
 
-/* Table row clicks */
+/* Table row click */
 .clickable-row {
   cursor: pointer;
 }

@@ -1,22 +1,22 @@
 /**
- * Newcomer Affordability Gap Card — one-tag embed card widget (M5 Phase 4).
+ * Newcomer Affordability Gap Card — Single-tag embed card widget (M5 Phase 4).
  *
- * Audience: external publishers (blogs, media, real-estate sites). One-tag snippet:
+ * Target: External publishers (blogs, news, real estate sites). Single-tag snippet:
  *   <div class="gap-card" data-county="travis-county-texas"
  *        data-income="90000" data-theme="dark"></div>
  *   <script async src="https://housing.dataindp.com/static/gap_card.js"></script>
  *
- * Single-source principle:
- *   - Never reimplement the math; dynamically load the housing-hosted gap_core.js and
- *     (core verified against Python newcomer_index.py by the parity guard).
- *   - Data is also single-sourced from housing.dataindp.com/data/gap_counties.json.
+ * Single source principle:
+ *   - Never implement calculation locally; dynamically load housing-hosted gap_core.js
+ *     and delegate (core parity-verified with Python newcomer_index.py).
+ *   - Data also from housing.dataindp.com/data/gap_counties.json single source.
  *
- * Behavior: scans all .gap-card elements on the page and renders each (multi-card).
- *   - data-county : county slug (required). Shows a notice if missing/unfound.
- *   - data-income : user annual income (optional). Adds a "my gap" row when set.
+ * Behavior: Scan all .gap-card elements on page and render cards (multiple supported).
+ *   - data-county : County slug (required). Missing/not found → guide message.
+ *   - data-income : User annual income (optional). If set, adds "My Gap" row.
  *   - data-theme  : "dark" (optional). Dark theme.
  *
- * Attribution: publishers must keep the source link (Data in DP) at the card bottom.
+ * Attribution: Data in DP source link at card bottom must be retained by publisher.
  */
 (function () {
   "use strict";
@@ -35,7 +35,7 @@
 
   var dataPromise = null;
 
-  /* ── Styles (injected once, isolated via the gapcard- prefix) ─────────── */
+  /* ── Styles (injected once, gapcard- prefix for isolation) ─────────── */
 
   function injectStyles() {
     if (document.getElementById("gapcard-style")) return;
@@ -73,7 +73,7 @@
     document.head.appendChild(el);
   }
 
-  /* ── Utils ───────────────────────────────────────────────────── */
+  /* ── Utils ────────────────────────────────────────────────────── */
 
   function h(tag, attrs, text) {
     var el = document.createElement(tag);
@@ -92,7 +92,7 @@
     return (n > 0 ? "+" : "") + n.toFixed(1) + "%";
   }
 
-  /** Dynamically loads gap_core.js — delegates to the single core (never reimplement math). */
+  /** Dynamically load gap_core.js — delegate to core single source (no local calc). */
   function ensureCore(cb) {
     if (window.GapCore && typeof window.GapCore.computeNewcomerGap
       === "function") {
@@ -114,7 +114,7 @@
     document.head.appendChild(s);
   }
 
-  /** Shared data load — one fetch per page, reused across any number of cards. */
+  /** Load shared data — fetch once per page, reuse across cards. */
   function getData() {
     if (dataPromise) return dataPromise;
     dataPromise = fetch(DATA_URL).then(function (r) {
@@ -144,7 +144,7 @@
     var GapCore = window.GapCore;
     var rate = meta && meta.rate_pct;
 
-    /* Mover household: raw data value (g) + buying power recomputed by the core */
+    /* Migrant household baseline: source value (g) + recalc buying power via core */
     var moverModel = GapCore.computeNewcomerGap(county.i, county.v, rate);
     if (!moverModel) {
       showError(root,
@@ -262,7 +262,7 @@
 
   /* ── Boot ────────────────────────────────────────────────────── */
 
-  /* Wait for the core to load, then init cards — the core is the single calc source. */
+  /* Wait for core load then init cards — core is calculation single source. */
   function boot() {
     ensureCore(initAll);
   }

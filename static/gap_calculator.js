@@ -1,15 +1,15 @@
 /**
- * Newcomer Affordability Gap Calculator — shared embed widget (M5).
+ * Newcomer Affordability Gap Calculator — Shared embed widget (M5).
  *
- * Used by: dataindp.com/calculator.html, mortgage.dataindp.com/gap-calculator.html
+ * Usage: dataindp.com/calculator.html, mortgage.dataindp.com/gap-calculator.html
  * Required scripts (in order): gap_core.js → gap_calculator.js
- * Mount point: <div id="gap-calculator-root"></div>
+ * Mount: <div id="gap-calculator-root"></div>
  *
- * Data: https://housing.dataindp.com/data/gap_counties.json (single source, 3,134 counties)
- * Calculation: GapCore (parity-guarded against Python newcomer_index.py)
+ * Data: https://housing.dataindp.com/data/gap_counties.json (single source, 3,134)
+ * Calculation: GapCore (parity-verified with Python newcomer_index.py)
  *
- * Features: county autocomplete, income input, instant GAP calc, typical mover
- * household comparison, housing/mortgage county crosslinks, ?county= deep link.
+ * Features: County autocomplete search, income input, instant GAP calc, typical migrant
+ * household comparison, housing/mortgage county page crosslinks, ?county= deeplink.
  */
 (function () {
   "use strict";
@@ -36,7 +36,7 @@
     return document.getElementById("gap-calculator-root");
   }
 
-  /* ── Styles (injected once, isolated via the gapcalc- prefix) ─────────── */
+  /* ── Styles (injected once, gapcalc- prefix for isolation) ─────────── */
 
   function injectStyles() {
     if (document.getElementById("gapcalc-style")) return;
@@ -132,7 +132,7 @@
     root.appendChild(btn);
     root.appendChild(out);
 
-    /* events */
+    /* Events */
     search.addEventListener("input", function () {
       onSearch(search, list);
     });
@@ -206,7 +206,7 @@
       var url = new URL(window.location.href);
       url.searchParams.set("county", c.s);
       window.history.replaceState({}, "", url);
-    } catch (err) { /* ignore environments where replaceState fails, e.g. file:// */ }
+    } catch (err) { /* Ignore file:// etc where replaceState unavailable */ }
     var out = mountPoint().querySelector(".gapcalc-out");
     if (out) render(out);
   }

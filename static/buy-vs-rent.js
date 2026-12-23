@@ -4,8 +4,8 @@
  * - Uses counties_data.json for defaults
  */
 (function() {
-    // 🆕 selected-year vertical line plugin
-  // 🆕 selected-year vertical line + data point highlight plugin
+    // 🆕 Selected year vertical line plugin
+  // 🆕 Selected year vertical line + data point highlight plugin
   const selectedYearLinePlugin = {
     id: 'selectedYearLine',
     afterDatasetsDraw(chart, args, opts) {
@@ -22,7 +22,7 @@
       
       ctx.save();
       
-      // 1) vertical dashed line
+      // 1) Vertical dotted line
       ctx.strokeStyle = 'rgba(192, 57, 43, 0.6)';
       ctx.lineWidth = 2;
       ctx.setLineDash([6, 4]);
@@ -32,7 +32,7 @@
       ctx.stroke();
       ctx.setLineDash([]);
       
-      // 2) top label (background box + text)
+      // 2) Top label (bg box + text)
       const label = 'Yr ' + year;
       ctx.font = 'bold 11px sans-serif';
       const labelWidth = ctx.measureText(label).width + 12;
@@ -42,7 +42,7 @@
       
       ctx.fillStyle = '#c0392b';
       ctx.beginPath();
-      // rounded rectangle
+      // Rounded rectangle
       const r = 4;
       ctx.moveTo(labelX + r, labelY);
       ctx.lineTo(labelX + labelWidth - r, labelY);
@@ -60,20 +60,20 @@
       ctx.textBaseline = 'middle';
       ctx.fillText(label, xPos, labelY + labelHeight / 2 + 1);
       
-      // 3) 🆕 dot at each dataset's selected-year value
+      // 3) 🆕 Mark selected year value for each dataset
       chart.data.datasets.forEach((dataset) => {
         const value = dataset.data[idx];
         if (value === null || value === undefined || isNaN(value)) return;
         
         const yPos = yAxis.getPixelForValue(value);
         
-        // outer white circle (border)
+        // Outer white circle (border)
         ctx.fillStyle = 'white';
         ctx.beginPath();
         ctx.arc(xPos, yPos, 7, 0, Math.PI * 2);
         ctx.fill();
         
-        // inner colored circle
+        // Inner color circle
         ctx.fillStyle = dataset.borderColor;
         ctx.beginPath();
         ctx.arc(xPos, yPos, 5, 0, Math.PI * 2);
@@ -117,7 +117,7 @@
       }
     });
 
-    // 🆕 debounce timer
+    // 🆕 Debounce timer
     let debounceTimer = null;
 
     // Input changes
@@ -129,11 +129,11 @@
           if (id === 'bvrYears') {
             document.getElementById('bvrYearsDisplay').textContent = el.value + ' years';
             document.getElementById('bvrYearsLabel').textContent = el.value;
-            // sliders respond faster (50ms)
+            // Slider faster response (50ms)
             clearTimeout(debounceTimer);
             debounceTimer = setTimeout(calculate, 50);
           } else {
-            // numeric input gets a bit more slack (200ms)
+            // Number input more relaxed (200ms)
             clearTimeout(debounceTimer);
             debounceTimer = setTimeout(calculate, 200);
           }
@@ -313,7 +313,7 @@
     }
 
     renderVerdict(buySeries[years - 1], rentSeries[years - 1], years);
-    renderChart(buySeries, rentSeries, years);   // 🆕 pass years
+    renderChart(buySeries, rentSeries, years);   // 🆕 Pass years
     renderBreakEven(breakEven, years);
   }
 
@@ -395,10 +395,10 @@
               label: c => c.dataset.label + ': ' + fmt(c.parsed.y),
             },
           },
-          // 🆕 show selected year
+          // 🆕 Show selected year
           selectedYearLine: { year: selectedYears },
         },
-        // 🆕 shorter animation (less distracting)
+        // 🆕 Reduce animation duration (reduce distraction)
         animation: { duration: 300 },
         scales: {
           y: {
@@ -415,19 +415,19 @@
               callback: function(value, index) {
                 const yearNum = index + 1;
                 
-                // 🆕 always show the selected year
+                // 🆕 Always show selected year
                 if (yearNum === selectedYears) return 'Yr ' + yearNum;
                 
-                // 🆕 skip 5-year labels within 2 years of the selection (avoid overlap)
+                // 🆕 Skip 5-year labels within 2 years of selected year (overlap prevention)
                 if (yearNum % 5 === 0) {
                   if (Math.abs(yearNum - selectedYears) <= 2) return '';
                   return 'Yr ' + yearNum;
                 }
                 
-                // 🆕 show year 1 (only when the selected year isn't 1)
+                // 🆕 Show year 1 (only when selected year ≠ 1)
                 if (yearNum === 1 && selectedYears !== 1) return 'Yr 1';
                 
-                // 🆕 show year 30 (only when the selected year isn't 30)
+                // 🆕 Show last year 30 (only when selected year ≠ 30)
                 if (yearNum === 30 && selectedYears !== 30) return 'Yr 30';
                 
                 return '';
@@ -436,7 +436,7 @@
           },
         },
       },
-      // 🆕 register plugin
+      // 🆕 Register plugin
       plugins: [selectedYearLinePlugin],
     });
   }
