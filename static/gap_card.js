@@ -1,22 +1,22 @@
 /**
- * Newcomer Affordability Gap Card — 원태그 임베드 카드 위젯 (M5 Phase 4).
+ * Newcomer Affordability Gap Card — one-tag embed card widget (M5 Phase 4).
  *
- * 대상: 블로그·언론·부동산 사이트 등 외부 게시자. 원태그 스니펫:
+ * Audience: external publishers (blogs, media, real-estate sites). One-tag snippet:
  *   <div class="gap-card" data-county="travis-county-texas"
  *        data-income="90000" data-theme="dark"></div>
  *   <script async src="https://housing.dataindp.com/static/gap_card.js"></script>
  *
- * 단일 소스 원칙:
- *   - 계산은 절대 자체 구현하지 않고 housing 호스팅 gap_core.js를 동적 로드해
- *     위임한다 (Python newcomer_index.py와 패리티 가드로 검증된 코어).
- *   - 데이터도 housing.dataindp.com/data/gap_counties.json 단일 소스.
+ * Single-source principle:
+ *   - Never reimplement the math; dynamically load the housing-hosted gap_core.js and
+ *     (core verified against Python newcomer_index.py by the parity guard).
+ *   - Data is also single-sourced from housing.dataindp.com/data/gap_counties.json.
  *
- * 동작: 페이지의 .gap-card 요소를 모두 스캔해 카드를 렌더한다 (복수 지원).
- *   - data-county : 카운티 슬러그 (필수). 미지정/미발견 시 안내 메시지.
- *   - data-income : 사용자 연소득 (선택). 지정 시 "내 격차" 행 추가.
- *   - data-theme  : "dark" (선택). 다크 테마.
+ * Behavior: scans all .gap-card elements on the page and renders each (multi-card).
+ *   - data-county : county slug (required). Shows a notice if missing/unfound.
+ *   - data-income : user annual income (optional). Adds a "my gap" row when set.
+ *   - data-theme  : "dark" (optional). Dark theme.
  *
- * 표기: 카드 하단 출처 링크(Data in DP)는 게시자가 유지해야 한다.
+ * Attribution: publishers must keep the source link (Data in DP) at the card bottom.
  */
 (function () {
   "use strict";
@@ -35,7 +35,7 @@
 
   var dataPromise = null;
 
-  /* ── 스타일 (한 번만 주입, gapcard- 프리픽스로 격리) ─────────── */
+  /* ── Styles (injected once, isolated via the gapcard- prefix) ─────────── */
 
   function injectStyles() {
     if (document.getElementById("gapcard-style")) return;
@@ -73,7 +73,7 @@
     document.head.appendChild(el);
   }
 
-  /* ── 유틸 ────────────────────────────────────────────────────── */
+  /* ── Utils ───────────────────────────────────────────────────── */
 
   function h(tag, attrs, text) {
     var el = document.createElement(tag);
@@ -92,7 +92,7 @@
     return (n > 0 ? "+" : "") + n.toFixed(1) + "%";
   }
 
-  /** gap_core.js 동적 로드 — 코어 단일 소스 위임 (계산 자체 구현 금지). */
+  /** Dynamically loads gap_core.js — delegates to the single core (never reimplement math). */
   function ensureCore(cb) {
     if (window.GapCore && typeof window.GapCore.computeNewcomerGap
       === "function") {
@@ -114,7 +114,7 @@
     document.head.appendChild(s);
   }
 
-  /** 공유 데이터 로드 — 페이지당 1회만 fetch해 카드 수와 무관하게 재사용. */
+  /** Shared data load — one fetch per page, reused across any number of cards. */
   function getData() {
     if (dataPromise) return dataPromise;
     dataPromise = fetch(DATA_URL).then(function (r) {
@@ -124,7 +124,7 @@
     return dataPromise;
   }
 
-  /* ── 카드 렌더 ───────────────────────────────────────────────── */
+  /* ── Card render ───────────────────────────────────────────────── */
 
   function showError(root, msg) {
     root.innerHTML = "";
@@ -144,7 +144,7 @@
     var GapCore = window.GapCore;
     var rate = meta && meta.rate_pct;
 
-    /* 이주 가구 기준: 데이터 원본값(g) + 코어로 매수력 재계산 */
+    /* Mover household: raw data value (g) + buying power recomputed by the core */
     var moverModel = GapCore.computeNewcomerGap(county.i, county.v, rate);
     if (!moverModel) {
       showError(root,
@@ -176,7 +176,7 @@
       GapCore.formatUSD(moverModel.buying_power)));
     root.appendChild(rows);
 
-    /* 사용자 소득 옵션 (data-income) */
+    /* User income option (data-income) */
     var inc = GapCore.toNum(incomeAttr);
     if (inc !== null && inc > 0) {
       var mine = GapCore.computeNewcomerGap(inc, county.v, rate);
@@ -260,9 +260,9 @@
     Array.prototype.forEach.call(cards, initCard);
   }
 
-  /* ── 부팅 ────────────────────────────────────────────────────── */
+  /* ── Boot ────────────────────────────────────────────────────── */
 
-  /* 코어 로드를 기다렸다 카드 초기화 — 코어는 계산 단일 소스. */
+  /* Wait for the core to load, then init cards — the core is the single calc source. */
   function boot() {
     ensureCore(initAll);
   }

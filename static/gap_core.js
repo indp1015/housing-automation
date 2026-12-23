@@ -1,23 +1,23 @@
 /**
- * Newcomer Affordability Gap — 계산 코어 (M5, JS 이식본).
+ * Newcomer Affordability Gap — calculation core (M5, JS port).
  *
- * Python 원본: scripts/newcomer_index.py (housing-automation).
- * 서버(Python)가 만든 페이지 수치와 브라우저(JS) 수치가 비트 수준까지
- * 같아야 하므로, 연산 순서와 반올림 규칙을 원본과 동일하게 유지한다.
- *   - Python round()는 round-half-even → pyRound()로 재현
- *   - 평가 순서 고정: (rate/100.0)/12.0, (inc*dti)/12.0,
+ * Python original: scripts/newcomer_index.py (housing-automation).
+ * Page numbers produced by the server (Python) and by the browser (JS) match bit-for-bit
+ * therefore operation order and rounding rules are kept identical to the original.
+ *   - Python round() is round-half-even → reproduced as pyRound()
+ *   - fixed evaluation order: (rate/100.0)/12.0, (inc*dti)/12.0,
  *     budget * (pow(1+r,n) - 1) / (r * pow(1+r,n))
- *   - verdict는 반올림된 gap_pct에 적용 (원본과 동일)
+ *   - verdict applies to the rounded gap_pct (same as original)
  *
- * 패리티 가드: scripts/test_gap_core.py → test_gap_core.js (Node).
- * 변경 시 반드시 가드를 통과시킬 것.
+ * Parity guard: scripts/test_gap_core.py → test_gap_core.js (Node).
+ * Any change must pass the parity guard.
  *
- * 환경: CommonJS(require)와 브라우저 전역(GapCore) 양쪽 지원.
+ * Environment: supports both CommonJS (require) and browser global (GapCore).
  */
 "use strict";
 
-const DEFAULT_RATE = 6.85;   // FRED 폴백 금리 (newcomer_index.py와 동일)
-const DEFAULT_DTI = 0.30;    // 주거비 소득 비중 기준 (30% rule)
+const DEFAULT_RATE = 6.85;   // FRED fallback rate (same as newcomer_index.py)
+const DEFAULT_DTI = 0.30;    // housing-cost-to-income cap (30% rule)
 const DEFAULT_DOWN = 0.20;   // 20% down convention
 const TERM_MONTHS = 360;     // 30yr
 
@@ -29,10 +29,10 @@ const VERDICT_LABELS = {
 };
 
 /**
- * Python round(x, digits) 재현 — round-half-even.
- * 큰 스케일에서의 부동소수점 오차 한계는 있으나, 본 도메인 값 범위
- * (금리 2자리, GAP 1자리, 달러 정수)에서는 원본과 일치함을
- * 패리티 가드가 실데이터로 검증한다.
+ * Reproduces Python round(x, digits) — round-half-even.
+ * Floating-point error at large scales is a known limit, but within this domain's value range
+ * (rate to 2 decimals, GAP to 1, dollars as integers) match the original;
+ * Verified against real data by the parity guard.
  */
 function pyRound(x, digits) {
   const d = digits === undefined ? 0 : digits;
@@ -42,7 +42,7 @@ function pyRound(x, digits) {
   const t = Math.trunc(y);
   let r;
   if (Math.abs(y - t) === 0.5) {
-    // tie: 짝수 쪽으로 (Python round-half-even)
+    // tie: rounds to even (Python round-half-even)
     r = t % 2 === 0 ? t : t + (t >= 0 ? 1 : -1);
   } else {
     r = Math.round(y);
@@ -51,7 +51,7 @@ function pyRound(x, digits) {
   return Object.is(z, -0) ? 0 : z;
 }
 
-/** Python _num() 재현 — 숫자로 변환 가능하면 number, 아니면 null. */
+/** Reproduces Python _num() — returns a number when parseable, else null. */
 function toNum(v) {
   if (v === null || v === undefined || typeof v === "boolean") return null;
   if (typeof v === "number") return Number.isNaN(v) ? null : v;
@@ -60,9 +60,9 @@ function toNum(v) {
 }
 
 /**
- * 연 소득이 30% DTI로 감당 가능한 최대 주택가격 (20% down, 30yr).
- * 소득 결손 → null. 금리 결손/0 이하 → DEFAULT_RATE 폴백.
- * 반환은 정수 (Python int(round(...)) 대응).
+ * Max home price affordable at a 30% DTI (20% down, 30-year loan).
+ * Missing income → null. Missing/non-positive rate → DEFAULT_RATE fallback.
+ * Returns an integer (matches Python int(round(...))).
  */
 function buyingPower(income, annualRatePct, dti, downPct, termMonths) {
   const D = dti === undefined ? DEFAULT_DTI : dti;
@@ -83,7 +83,7 @@ function buyingPower(income, annualRatePct, dti, downPct, termMonths) {
   return pyRound(maxLoan / (1 - DOWN));
 }
 
-/** GAP% → 등급 키. null → null. (원본 verdict_for와 동일 임계값) */
+/** GAP% → grade key. null → null. (same thresholds as original verdict_for) */
 function verdictFor(gapPct) {
   const g = toNum(gapPct);
   if (g === null) return null;
@@ -94,10 +94,10 @@ function verdictFor(gapPct) {
 }
 
 /**
- * 카운티 신규 유입 부담 지표 계산.
- * 반환: {income, home_value, rate_pct, buying_power, gap_pct,
- *        verdict, verdict_label} — 소득·주택가 하나라도 결손이면 null.
- * 키 이름은 Python 원본 dict와 동일 (JSON 페이로드 호환).
+ * Computes the newcomer inflow affordability gap metric.
+ * Returns: {income, home_value, rate_pct, buying_power, gap_pct,
+ *        verdict, verdict_label} — null if either income or home value is missing.
+ * Key names match the original Python dict (JSON payload compatible).
  */
 function computeNewcomerGap(income, medianHomeValue, annualRatePct, dti, downPct) {
   const inc = toNum(income);
@@ -120,9 +120,9 @@ function computeNewcomerGap(income, medianHomeValue, annualRatePct, dti, downPct
 }
 
 /**
- * 카운티 검색 (계산기 자동완성). 대소문자 무시, 이름·슬러그 대상.
- * prefix 매치를 우선하고, 동순위는 입력 순서 유지(슬러그 정렬 = 안정).
- * 빈 쿼리 → []. 반환은 원본 객체 참조 배열 (복사 없음).
+ * County search (calculator autocomplete). Case-insensitive; matches name and slug.
+ * Prefix matches take priority; ties keep input order (slug sort = stable).
+ * Empty query → []. Returns an array of references to the original objects (no copy).
  */
 function searchCounties(counties, query, limit) {
   const L = limit === undefined ? 8 : limit;
@@ -145,8 +145,8 @@ function searchCounties(counties, query, limit) {
 }
 
 /**
- * 달러 표시 — "$407,162". 정수 반올림(pyRound), 음수는 "-$5,000",
- * 결손은 "—" (Python _usd의 JS 표시 대응, 표시 전용 헬퍼).
+ * Dollar display — "$407,162". rounded to integer (pyRound), negatives as "-$5,000",
+ * Missing values render as "—" (JS counterpart of Python _usd; display-only helper).
  */
 function formatUSD(v) {
   const n = toNum(v);
@@ -156,12 +156,12 @@ function formatUSD(v) {
   return i < 0 ? "-$" + s : "$" + s;
 }
 
-/* ── 위젯용 파생 헬퍼 (JS 표시 전용, 단위 테스트됨) ─────────────── */
+/* ── Derived helpers for widgets (JS display-only, unit-tested) ─────────────── */
 
 const HOUSING_COUNTY_URL = "https://housing.dataindp.com/counties/";
 const MORTGAGE_COUNTY_URL = "https://mortgage.dataindp.com/counties/";
 
-/** 카운티 페이지 크로스링크 (네트워크 URL 규칙 — 슬러그 기반). */
+/** County page crosslinks (network URL rules — slug-based). */
 function countyUrls(slug) {
   return {
     housing: HOUSING_COUNTY_URL + slug + ".html",
@@ -170,9 +170,9 @@ function countyUrls(slug) {
 }
 
 /**
- * 계산기 결과 렌더 모델 — 사용자 소득 기준 GAP + 이주 가구 비교 원본값.
- * county: gap_counties.json 행 {s,n,v,i,g}. 결손 → null.
- * 수치는 computeNewcomerGap(서버 패리티 보장)에서 그대로 온다.
+ * Calculator result render model — user-income GAP + mover-household comparison raw values.
+ * county: gap_counties.json row {s,n,v,i,g}. missing → null.
+ * Numbers come straight from computeNewcomerGap (server-parity guaranteed).
  */
 function resultModel(income, county, ratePct) {
   if (!county || typeof county !== "object") return null;
@@ -211,7 +211,7 @@ const GapCore = {
   resultModel: resultModel,
 };
 
-/* UMD-lite: Node(CommonJS)와 브라우저 전역 양쪽 지원 */
+/* UMD-lite: supports both Node (CommonJS) and browser globals */
 if (typeof module === "object" && module.exports) {
   module.exports = GapCore;
 } else {

@@ -36,7 +36,7 @@
       loadFromUrl();
       bindEvents();
     })
-    .catch(err => console.error('데이터 로드 실패:', err));
+    .catch(err => console.error('Failed to load data:', err));
 
   function bindEvents() {
     const input = document.getElementById('countySearch');

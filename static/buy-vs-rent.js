@@ -4,8 +4,8 @@
  * - Uses counties_data.json for defaults
  */
 (function() {
-    // 🆕 선택 연도 세로선 플러그인
-  // 🆕 선택 연도 세로선 + 데이터포인트 강조 플러그인
+    // 🆕 selected-year vertical line plugin
+  // 🆕 selected-year vertical line + data point highlight plugin
   const selectedYearLinePlugin = {
     id: 'selectedYearLine',
     afterDatasetsDraw(chart, args, opts) {
@@ -22,7 +22,7 @@
       
       ctx.save();
       
-      // 1) 세로 점선
+      // 1) vertical dashed line
       ctx.strokeStyle = 'rgba(192, 57, 43, 0.6)';
       ctx.lineWidth = 2;
       ctx.setLineDash([6, 4]);
@@ -32,7 +32,7 @@
       ctx.stroke();
       ctx.setLineDash([]);
       
-      // 2) 상단 라벨 (배경 박스 + 텍스트)
+      // 2) top label (background box + text)
       const label = 'Yr ' + year;
       ctx.font = 'bold 11px sans-serif';
       const labelWidth = ctx.measureText(label).width + 12;
@@ -42,7 +42,7 @@
       
       ctx.fillStyle = '#c0392b';
       ctx.beginPath();
-      // 둥근 사각형
+      // rounded rectangle
       const r = 4;
       ctx.moveTo(labelX + r, labelY);
       ctx.lineTo(labelX + labelWidth - r, labelY);
@@ -60,20 +60,20 @@
       ctx.textBaseline = 'middle';
       ctx.fillText(label, xPos, labelY + labelHeight / 2 + 1);
       
-      // 3) 🆕 각 데이터셋의 선택 연도 값에 점 표시
+      // 3) 🆕 dot at each dataset's selected-year value
       chart.data.datasets.forEach((dataset) => {
         const value = dataset.data[idx];
         if (value === null || value === undefined || isNaN(value)) return;
         
         const yPos = yAxis.getPixelForValue(value);
         
-        // 외곽 흰 원 (테두리)
+        // outer white circle (border)
         ctx.fillStyle = 'white';
         ctx.beginPath();
         ctx.arc(xPos, yPos, 7, 0, Math.PI * 2);
         ctx.fill();
         
-        // 내부 컬러 원
+        // inner colored circle
         ctx.fillStyle = dataset.borderColor;
         ctx.beginPath();
         ctx.arc(xPos, yPos, 5, 0, Math.PI * 2);
@@ -117,7 +117,7 @@
       }
     });
 
-    // 🆕 Debounce 타이머
+    // 🆕 debounce timer
     let debounceTimer = null;
 
     // Input changes
@@ -129,11 +129,11 @@
           if (id === 'bvrYears') {
             document.getElementById('bvrYearsDisplay').textContent = el.value + ' years';
             document.getElementById('bvrYearsLabel').textContent = el.value;
-            // 슬라이더는 더 빠른 반응 (50ms)
+            // sliders respond faster (50ms)
             clearTimeout(debounceTimer);
             debounceTimer = setTimeout(calculate, 50);
           } else {
-            // 숫자 입력은 조금 더 여유 (200ms)
+            // numeric input gets a bit more slack (200ms)
             clearTimeout(debounceTimer);
             debounceTimer = setTimeout(calculate, 200);
           }
@@ -313,7 +313,7 @@
     }
 
     renderVerdict(buySeries[years - 1], rentSeries[years - 1], years);
-    renderChart(buySeries, rentSeries, years);   // 🆕 years 전달
+    renderChart(buySeries, rentSeries, years);   // 🆕 pass years
     renderBreakEven(breakEven, years);
   }
 
@@ -395,10 +395,10 @@
               label: c => c.dataset.label + ': ' + fmt(c.parsed.y),
             },
           },
-          // 🆕 선택 연도 표시
+          // 🆕 show selected year
           selectedYearLine: { year: selectedYears },
         },
-        // 🆕 애니메이션 시간 축소 (산만함 감소)
+        // 🆕 shorter animation (less distracting)
         animation: { duration: 300 },
         scales: {
           y: {
@@ -415,19 +415,19 @@
               callback: function(value, index) {
                 const yearNum = index + 1;
                 
-                // 🆕 선택 연도는 항상 표시
+                // 🆕 always show the selected year
                 if (yearNum === selectedYears) return 'Yr ' + yearNum;
                 
-                // 🆕 선택 연도와 2년 이내면 5년 단위 라벨 스킵 (겹침 방지)
+                // 🆕 skip 5-year labels within 2 years of the selection (avoid overlap)
                 if (yearNum % 5 === 0) {
                   if (Math.abs(yearNum - selectedYears) <= 2) return '';
                   return 'Yr ' + yearNum;
                 }
                 
-                // 🆕 1년차 표시 (선택 연도가 1이 아닐 때만)
+                // 🆕 show year 1 (only when the selected year isn't 1)
                 if (yearNum === 1 && selectedYears !== 1) return 'Yr 1';
                 
-                // 🆕 마지막 30년차 표시 (선택 연도가 30이 아닐 때만)
+                // 🆕 show year 30 (only when the selected year isn't 30)
                 if (yearNum === 30 && selectedYears !== 30) return 'Yr 30';
                 
                 return '';
@@ -436,7 +436,7 @@
           },
         },
       },
-      // 🆕 플러그인 등록
+      // 🆕 register plugin
       plugins: [selectedYearLinePlugin],
     });
   }

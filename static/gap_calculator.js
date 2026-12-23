@@ -1,15 +1,15 @@
 /**
- * Newcomer Affordability Gap Calculator — 공유 임베드 위젯 (M5).
+ * Newcomer Affordability Gap Calculator — shared embed widget (M5).
  *
- * 사용처: dataindp.com/calculator.html, mortgage.dataindp.com/gap-calculator.html
- * 필요 스크립트(순서대로): gap_core.js → gap_calculator.js
- * 마운트: <div id="gap-calculator-root"></div>
+ * Used by: dataindp.com/calculator.html, mortgage.dataindp.com/gap-calculator.html
+ * Required scripts (in order): gap_core.js → gap_calculator.js
+ * Mount point: <div id="gap-calculator-root"></div>
  *
- * 데이터: https://housing.dataindp.com/data/gap_counties.json (단일 소스, 3,134개)
- * 계산: GapCore (Python newcomer_index.py와 패리티 가드로 검증됨)
+ * Data: https://housing.dataindp.com/data/gap_counties.json (single source, 3,134 counties)
+ * Calculation: GapCore (parity-guarded against Python newcomer_index.py)
  *
- * 기능: 카운티 자동완성 검색, 소득 입력, GAP 즉시 계산, 전형적 이주 가구
- * 비교, housing/mortgage 카운티 페이지 크로스링크, ?county= 딥링크.
+ * Features: county autocomplete, income input, instant GAP calc, typical mover
+ * household comparison, housing/mortgage county crosslinks, ?county= deep link.
  */
 (function () {
   "use strict";
@@ -36,7 +36,7 @@
     return document.getElementById("gap-calculator-root");
   }
 
-  /* ── 스타일 (한 번만 주입, gapcalc- 프리픽스로 격리) ─────────── */
+  /* ── Styles (injected once, isolated via the gapcalc- prefix) ─────────── */
 
   function injectStyles() {
     if (document.getElementById("gapcalc-style")) return;
@@ -77,7 +77,7 @@
     document.head.appendChild(el);
   }
 
-  /* ── DOM 구성 ────────────────────────────────────────────────── */
+  /* ── DOM construction ────────────────────────────────────────────────── */
 
   function h(tag, attrs, text) {
     var el = document.createElement(tag);
@@ -132,7 +132,7 @@
     root.appendChild(btn);
     root.appendChild(out);
 
-    /* 이벤트 */
+    /* events */
     search.addEventListener("input", function () {
       onSearch(search, list);
     });
@@ -157,7 +157,7 @@
     });
   }
 
-  /* ── 자동완성 ────────────────────────────────────────────────── */
+  /* ── Autocomplete ────────────────────────────────────────────────── */
 
   function onSearch(search, list) {
     var q = search.value;
@@ -206,12 +206,12 @@
       var url = new URL(window.location.href);
       url.searchParams.set("county", c.s);
       window.history.replaceState({}, "", url);
-    } catch (err) { /* file:// 등 replaceState 불가 환경 무시 */ }
+    } catch (err) { /* ignore environments where replaceState fails, e.g. file:// */ }
     var out = mountPoint().querySelector(".gapcalc-out");
     if (out) render(out);
   }
 
-  /* ── 결과 렌더 ───────────────────────────────────────────────── */
+  /* ── Result render ───────────────────────────────────────────────── */
 
   function showError(out, msg) {
     out.style.display = "block";
@@ -307,7 +307,7 @@
     return c;
   }
 
-  /* ── 부팅 ────────────────────────────────────────────────────── */
+  /* ── Boot ────────────────────────────────────────────────────── */
 
   function boot(root) {
     injectStyles();

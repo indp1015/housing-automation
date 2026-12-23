@@ -14,7 +14,7 @@
     affordability: 25, stability: 15, momentum: 15,
     safety: 15, health: 10, amenities: 20
   };
-  const STORAGE_KEY = 'livability_weights_v2';  // 🆕 v2 (스키마 변경)
+  const STORAGE_KEY = 'livability_weights_v2';  // 🆕 v2 (schema change)
   const TOP_N = 100;
 
   const state = {
@@ -31,7 +31,7 @@
     young:    { affordability: 25, stability: 5,  momentum: 15, safety: 15, health: 10, amenities: 30 },
   };
 
-  // 🆕 합계 100 보장 유틸
+  // 🆕 ensure-sum-100 utility
   function totalWeights() {
     return AXES.reduce((s, k) => s + state.weights[k], 0);
   }
@@ -39,7 +39,7 @@
   function normalizeTo100() {
     const total = totalWeights();
     if (total === 0) {
-      // 모두 0이면 균등 분배
+      // if all are 0, split evenly
       const each = Math.floor(100 / AXES.length);
       AXES.forEach((k, i) => {
         state.weights[k] = i === AXES.length - 1 ? 100 - each * (AXES.length - 1) : each;
@@ -48,7 +48,7 @@
     }
     if (total === 100) return;
 
-    // 비례 조정
+    // proportional adjustment
     let allocated = 0;
     AXES.forEach((k, i) => {
       if (i === AXES.length - 1) {
@@ -61,7 +61,7 @@
     });
   }
 
-  // 🆕 특정 축을 newVal로 바꾸고, 나머지를 비례 재분배해서 합계 100 유지
+  // 🆕 set one axis to newVal, redistribute the rest to keep the sum at 100
   function setWeightAndRebalance(changedAxis, newVal) {
     newVal = Math.max(0, Math.min(100, parseInt(newVal, 10) || 0));
     const others = AXES.filter(a => a !== changedAxis);
@@ -73,7 +73,7 @@
     if (remaining === 0) {
       others.forEach(a => state.weights[a] = 0);
     } else if (otherTotal === 0) {
-      // 나머지가 모두 0이면 균등 분배
+      // if the rest are all 0, split evenly
       const each = Math.floor(remaining / others.length);
       others.forEach((a, i) => {
         state.weights[a] = i === others.length - 1
@@ -81,7 +81,7 @@
           : each;
       });
     } else {
-      // 비례 재분배
+      // proportional redistribution
       let allocated = 0;
       others.forEach((a, i) => {
         if (i === others.length - 1) {
@@ -93,11 +93,11 @@
         }
       });
     }
-    normalizeTo100();  // 반올림 오차 보정
+    normalizeTo100();  // correct rounding drift
   }
 
     function loadWeights() {
-    // 1순위: URL 파라미터 (?w=25,15,15,15,10,20)
+    // 1st priority: URL parameter (?w=25,15,15,15,10,20)
     try {
       const urlParams = new URLSearchParams(window.location.search);
       const wParam = urlParams.get('w');
@@ -111,7 +111,7 @@
       }
     } catch (e) { /* ignore */ }
 
-    // 2순위: localStorage
+    // 2nd priority: localStorage
     try {
       const saved = JSON.parse(localStorage.getItem(STORAGE_KEY) || 'null');
       if (saved && typeof saved === 'object') {
@@ -131,7 +131,7 @@
     } catch (e) { /* ignore */ }
   }
 
-  // 🆕 URL 자동 갱신 (히스토리 오염 없이 replaceState 사용)
+  // 🆕 auto-update URL (replaceState, no history pollution)
   function updateURL() {
     try {
       const parts = AXES.map(k => state.weights[k]).join(',');
@@ -222,7 +222,7 @@
       const bars = AXES.map(function (k) {
       const v = c.axes[k];
       const w = v != null ? Math.max(0, Math.min(100, Math.round(v))) : 0;
-      const disp = v != null ? v.toFixed(1) : '–';   // 🆕 정수 → 소수 1자리
+      const disp = v != null ? v.toFixed(1) : '–';   // 🆕 integer → 1 decimal
         return ''
           + '<div class="liv-card-bar-row">'
           +   '<span class="lbl">' + LABELS[k] + '</span>'
@@ -246,7 +246,7 @@
         +   '<div class="liv-card-bars">' + bars + '</div>'
         + '</div>';
 
-      // 🆕 slug가 있으면 클릭 가능한 링크로 감싸기
+      // 🆕 wrap in a clickable link when slug exists
       if (url) {
         return '<a class="liv-card-link" href="' + url + '">' + cardHtml + '</a>';
       }
@@ -359,7 +359,7 @@
       });
     }
 
-    // 🆕 Share 버튼
+    // 🆕 Share button
     const shareBtn = document.getElementById('share-view');
     if (shareBtn) {
       shareBtn.addEventListener('click', async function () {
@@ -374,13 +374,13 @@
             setTimeout(() => { shareBtn.textContent = '🔗 Share'; }, 2000);
           }
         } catch (e) {
-          // 클립보드 권한 없을 때 폴백: prompt로 표시
+          // fallback when clipboard is unavailable: show prompt
           window.prompt('Copy this link:', shareUrl);
         }
       });
     }
 
-    // 🆕 CSV 다운로드 버튼
+    // 🆕 CSV download button
     const csvBtn = document.getElementById('download-csv');
     if (csvBtn) {
       csvBtn.addEventListener('click', downloadCSV);
@@ -400,11 +400,11 @@
     });
   }
 
-  // 🆕 CSV 다운로드 (BOM 포함 → Excel 한글/특수문자 대응)
+  // 🆕 CSV download (BOM included → Excel-safe Korean/special chars)
   function downloadCSV() {
     if (!state.counties) return;
 
-    // 현재 가중치로 정렬된 Top 100 산출
+    // produce Top 100 sorted by current weights
     const rows = [];
     Object.keys(state.counties).forEach(function (fips) {
       const c = state.counties[fips];
@@ -433,7 +433,7 @@
       lines.push(rowData.join(','));
     });
 
-    // 메타 정보 (파일 상단 주석)
+    // meta info (see file-top comment)
     const meta = [
       '# U.S. County Livability Score — Top ' + TOP_N,
       '# Generated: ' + new Date().toISOString(),
@@ -453,7 +453,7 @@
     URL.revokeObjectURL(url);
   }
 
-  // 🆕 테이블 행 클릭 위임 (data-href 속성 사용)
+  // 🆕 table row click delegation (uses data-href)
   function bindTableRowClicks() {
     const wrap = document.getElementById('results-table-wrap');
     if (!wrap || wrap.dataset.bound === '1') return;
@@ -474,7 +474,7 @@
       const data = await resp.json();
       state.counties = data.counties || {};
       renderTable();
-      bindTableRowClicks();  // 🆕 테이블 행 클릭 위임
+      bindTableRowClicks();  // 🆕 table row click delegation
     } catch (err) {
       console.error(err);
       wrap.innerHTML = '<p class="error">Failed to load county data. Please refresh.</p>';

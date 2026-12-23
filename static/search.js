@@ -2,7 +2,7 @@
 (function () {
   'use strict';
 
-  // 🆕 주 약자 -> 풀네임 매핑 (검색 시 자동 변환)
+  // 🆕 state abbreviation -> full name mapping (auto-converted on search)
   const STATE_ABBR_TO_NAME = {
     "AL": "Alabama", "AK": "Alaska", "AZ": "Arizona", "AR": "Arkansas",
     "CA": "California", "CO": "Colorado", "CT": "Connecticut", "DE": "Delaware",
@@ -19,7 +19,7 @@
     "WI": "Wisconsin", "WY": "Wyoming", "DC": "District of Columbia"
   };
 
-  // 🆕 도시명 별칭 (도시 이름으로 검색해도 해당 카운티로 이동)
+  // 🆕 city-name aliases (searching a city jumps to its county)
   const CITY_ALIASES = {
     "nyc": "new york",
     "new york city": "new york",
@@ -40,16 +40,16 @@
     "san diego": "san diego"
   };
 
-  // 🆕 검색어 정규화 (주 약자 변환, 도시 별칭 변환)
+  // 🆕 query normalization (state abbreviations, city aliases)
   function normalizeQuery(query) {
     let q = query.trim().toLowerCase();
     
-    // 도시명 별칭 변환 (정확히 일치하는 경우만)
+    // city-name alias conversion (exact matches only)
     if (CITY_ALIASES[q]) {
       return CITY_ALIASES[q];
     }
     
-    // "도시명, 주약자" 형태 변환 (예: "new york, ny" -> "new york, new york")
+    // convert "city, state-abbr" form (e.g. "new york, ny" -> "new york, new york")
     const parts = q.split(',').map(s => s.trim());
     if (parts.length >= 2) {
       const lastPart = parts[parts.length - 1].toUpperCase();
@@ -60,15 +60,15 @@
     return parts.join(', ');
   }
 
-  // 🆕 퍼지 매칭 (단어 기반)
+  // 🆕 fuzzy matching (word-based)
   function matchesQuery(itemName, query) {
     const normalizedName = itemName.toLowerCase();
     const normalizedQuery = normalizeQuery(query);
     
-    // 1. 정확히 포함되는 경우
+    // 1. exact substring match
     if (normalizedName.includes(normalizedQuery)) return true;
     
-    // 2. 단어 기반 매칭 (모든 검색어 단어가 이름에 포함되어야 함)
+    // 2. word-based matching (every query word must appear in the name)
     const queryWords = normalizedQuery.split(/[\s,]+/).filter(w => w.length > 0);
     const nameWords = normalizedName.split(/[\s,]+/).filter(w => w.length > 0);
     
@@ -114,7 +114,7 @@
       return dataPromise;
     }
 
-    // 🆕 개선된 매칭 함수 사용
+    // 🆕 use the improved matching function
     function findMatches(query) {
       return data.filter((item) => matchesQuery(item.name, query));
     }
@@ -198,7 +198,7 @@
       }
     });
 
-    // 인기 검색어 클릭
+    // popular search click
     popularLinks.forEach(link => {
       link.addEventListener('click', (e) => {
         e.preventDefault();
@@ -208,7 +208,7 @@
       });
     });
 
-    // 내 위치 사용
+    // use my location
     locationBtn.addEventListener('click', () => {
       if (!navigator.geolocation) {
         alert('Geolocation is not supported by your browser.');

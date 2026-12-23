@@ -48,7 +48,7 @@
 <body>
 <header class="site-header">
   <div class="container">
-    <!-- 🆕 로고와 허브 버튼을 감싸는 영역 추가 -->
+    <!-- 🆕 Wrapper area for logo and hub button -->
     <div class="header-top">
       <a href="/" class="logo">US Housing Data</a>
       <a href="https://dataindp.com" class="hub-btn">Go Data in DP ↗</a>
@@ -66,9 +66,9 @@
   </div>
 </header>
 
-<!-- 상단 광고 슬롯 -->
+<!-- Top ad slot -->
 <div class="container ad-slot ad-top">
-  <!-- AdSense 광고 코드 삽입 위치 (승인 후) -->
+  <!-- AdSense ad code insertion point (after approval) -->
 </div>
 
 <main class="container">
@@ -280,14 +280,14 @@
 </div>
 <script>
 (function() {
-  // 🆕 사용자 weights(localStorage) 반영 → 두 페이지 점수 완전 일치
+  // 🆕 apply user weights (localStorage) → scores match exactly across both pages
   try {
     const DEFAULT = {affordability:25, stability:15, momentum:15, safety:15, health:10, amenities:20};
     const saved = JSON.parse(localStorage.getItem('livability_weights_v2') || 'null');
-    if (!saved) return;  // 저장값 없음 → 기본값 유지
+    if (!saved) return;  // no saved value → keep default
     
     const isDefault = Object.keys(DEFAULT).every(k => saved[k] === DEFAULT[k]);
-    if (isDefault) return;  // 기본값과 같음 → 재계산 불필요
+    if (isDefault) return;  // same as default → no recalc needed
     
     const axes = {"affordability": 64.7, "amenities": 48.4, "health": 50.6, "momentum": 9.7, "safety": 73.9, "stability": 63.6};
     let num = 0, den = 0;
@@ -308,7 +308,7 @@
 </script>
 
 
-<!-- 5년 추이 차트 (M3: 빌드타임 SVG) -->
+<!-- 5-year trend chart (M3: build-time SVG) -->
 
 <div class="chart-container">
   <h2>📈 Price Trend (2017 → 2024)</h2>
@@ -320,7 +320,7 @@
 </div>
 
 
-<!-- 🆕 FHFA HTML 섹션 삽입 위치 ① -->
+<!-- 🆕 FHFA HTML section insertion point (1) -->
 
 <div class="chart-container fhfa-section">
   <h2>📊 Recent Market Momentum (FHFA HPI)</h2>
@@ -489,7 +489,7 @@
 </div>
 
 
-<!-- M4: Newcomer Affordability Gap (네트워크 고유 지표) -->
+<!-- M4: Newcomer Affordability Gap (network-exclusive metric) -->
 
 <div class="econ-snapshot">
   <h2>🚚 Newcomer Affordability Gap</h2>
@@ -710,7 +710,7 @@
   
 </p>
 
-<!-- M2: Buyer's Read — 시장 국면·FHFA 모멘텀·경제 지표 해석 -->
+<!-- M2: Buyer's Read — market phase, FHFA momentum, economic indicators -->
 
 <div class="market-notes">
   <h2>🔎 What This Means for Ford County Buyers</h2>
@@ -848,7 +848,7 @@
   </tbody>
 </table>
 
-<!-- M2: FAQ — 데이터 기반 4개 + FAQPage JSON-LD -->
+<!-- M2: FAQ — 4 data-driven items + FAQPage JSON-LD -->
 
 <h2>Frequently Asked Questions</h2>
 
