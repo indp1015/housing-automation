@@ -1292,6 +1292,36 @@ h2 { font-size: 1.4em; margin-top: 1.8em; color: #1a3d5c; border-bottom: 2px sol
 .footer-attribution a:hover {
   color: #ffffff;
 }
+/* P1-4: "Data as of" freshness badge in the footer */
+.data-as-of {
+  display: inline-block;
+  padding: 1px 8px;
+  border-radius: 10px;
+  background: rgba(255, 255, 255, 0.08);
+  color: #d6e2ee;
+  font-size: 0.8rem;
+  font-weight: 600;
+  white-space: nowrap;
+}
+/* P1-5: dataset download block on the About page */
+.dataset-download {
+  display: inline-block;
+  padding: 8px 18px;
+  border-radius: 6px;
+  background: #1a3d5c;
+  color: #ffffff !important;
+  font-weight: 600;
+  text-decoration: none;
+}
+.dataset-download:hover {
+  background: #244f78;
+}
+.dataset-note {
+  display: block;
+  margin-top: 6px;
+  font-size: 0.85rem;
+  color: #667;
+}
 /* 🆕 Livability Mini Widget (county.html) */
 .livability-mini-card {
   background: #f7f9fb;
